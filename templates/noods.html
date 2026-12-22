@@ -32,13 +32,31 @@
 <h1>Dinner<br>and a <br>show.</h1>
 <div class="actions"><a href="./menu/">See the menu</a><a href="./tonight/">Tonight’s bill</a></div></div>
 </section>
-<div class="marquee"><img loading="lazy" src="./marquee.svg" alt="Hand Pulled Noodles · Live Entertainment · Open Late" width="960" height="300"></div>
+<a class="marquee" href="./menu/">
+<img class="wing" loading="lazy" src="./food/hand-pulled.webp" alt="" width="800" height="1000">
+<span><img loading="lazy" src="./marquee.svg" alt="Hand Pulled Noodles · Live Entertainment · Open Late" width="960" height="300">
+<span class="label">View the menu →</span></span>
+<img class="wing" loading="lazy" src="./food/extra-hot.webp" alt="" width="800" height="1000">
+</a>
 {% elif view == "menu" %}
+<div class="spread">
 <section class="paper">
 <div class="mast"><h1>Hand Pulled<br>Noodles</h1><img src="../miss-miso.png" width="380" height="466" alt="Miss Miso diving into a bowl of noodles"></div>
 <dl>{% for row in info.bowls %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd><dd class="price">${{ row[2] }}</dd></div>{% endfor %}</dl>
 <dl class="extras">{% for row in info.extras %}<div><dt>{{ row[0] }}</dt><dd class="price">${{ row[1] }}</dd></div>{% endfor %}</dl>
 </section>
+<fieldset class="portraits">
+<legend>Kitchen lineup</legend>
+{% for photo in info.portraits %}
+<label><input type="radio" name="portrait" id="{{ photo.image }}"{% if loop.first %} checked{% endif %} aria-label="{{ photo.title }}">
+<img src="../food/{{ photo.image }}.webp" width="800" height="1000" alt=""></label>
+<figure>
+<img src="../food/{{ photo.image }}.webp" width="800" height="1000" alt="{{ photo.alt }}"{% if not loop.first %} fetchpriority="low"{% endif %}>
+<figcaption><span class="label">No. 0{{ loop.index }}</span>{{ photo.title }}</figcaption>
+</figure>
+{% endfor %}
+</fieldset>
+</div>
 {% elif view == "tonight" %}
 <section class="bill">
 <h1>Tonight’s bill</h1>

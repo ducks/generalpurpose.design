@@ -6,3 +6,29 @@ bowls = [
 ]
 extras = [["Extra noodles", "3"], ["Soy egg", "2"]]
 bill = [["20:00", "8 PM", "Ruby Static"], ["22:00", "10 PM", "Velvet June"], ["00:00", "Midnight", "The House Revue"]]
+
+# Kitchen portraits in bill order. The second and third flank the marquee.
+[[portraits]]
+image = "full-monty"
+title = "The Full Monty"
+alt = "A steaming bowl of ramen with seared pork, scallions, nori and a glossy egg."
+
+[[portraits]]
+image = "hand-pulled"
+title = "Hand Pulled"
+alt = "A single noodle curls around a brass pole above a ramen bowl."
+
+[[portraits]]
+image = "extra-hot"
+title = "Extra Hot"
+alt = "A drop of red chile oil falls from a spoon toward the broth."
+
+[[portraits]]
+image = "soft-boiled"
+title = "Soft Boiled"
+alt = "A soft egg in a black spoon, its golden yolk spilling over the edge."
+
+[[portraits]]
+image = "after-dark"
+title = "After Dark"
+alt = "Dark ice cream melting over the rim of a silver coupe draped in pearls."
