@@ -54,9 +54,6 @@ footer a:hover {color: var(--pink)}
 .actions a {background: var(--red); padding: .7em 1em; font-size: clamp(18px, 1.7vw, 36px)}
 .actions a + a {color: var(--ink); background: var(--paper)}
 .actions a:hover {color: var(--ink); background: var(--pink)}
-.marquee {display: flex; align-items: center; gap: 4vw; padding: 3vw var(--gutter)}
-.marquee img {width: min(65%,420px)}
-.marquee::before, .marquee::after {content: ""; flex: 1; border-block: 3px solid var(--red); height: 6px}
 .paper, .bill, .goods {width: min(90%, 1100px); margin: clamp(24px,5vw,90px) auto}
 .paper {max-width: 820px; padding: clamp(21px,4vw,65px); color: var(--ink); background: var(--paper); outline: 6px double var(--red); outline-offset: -14px}
 .mast {color: var(--red); border-bottom: 6px double; padding-bottom: 22px}
@@ -94,11 +91,91 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
   .pitch h1 br:nth-of-type(2) {display: none}
   .actions {width: 100%}
   .actions a {flex: 1; padding-inline: 4px; text-align: center; font-size: 5.2vw}
-  .marquee {padding-bottom: 28px}
   .paper {padding: 28px 24px}
   .extras {display: block}
   .extras div + div {margin-top: 10px}
   .bill li {display: block; text-align: center; font-size: 11.7vw; padding-block: .45em}
   time {display: block; margin-bottom: .35em}
   .bill, .goods {margin-block: 42px}
+}
+
+/* The kitchen takes the stage. */
+.marquee {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.4fr) 1fr;
+  align-items: center;
+  border-top: 2px solid var(--red);
+  text-align: center;
+  text-decoration: none;
+}
+.marquee .wing {aspect-ratio: 1; object-fit: cover}
+.marquee > span {padding: 2vw 3vw}
+.marquee .label {display: inline-block; color: var(--pink); margin-top: 1.5vw}
+.marquee:hover .label {text-decoration: underline}
+.marquee:focus-visible {outline-offset: -6px}
+.spread {
+  width: min(92%, 1350px);
+  margin: clamp(24px,4vw,64px) auto;
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  gap: clamp(16px, 3vw, 46px);
+  align-items: center;
+}
+.spread .paper {width: 100%; margin: 0}
+.portraits {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(8px, 1vw, 16px);
+  grid-column: 1;
+  grid-row: 1;
+}
+.portraits legend, .portraits input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.portraits figure {display: none; grid-area: 1 / 1 / 2 / -1}
+.portraits label:has(:checked) + figure {display: block}
+.portraits label {position: relative; cursor: pointer; grid-row: 2; border-bottom: 4px solid transparent; padding-bottom: 5px}
+.portraits label img {aspect-ratio: 1; object-fit: cover}
+.portraits label:hover {border-color: var(--paper)}
+.portraits label:has(:checked) {border-color: var(--pink)}
+.portraits label:has(:focus-visible) {outline: 3px solid var(--ln-noodles); outline-offset: 2px}
+.portraits figcaption {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--pink);
+  font-size: clamp(32px, 3vw, 48px);
+}
+.portraits .label {color: var(--paper)}
+@media(min-width: 961px) {
+  .spread .paper {padding: clamp(30px, 3vw, 48px)}
+  .spread .mast h1 {font-size: min(7vw, 100px)}
+}
+@media(max-width: 960px) {
+  .spread {display: block; max-width: 720px; width: 90%}
+  .portraits {width: min(100%, 520px); margin: 36px auto 0}
+}
+@media(max-width: 700px) {
+  .marquee {grid-template-columns: 1fr 1fr}
+  .marquee .wing {aspect-ratio: 4/5}
+  .marquee > span {grid-area: 2 / 1 / 3 / -1; padding: 24px 16%}
+  .marquee .label {margin-top: 10px}
+}
+@media print {
+  .portraits, .marquee {display: none}
+  .spread {display: block}
+  header, footer {display: none}
+  .paper {outline-color: black; color: black}
+  .mast, .price {color: black}
 }

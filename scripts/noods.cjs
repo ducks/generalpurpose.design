@@ -29,6 +29,23 @@ async function proof() {
         await page.screenshot({path: "/tmp/noods-" + width + "-" + i + ".jpg", fullPage: true});
         await page.keyboard.press("Tab");
         assert(await page.locator(".skip:focus-visible").count());
+        if (path === "menu/") {
+          const choices = page.locator(".portraits input");
+          const active = page.locator(".portraits figure:visible");
+          assert.equal(await choices.count(), 5);
+          for (const j of [1, 2, 3, 4, 0]) {
+            await page.locator(".portraits label").nth(j).click();
+            assert.equal(await active.count(), 1);
+            assert.equal(await active.locator("img").getAttribute("src"),
+              "../food/" + await choices.nth(j).getAttribute("id") + ".webp");
+          }
+          await choices.first().focus();
+          await page.keyboard.press("ArrowRight");
+          assert(await choices.nth(1).isChecked());
+          assert(await page.locator(".portraits label:has(:focus-visible)").count());
+          await page.keyboard.press("ArrowLeft");
+          assert(await choices.first().isChecked());
+        }
         for (const region of ["header", "footer"]) {
           const links = page.locator(region + " nav a");
           assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)),
