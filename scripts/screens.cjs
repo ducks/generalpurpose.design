@@ -13,6 +13,26 @@ const pages = {
   colophon: "/colophon/",
   missing: "/404.html",
 };
+async function checkProjectHover(page) {
+  const link = page.locator(".feature:has(.cover)").first();
+  if (!(await link.count())) return;
+  const row = link.locator(".entry, .featureline");
+  const initial = await row.boundingBox();
+  for (const target of [link.locator(".cover"), row]) {
+    await target.hover();
+    await page.waitForFunction(
+      el => getComputedStyle(el).backgroundColor === "rgb(168, 200, 185)",
+      await row.elementHandle(),
+      {timeout: 3000},
+    );
+    assert.equal(await row.locator(".tag").evaluate(el => getComputedStyle(el).color),
+      "rgb(36, 40, 37)");
+    assert.equal((await row.boundingBox()).width, initial.width);
+  }
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => scrollTo(0, 0));
+}
+
 async function run() {
   const server = spawn(
     "python3",
@@ -58,6 +78,7 @@ async function run() {
         await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>i.decode()))});
         assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w);
         await p.screenshot({path:output+"/"+name+"-light-"+w+".jpg",fullPage:true,quality:83});
+        if (name === "home" || name === "catalog") await checkProjectHover(p);
         await p.click("#scheme");
         await p.mouse.move(0,0);
         const report = await p.evaluate(async () => {
@@ -87,6 +108,7 @@ async function run() {
           fullPage: true,
           quality: 87,
         });
+        if (name === "home" || name === "catalog") await checkProjectHover(p);
       }
       console.log("Rendered", w);
     }
@@ -96,7 +118,7 @@ async function run() {
       await p.locator(".skip").evaluate((el) => el === document.activeElement),
     );
     await p.keyboard.press("Enter");
-    await p.locator(".feature").click();
+    await p.locator(".showcase > .feature:has(.featureline)").first().click();
     await p.waitForURL(host + rail);
     assert(await p.locator("#trace").isHidden());
     await p.locator(".switches button").last().focus();
