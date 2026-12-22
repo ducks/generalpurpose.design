@@ -1,0 +1,11 @@
+{% if config.extra.goatcounter and config.base_url == config.extra.production_origin %}
+<script>
+  if (location.origin === "{{ config.extra.production_origin | safe }}") {
+    const counter = document.createElement("script");
+    counter.async = true;
+    counter.src = "{{ config.extra.goatcounter | safe }}/count.js";
+    counter.dataset.goatcounter = "{{ config.extra.goatcounter | safe }}/count";
+    document.head.appendChild(counter);
+  }
+</script>
+{% endif %}

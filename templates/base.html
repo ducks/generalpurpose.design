@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="/studio/site.css">
 {% if page and page.extra.style %}<link rel="stylesheet" href="{{ page.path }}{{ page.extra.style }}">{% endif %}
 {% if page and page.extra.script %}<script defer src="{{ page.path }}{{ page.extra.script }}"></script>{% endif %}
-{% if config.extra.goatcounter %}<script defer src="{{ config.extra.goatcounter }}/count.js" data-goatcounter="{{ config.extra.goatcounter }}/count"></script>{% endif %}
 {% block head %}{% endblock %}
 <link rel="stylesheet" href="/studio/schemes.css">
 </head>
@@ -31,4 +30,5 @@
 </div></header>
 <main id="main">{% block content %}{% endblock %}</main>
 <footer class="studiofoot"><div class="wrap bar"><div class="signature"><a href="/">General Purpose Design</a><br>Made to use and used to make.</div><a href="/projects/rss.xml">RSS ↗</a></div></footer>
+{% include "analytics.html" %}
 </body></html>
