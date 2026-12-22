@@ -1,0 +1,46 @@
+name: Catalog
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Restore webfonts
+        env:
+          MANUFAKTUR: ${{ vars.MANUFAKTUR_WOFF2 }}
+          WILCO: ${{ vars.WILCO_WOFF2 }}
+          RAIL: ${{ vars.RAIL_WOFF2 }}
+        run: |
+          mkdir -p static/fonts
+          printf %s "$MANUFAKTUR" | base64 -d > static/fonts/Manufaktur-Black.woff2
+          printf %s "$WILCO" | base64 -d > static/fonts/WilcoLoftSans-Treble.woff2
+          printf %s "$RAIL" | base64 -d > content/projects/mainline-coffee/MainlineRail-Regular.woff2
+          sha256sum -c scripts/webfonts.sha256
+      - run: nix develop --command make release
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

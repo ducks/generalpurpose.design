@@ -1,0 +1,504 @@
+@font-face {
+  font-family: Rail;
+  src: url(MainlineRail-Regular.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+.exhibit {
+  --red: #bb151b;
+  --cream: #fff1d9;
+  --coffee: #401b12;
+  --gold: #f8a008;
+  --orange: #ef560b;
+  --rail: 800 clamp(44px, 5.4vw, 105px)/0.96 Rail, Arial, sans-serif;
+  color: var(--coffee);
+  background: var(--cream);
+}
+[hidden] {
+  display: none !important;
+}
+.exhibit .railhead {
+  background: var(--cream);
+}
+.exhibit .railhead nav a[aria-current],
+.exhibit .railhead nav a:hover {
+  box-shadow: inset 0 -4px var(--red);
+}
+.exhibit .line {
+  padding-block: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.intro .line:last-child {
+  border-bottom: var(--rule);
+}
+.engine {
+  position: relative;
+}
+.station {
+  position: absolute;
+  left: var(--pad);
+  bottom: 12%;
+  color: var(--cream);
+  width: 30%;
+}
+.station h1,
+.exhibit h2,
+.terminal p {
+  font: var(--rail);
+  letter-spacing: 0;
+}
+.station h1 {
+  font-size: 6.3vw;
+}
+.station p {
+  margin-top: 1em;
+  display: inline-block;
+  background: var(--cream);
+  color: var(--coffee);
+  border: 2px solid;
+  padding: 0.3em 0.6em;
+  font:
+    800 clamp(17px, 1.7vw, 32px)/1.2 Rail,
+    sans-serif;
+}
+.chapter,
+.detailviews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding-block: var(--space);
+}
+.chapter p {
+  max-width: 47ch;
+}
+.chapter h2,
+.diner h2 {
+  margin-top: 20px;
+  color: var(--red);
+}
+.story p + p {
+  margin-top: 1.1em;
+}
+.history,
+.diner,
+.board {
+  background: var(--coffee);
+  color: var(--cream);
+}
+.history h2,
+.diner h2 {
+  color: var(--cream);
+}
+.history,
+.identity,
+.typecar,
+.rider,
+#departures,
+.diner,
+.terminal {
+  padding-bottom: var(--space);
+}
+.switches,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.switches {
+  gap: 0;
+}
+.exhibit main button,
+.controls label,
+.controls select {
+  font: 14px/1.2 var(--mono);
+  text-transform: uppercase;
+}
+.exhibit main button,
+.controls select {
+  background: var(--cream);
+  color: var(--coffee);
+  padding: 13px;
+  border: 1px solid var(--coffee);
+}
+.exhibit main button:focus-visible,
+.controls select:focus-visible {
+  outline-color: var(--orange);
+  position: relative;
+  z-index: 1;
+}
+.exhibit main button:hover,
+.exhibit main button[aria-pressed="true"] {
+  background: var(--gold);
+  box-shadow: inset 0 -5px var(--coffee);
+}
+.proofs a {
+  display: grid;
+  background: var(--cream);
+  place-items: center;
+  padding: var(--gap);
+}
+.proofs img {
+  width: 100%;
+  height: min(55vw, 66vh);
+  object-fit: contain;
+}
+.exhibit figcaption {
+  padding-top: 14px;
+  text-transform: none;
+}
+.identity,
+.diner,
+.terminal {
+  padding-top: var(--space);
+}
+.express {
+  width: 100%;
+  margin: 4vw auto;
+}
+.plates {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  border: var(--rule);
+}
+.plates figure {
+  padding: 2.4vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.plates figure:nth-child(2) {
+  background: var(--coffee);
+  color: var(--cream);
+}
+.plates img,
+.plates svg {
+  width: 100%;
+}
+#tracks,
+.plates img {
+  margin: auto;
+  max-height: 14vw;
+  object-fit: contain;
+}
+#trace {
+  margin-top: 24px;
+}
+.identity .chapter,
+.detailviews {
+  padding-bottom: 0;
+}
+.typecar,
+.terminal {
+  background: var(--red);
+  color: var(--cream);
+}
+.typecar h2 {
+  color: inherit;
+}
+.alphabet {
+  font:
+    800 min(4.65vw, 89px)/1.28 Rail,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.alphabet p {
+  max-width: none;
+  padding: 0.22em 0;
+  border-top: 1px solid;
+}
+.alphabet p:nth-child(3) {
+  color: inherit;
+}
+.tester {
+  margin-top: var(--space);
+}
+.controls {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.controls input {
+  accent-color: var(--gold);
+}
+.controls output {
+  min-width: 6ch;
+}
+#sample {
+  display: block;
+  width: 100%;
+  font:
+    800 72px/1.2 Rail,
+    sans-serif;
+  field-sizing: content;
+  min-height: 2.95em;
+  max-height: 60vh;
+  resize: vertical;
+  padding: 2vw;
+  border: 0;
+  background: var(--cream);
+  color: var(--red);
+}
+.board summary,
+.board details > div {
+  display: grid;
+  grid-template-columns: 10% 1fr 30% 5%;
+  align-items: center;
+  gap: 1vw;
+  padding: 22px var(--gap);
+}
+.board summary {
+  border-bottom: 1px solid;
+  list-style: none;
+}
+.board summary::-webkit-details-marker {
+  display: none;
+}
+.board summary strong {
+  font:
+    800 clamp(26px, 3.7vw, 72px)/1.1 Rail,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.board summary:after {
+  content: "+";
+  font: 26px var(--mono);
+}
+.board summary:hover {
+  color: var(--gold);
+}
+.board details[open] summary {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.board details[open] summary:after {
+  content: "−";
+}
+.board details > div {
+  grid-template-columns: 1fr 22% auto;
+  border-bottom: var(--rule);
+}
+.board p {
+  max-width: 40ch;
+}
+.diner h2 {
+  margin-bottom: var(--gap);
+}
+.diner figure > a img {
+  width: 100%;
+  max-height: 82vw;
+  object-fit: contain;
+  max-width: 1560px;
+  margin: auto;
+}
+.detailviews {
+  padding-top: var(--gap);
+}
+.bag,
+.cup {
+  aspect-ratio: 1.4;
+  background: url(Dining-Car.webp) 6% 40%/175% auto no-repeat;
+}
+.cup {
+  background-position: 76% 40%;
+  background-size: 245%;
+}
+#ticket {
+  max-width: 920px;
+  margin: auto;
+}
+#ticket svg {
+  width: 100%;
+}
+.ticketnote {
+  text-align: center;
+}
+.terminal p {
+  font-size: clamp(42px, 7vw, 140px);
+  margin-bottom: 32px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 760px) {
+  .chapter,
+  .detailviews {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .station {
+    position: static;
+    background: var(--coffee);
+    padding: 22px var(--pad);
+    width: 100%;
+  }
+  .station h1 {
+    font-size: 10.2vw;
+  }
+  .station p {
+    font-size: 18px;
+  }
+  .engine .cover {
+    aspect-ratio: 1.42;
+  }
+  .plates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plates figure {
+    padding: 16px;
+  }
+  .plates figure:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .plates img,
+  #tracks {
+    max-height: none;
+  }
+  .switches button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .proofs img {
+    height: 75vw;
+  }
+  .alphabet {
+    font-size: 4.55vw;
+    line-height: 1.1;
+  }
+  .controls label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .board summary {
+    grid-template-columns: 10% 1fr auto;
+    padding-block: 14px;
+  }
+  .board summary span:nth-child(3) {
+    grid-area: 2/2;
+  }
+  .board summary:after {
+    grid-area: 1/3/3;
+  }
+  .board details > div {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+  .board p {
+    grid-column: 1/-1;
+  }
+}
+@media print {
+  .exhibit {
+    color: var(--coffee);
+    background: white;
+  }
+  .exhibit .railhead,
+  .exhibit .studiofoot,
+  .exhibit main button,
+  .tester,
+  .controls,
+  .switches,
+  .terminal,
+  .intro a,
+  .detailviews,
+  .history {
+    display: none;
+  }
+  .station {
+    position: static;
+    width: auto;
+    color: var(--coffee);
+    padding: 12pt 0;
+    background: white;
+  }
+  .station h1,
+  .exhibit h2 {
+    font-size: 30pt;
+  }
+  .chapter {
+    display: block;
+    padding: 12pt 0;
+  }
+  .chapter h2 {
+    margin: 6pt 0;
+  }
+  .typecar,
+  .diner,
+  .board {
+    background: white;
+    color: var(--coffee);
+  }
+  .identity,
+  .typecar,
+  .diner,
+  #departures,
+  .rider {
+    padding: 8pt 0;
+    break-before: page;
+  }
+  .board summary,
+  .board details > div {
+    padding: 8pt;
+    break-inside: avoid;
+  }
+  .board summary strong {
+    font-size: 16pt;
+  }
+  .board summary:after {
+    content: none;
+  }
+  .pass-only article > :not(#pass),
+  .pass-only #pass > :not(#ticket) {
+    display: none !important;
+  }
+  .pass-only #pass {
+    padding: 0;
+    break-before: auto;
+  }
+  .pass-only #ticket {
+    width: 150mm;
+    max-width: 100%;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+@media print {
+  .diner h2 {
+    color: var(--coffee);
+  }
+  #tracks path {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .board summary {
+    display: grid;
+  }
+  .board details > div {
+    display: none;
+  }
+  .typecar:not(.pass-only) + #departures {
+    break-before: auto;
+    padding-top: 8mm;
+  }
+  .board details[open] summary {
+    background: transparent;
+  }
+  .diner {
+    break-before: page;
+  }
+  .ticketnote {
+    margin-top: 8pt;
+  }
+}

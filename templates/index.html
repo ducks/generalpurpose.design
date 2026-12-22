@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set catalog = get_section(path="projects/_index.md") %}
+<section class="paint"><div class="wrap face">
+<h1>General Purpose<br>Design</h1>
+<div class="subtitle"><p>Made to use<br>and used to make.</p><span class="tag">Design catalog<br>Portland, Oregon</span></div>
+</div></section>
+<div class="wrap showcase">
+{% for p in catalog.pages %}{% if p.extra.featured %}<a class="feature" href="{{ p.path }}">
+{% if p.extra.cover %}{% include "photo.html" %}{% endif %}
+<div class="featureline"><span class="tag"><i></i> {{ p.extra.id | replace(from="-",to="–") }}</span><h2>{{ p.title }}</h2><span class="note">{{ p.extra.tagline | default(value=p.extra.status) }}</span><span class="go" aria-hidden="true">↗</span></div></a>{% endif %}{% endfor %}
+<div class="editor"><span class="tag">The practice</span><div>{{ section.content | safe }}<a class="tag" href="/about/">About Jake ↗</a></div></div>
+<div class="line tag"><a href="/projects/">Project index ↗</a><span>{{ catalog.pages | length }} published</span></div>
+{% for p in catalog.pages %}{% include "record.html" %}{% endfor %}</div>
+{% endblock %}
