@@ -32,8 +32,10 @@
     --paint:#242825;
     --rust:#eb875d;
     --seafoam:#a8c8b9;
+    --project-highlight:var(--seafoam);
+    --project-ink:var(--paint);
   }
-  html[data-scheme="dark"] .studio :is(.railhead,.sign,.entry:hover){
+  html[data-scheme="dark"] .studio :is(.railhead,.sign){
     background:var(--seafoam);
     color:var(--paint);
     --rust:#a9411e;
@@ -41,7 +43,7 @@
   html[data-scheme="dark"] .studio .railhead .bar{border-color:transparent}
   html[data-scheme="dark"] .studio :is(.title h1,.face h1){color:var(--seafoam)}
   html[data-scheme="dark"] .studio :is(.entry,.featureline,dl>div){border-color:#636962}
-  html[data-scheme="dark"] .studio :is(.editor,.featureline,.line) .tag{color:var(--seafoam)}
+  html[data-scheme="dark"] .studio :is(.editor,.line,.feature:not(:hover,:focus-visible) .featureline) .tag{color:var(--seafoam)}
   html[data-scheme="dark"] .studiofoot{background:#101110;color:#a8c8b9}
   html[data-scheme="dark"] .studio dt i{outline-color:var(--metal)}
   html[data-scheme="dark"] .exhibit{color:#fff1d9;background:#1c1917}

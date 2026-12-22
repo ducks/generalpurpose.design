@@ -1,3 +1,6 @@
 {% extends "base.html" %}
 {% block content %}<div class="paint"><div class="wrap title"><span class="tag">Index / {{ section.pages | length }} published</span><h1>Projects</h1>{{ section.content | safe }}</div></div>
-<div class="wrap listing">{% for p in section.pages %}{% include "record.html" %}{% if section.pages | length == 1 and p.extra.cover %}<a href="{{ p.path }}" aria-label="View {{ p.title }}">{% include "photo.html" %}</a>{% endif %}{% endfor %}</div>{% endblock %}
+<div class="wrap listing">
+{% set show_cover = section.pages | length == 1 %}
+{% for p in section.pages %}{% include "record.html" %}{% endfor %}
+</div>{% endblock %}

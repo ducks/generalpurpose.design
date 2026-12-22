@@ -1,1 +1,4 @@
-<a class="entry" href="{{ p.path }}"><span class="tag">{{ p.extra.id | replace(from="-",to="–") }}</span><strong>{{ p.title }}</strong><span>{{ p.extra.classification | join(sep=" / ") }}</span><span>{{ p.extra.year }}</span><span aria-hidden="true">↗</span></a>
+<a class="feature" href="{{ p.path }}">
+<div class="entry"><span class="tag">{{ p.extra.id | replace(from="-",to="–") }}</span><strong>{{ p.title }}</strong><span>{{ p.extra.classification | join(sep=" / ") }}</span><span>{{ p.extra.year }}</span><span aria-hidden="true">↗</span></div>
+{% if show_cover | default(value=false) and p.extra.cover %}{% include "photo.html" %}{% endif %}
+</a>

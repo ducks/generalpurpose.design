@@ -189,7 +189,7 @@ nav a[aria-current],
 }
 .featureline {
   border-bottom: var(--rule);
-  padding: 20px 0;
+  padding-block: 20px;
 }
 .featureline h2,
 .entry strong {
@@ -211,7 +211,6 @@ dt i {
 .go {
   font-size: clamp(24px, 2.8vw, 46px);
 }
-.feature:hover h2,
 .line a:hover {
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
@@ -236,14 +235,19 @@ dt i {
   grid-template-columns: 10% 1fr 34% auto auto;
   align-items: center;
   gap: var(--gap);
-  padding: 26px clamp(12px, 1.5vw, 28px);
+  padding-block: 26px;
   border-top: var(--rule);
 }
 .entry strong {
   font-size: clamp(23px, 2.3vw, 40px);
 }
-.entry:hover {
-  background: var(--paint);
+.entry, .featureline {
+  padding-inline: clamp(12px, 1.5vw, 28px);
+}
+.feature:is(:hover, :focus-visible) > :is(.entry, .featureline) {
+  background: var(--project-highlight, var(--paint));
+  color: var(--project-ink, var(--ink));
+  --rust: #a9411e;
 }
 .title {
   padding-block: var(--space);
@@ -396,7 +400,7 @@ iframe {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 8px;
-    padding: 16px 0;
+    padding-block: 16px;
   }
   .featureline h2 {
     grid-row: 2;
