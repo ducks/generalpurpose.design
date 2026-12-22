@@ -1,0 +1,61 @@
+{% set view = page.extra.view %}
+{% set root = "./" %}{% if view != "home" %}{% set root = "../" %}{% endif %}
+{% set info = load_data(path="data/noods.toml") %}
+{% set title = page.title ~ " · Live Noods" %}{% if view == "home" %}{% set title = "Live Noods · Dinner and a show." %}{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.permalink }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.permalink }}">
+<meta property="og:image" content="{{ config.base_url }}/projects/live-noods/social.jpg">
+<link rel="icon" href="{{ root }}favicon.svg">
+<link rel="stylesheet" href="{{ root }}palette.css">
+<link rel="stylesheet" href="{{ root }}venue.css">
+</head>
+<body class="{{ view }}">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a href="{{ root }}"><img src="{{ root }}Live-Noods.svg" alt="Live Noods · Lick It Up! — Home" width="1774" height="887"></a>
+<nav aria-label="Main">{% include "noods-nav.html" %}</nav>
+</header>
+<main id="main">
+{% if view == "home" %}
+<section class="street">
+<img src="./roadside.webp" width="1536" height="1024" alt="The Live Noods sign above red lanterns reflecting on wet pavement in Portland.">
+<div class="pitch"><p class="label">Portland, Oregon</p>
+<h1>Dinner<br>and a <br>show.</h1>
+<div class="actions"><a href="./menu/">See the menu</a><a href="./tonight/">Tonight’s bill</a></div></div>
+</section>
+<div class="marquee"><img loading="lazy" src="./marquee.svg" alt="Hand Pulled Noodles · Live Entertainment · Open Late" width="960" height="300"></div>
+{% elif view == "menu" %}
+<section class="paper">
+<div class="mast"><h1>Hand Pulled<br>Noodles</h1><img src="../miss-miso.png" width="380" height="466" alt="Miss Miso diving into a bowl of noodles"></div>
+<dl>{% for row in info.bowls %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd><dd class="price">${{ row[2] }}</dd></div>{% endfor %}</dl>
+<dl class="extras">{% for row in info.extras %}<div><dt>{{ row[0] }}</dt><dd class="price">${{ row[1] }}</dd></div>{% endfor %}</dl>
+</section>
+{% elif view == "tonight" %}
+<section class="bill">
+<h1>Tonight’s bill</h1>
+<ol>{% for act in info.bill %}<li><time datetime="{{ act[0] }}">{{ act[1] }}</time>{{ act[2] }}</li>{% endfor %}</ol>
+<p class="label">Last call for noodles · 1:30 AM</p>
+</section>
+{% else %}
+<section class="goods">
+<h1>Souvenirs</h1>
+<figure><img src="../applications.webp" width="1536" height="1024" alt="Embroidered Live Noods jacket, the neon storefront and a matchbook beside an empty ramen bowl.">
+<figcaption>Satin jacket. Pocket matches. One last sip.</figcaption></figure>
+<p>Empty the bowl and it says “Lick It Up!”</p>
+</section>
+{% endif %}
+</main>
+<footer><nav aria-label="Footer">{% include "noods-nav.html" %}</nav>
+<p>A fictional Portland venue by <a href="{{ root }}../../">General Purpose Design</a>.</p>
+<a href="{{ root }}../">GP–002 / Project index</a></footer>
+</body>
+</html>

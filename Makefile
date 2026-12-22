@@ -21,6 +21,7 @@ lint: setup
 	$(RUFF) format --check scripts
 	$(RUFF) check scripts
 	node --check scripts/screens.cjs
+	node --check scripts/noods.cjs
 	node --check static/studio/mode.js
 	node --check content/projects/mainline-coffee/rail.js
 	zola check --skip-external-links

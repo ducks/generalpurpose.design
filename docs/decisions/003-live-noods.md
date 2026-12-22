@@ -1,0 +1,9 @@
+# GP–002 · Live Noods
+
+The catalog lists one project. Its three supporting documents live in content/exhibits/live-noods with explicit public paths, so they stay out of the project feed. The home record lives in content/projects/live-noods with the venue stylesheet and images. Edit prices and showtimes in data/noods.toml. The shared templates are templates/noods.html and templates/noods-nav.html.
+
+The supplied sign does the work of introducing the venue. Keep the left-hand bill clear of its lights. Stack the photograph above the type on narrow screens. The venue follows its own lacquer, porcelain and pink palette. Its only connection back to the studio is the footer.
+
+Source artwork comes from Live-Noods-Multipage.zip. Keep the supplied SVG logo unchanged. Resize miss-miso.png to 380 pixels wide, convert applications.png to WebP at quality 91, and retain the full roadside.webp. The social crop is 1200 by 630 aligned north.
+
+Run make dev and open http://127.0.0.1:1111/projects/live-noods/. With the browser tooling in README.md, run node scripts/noods.cjs to exercise the four documents with scripting disabled.
