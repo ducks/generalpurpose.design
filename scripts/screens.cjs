@@ -58,6 +58,9 @@ async function run() {
     fs.mkdirSync(output, { recursive: true });
     const p = await b.newPage({ reducedMotion: "reduce", colorScheme: "dark" });
     const failures = [];
+    p.on("request", request => {
+      if (request.url().startsWith("https://stats.generalpurpose.design/")) failures.push(request.url());
+    });
     p.on("pageerror", (e) => failures.push(e.message));
     p.on("response", (r) => {
       if (r.status() >= 400) failures.push(r.url());
