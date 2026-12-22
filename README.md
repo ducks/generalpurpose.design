@@ -6,7 +6,7 @@ A design catalog by Jake Goldsborough in Portland, Oregon. The site is static. Z
 
 Use the locked development tools with `nix develop` in a checkout. Alternatively install Zola 0.23.6, Python 3.11 or newer, GNU Make, Ruff 0.16, Node 24 for syntax checks and browser tests, ImageMagick 7 for asset work and GNU tar with gzip for packaging. Caddy is optional for serving a release.
 
-Place Manufaktur-A-60-fonts-family.zip and Wilco-Loft-Sans.zip in ../fonts/ or install the WOFF2 files listed in scripts/webfonts.sha256. Keep Mainline-Bundle-1.3.zip in ~/Downloads or set BUNDLE to its path. Run from this directory.
+Place Manufaktur-A-60-fonts-family.zip and Wilco-Loft-Sans.zip in ../fonts/ or install the WOFF2 files listed in scripts/webfonts.sha256. Keep Mainline-Bundle-1.4.zip in ~/Downloads or set BUNDLE to its path. Run from this directory.
 
     make setup
     make dev

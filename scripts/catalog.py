@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "content/projects"
-BUNDLE = Path.home() / "Downloads/Mainline-Bundle-1.3.zip"
+BUNDLE = Path.home() / "Downloads/Mainline-Bundle-1.4.zip"
 RAIL = BOOK / "mainline-coffee"
 FONT = "MainlineRail-Regular.woff2"
 
