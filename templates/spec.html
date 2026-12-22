@@ -1,0 +1,4 @@
+<details class="spec"><summary>Project specifications</summary><dl>
+{% for key, value in p.extra %}{% if key in ["id","status","year","location","classification","materials","dimensions","technologies","collaborators","credits","availability","typography","colors","project_date"] %}<div><dt>{{ key | replace(from="_",to=" ") }}</dt><dd>{% if key in ["classification","colors","materials","technologies","collaborators"] %}{{ value | join(sep=", ") }}{% else %}{{ value }}{% endif %}</dd></div>{% endif %}{% endfor %}
+{% if p.extra.source %}<div><dt>Source</dt><dd><a href="{{ p.extra.source }}">Repository ↗</a></dd></div>{% endif %}
+{% for key in ["links","downloads"] %}{% if p.extra[key] %}<div><dt>{{ key }}</dt><dd>{% for item in p.extra[key] %}<a href="{{ item.url }}">{{ item.name }}</a> {% endfor %}</dd></div>{% endif %}{% endfor %}</dl></details>

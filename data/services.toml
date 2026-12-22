@@ -1,0 +1,30 @@
+[[service]]
+name = "Express"
+roast = "Espresso"
+brew = "Short pull"
+note = "A small cup for the stretch between finding your keys and missing your train."
+[[service]]
+name = "Local"
+roast = "House blend"
+brew = "Filter pot"
+note = "Stops at every table. Leave the pot within reach."
+[[service]]
+name = "Daybreak"
+roast = "Light roast"
+brew = "Pour-over"
+note = "For the first window seat of the morning. Allow time for the water to come through."
+[[service]]
+name = "Sleeper"
+roast = "Decaffeinated"
+brew = "French press"
+note = "A cup after dinner with some prospect of sleep."
+[[service]]
+name = "Pacific"
+roast = "Single origin"
+brew = "Hand filter"
+note = "One origin, one cup. Try the second half a little cooler than the first."
+[[service]]
+name = "Night Train"
+roast = "Dark roast"
+brew = "Moka pot"
+note = "For the last departure. Milk travels free."

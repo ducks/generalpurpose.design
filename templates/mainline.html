@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block theme %}exhibit{% endblock %}
+{% block head %}<link rel="preload" href="{{ page.path }}MainlineRail-Regular.woff2" as="font" type="font/woff2" crossorigin>{% endblock %}
+{% block content %}
+{% set trains = load_data(path="data/services.toml") %}
+{% set folder = "content/projects/" ~ page.slug ~ "/" %}
+<article>
+<header class="intro">
+<div class="wrap line tag"><a href="/projects/">← Project catalog</a><span>{{ page.extra.id | replace(from="-",to="–") }} &nbsp; / &nbsp; {{ page.extra.year }} &nbsp; / &nbsp; {{ page.extra.status }}</span></div>
+<figure class="engine">
+{% set p = page %}{% include "photo.html" %}
+<div class="station"><h1>{{ page.title }}</h1><p>{{ page.extra.tagline }}</p></div>
+</figure>
+<div class="wrap line tag"><span>{{ page.extra.classification | join(sep=" · ") }}</span><a href="#departures">Departures ↓</a></div>
+</header>
+<section class="wrap chapter">
+<div><span class="tag">02 / The idea</span><h2>one thing led<br>to a railroad.</h2></div>
+<div class="story">{{ page.content | safe }}</div>
+</section>
+<section class="history">
+<div class="wrap">
+<div class="chapter"><div><span class="tag">03 / Lettering studies</span><h2>which direction?</h2></div>
+<p>At first I tried to fit the whole railway into the name. There were wheels, wings and quite a few serifs. The interesting turn came when the train disappeared and the track stayed. Three stripes could run down an engine, turn a corner on a bag and wrap all the way around a cup.</p></div>
+<div class="switches" aria-label="Lettering studies" role="group" hidden></div>
+<div class="proofs">
+{% for name in ["First-Round","Seventies","Mainline-Studies","Mainline","Express"] %}
+{% set titles = ["First round","1970s","Track spacing","Train livery","02 Express"] %}
+{% set notes = ["Six ways to put a train on a coffee bag.","The lettering picks up speed. The stripes become part of the word.","Six solutions for the two turns in the m.","On the train, three unbroken lines carry the name down the body of the car.","In the Express alternate, two stripes stop short to leave room for coffee."] %}
+{% set ext = ".webp" %}{% if name == "Express" or name == "Mainline" %}{% set ext = ".svg" %}{% endif %}
+<figure data-title="{{ titles[loop.index0] }}"><a href="{{ name }}{{ ext }}" aria-label="Inspect {{ titles[loop.index0] }}"><img loading="lazy" src="{{ name }}{{ ext }}" alt="{{ titles[loop.index0] }} lettering proof"></a><figcaption>Fig. 03.{{ loop.index }} &nbsp; {{ notes[loop.index0] }}</figcaption></figure>
+{% endfor %}
+</div></div></section>
+<section class="wrap identity">
+<span class="tag">04 / The mark</span><h2 class="sr">Mainline and Parallel Tracks</h2>
+<a href="Mainline.svg"><img class="express" src="Mainline.svg" alt="Mainline wordmark with three continuous stripes"></a>
+<div class="plates"><figure><div id="tracks" role="img" aria-label="Parallel Tracks emblem">{{ load_data(path=folder ~ "Emblem.svg",format="plain") | safe }}</div><figcaption>01B / Parallel Tracks</figcaption></figure>
+<figure><img src="Mainline-Cream.svg" alt="Reversed cream wordmark"><figcaption>01 / Reverse</figcaption></figure>
+<figure><img src="Emblem-Ink.svg" alt="Emblem in espresso ink"><figcaption>02 / Single ink</figcaption></figure></div>
+<div class="chapter"><div><h2>three lines.<br>two bends.</h2><button id="trace" hidden>Trace the tracks</button></div>
+<div class="story"><p>The outer red line takes the widest turn. Orange follows, then gold. Those colors travel from a signal light to the last bit of daylight on the train. The return curve between the two humps makes the little m legible on its own.</p><p>In the 600-unit emblem, the red stroke is 37.5 units wide. Orange and gold are 28 each. The same three stripes continue under the full name.</p></div></div>
+</section>
+<section class="typecar"><div class="wrap">
+<div class="chapter"><div><span class="tag">05 / Display type &nbsp; 1.02</span><h2>Mainline Rail</h2></div>
+<p>The round counter in the o turns up again in the a. The dot of the i is a little wider than its stem. Look closely at n and u, then m and w. Turn the arches upside down and you’re halfway to another letter.</p></div>
+<div class="alphabet">{% for line in ["ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz","0123456789 & $ # ? ! @ % . , : ; ( )","À É Ñ Ö Ü å ç é ñ ø ü"] %}<p>{{ line }}</p>{% endfor %}</div>
+<div class="tester"><div class="controls">
+<label for="sample">Try the type</label>
+<label>Size <output id="sizeOut">72 px</output><input id="size" type="range" min="20" max="160" value="72"></label>
+<label>Tracking <output id="spaceOut">0 em</output><input id="space" type="range" min="-5" max="20" value="0"></label>
+<button id="reset" type="button">Reset</button></div>
+<textarea id="sample" rows="2" maxlength="300" spellcheck="false">{{ page.extra.tagline }}</textarea></div></div></section>
+<section id="departures" class="wrap">
+<div class="chapter"><div><span class="tag">06 / Coffee operations</span><h2>departures</h2></div><p>All services leave from the same counter. Choose one to see the suggested brew and stamp your pass.</p></div>
+<div class="board">{% for train in trains.service %}
+<details name="trains" data-name="{{ train.name }}"{% if loop.first %} open{% endif %}>
+<summary><span>0{{ loop.index }}</span><strong>{{ train.name }}</strong><span>{{ train.roast }}</span></summary>
+<div><p>{{ train.note }}</p><span class="tag">{{ train.brew }}</span><a class="tag" href="#pass">Get pass ↓</a></div></details>
+{% endfor %}</div></section>
+<section class="diner"><div class="wrap"><span class="tag">07 / Applications</span><h2>in the dining car.</h2></div>
+<figure><a href="Dining-Car.webp"><img loading="lazy" src="Dining-Car.webp" srcset="Dining-Car-900.webp 900w, Dining-Car.webp 1536w" sizes="100vw" alt="Cream coffee bag, striped diner mug and a passenger ticket on a dining car table"></a>
+<figcaption class="wrap">Fig. 07.1 / Packaging, ceramic ware and ticket.</figcaption></figure>
+<div class="wrap detailviews"><figure><div class="bag" role="img" aria-label="Close view of the Express bag"></div><figcaption>Fig. 07.2 / Express, folded paper bag · <a href="Bag.svg">Bag artwork</a></figcaption></figure>
+<figure><div class="cup" role="img" aria-label="Close view of striped coffee mug"></div><figcaption>Fig. 07.3 / Ceramic diner mug · <a href="Mug.svg">Mug artwork</a></figcaption></figure></div></section>
+<section class="wrap rider" id="pass">
+<div class="chapter"><div><span class="tag">08 / Ticket office</span><h2>frequent rider</h2></div><p>This pass is good for one month of imaginary travel. Pick a service and punch the circles as you go. Your choices stay in this page.</p></div>
+<div id="punch" hidden class="controls"><label>Service <select id="route">{% for train in trains.service %}<option value="{{ loop.index }}">0{{ loop.index }} — {{ train.name }}</option>{% endfor %}</select></label>
+<label>Rides used <select id="rides">{% for n in range(end=9) %}<option>{{ n }}</option>{% endfor %}</select></label>
+<button id="print">Print pass</button></div>
+<div id="ticket" role="img" aria-label="Frequent Rider, Express, unused">{{ load_data(path=folder ~ "Ticket.svg",format="plain") | safe }}</div>
+<p class="ticketnote tag">Fig. 08 / 150 × 54 mm &nbsp; · &nbsp; <a href="Ticket.svg">Original ticket</a></p>
+{% set p = page %}{% include "spec.html" %}
+</section>
+<footer class="terminal"><div class="wrap"><p>Repeat as necessary.</p><a class="tag" href="/projects/">← Back to General Purpose Design</a></div></footer>
+</article>
+{% endblock %}

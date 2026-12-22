@@ -1,0 +1,64 @@
+/* Indicators show the other setting. Artwork stays in its original inks. */
+#scheme {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 0 8px 6px;
+  min-height:44px;
+  border:0;
+  background:none;
+  font:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  color:inherit;
+}
+#scheme[hidden]{display:none}
+#scheme svg {width:19px;height:19px}
+#scheme:hover svg{scale:1.14}
+.railhead nav{margin-left:auto}
+@media(max-width:760px){
+  #scheme span{display:none}
+  #scheme{padding:8px 3px}
+}
+@media(max-width:390px){
+ .bar nav{gap:12px}
+ .railhead .bar{gap:6px}
+}
+@media screen {
+  html[data-scheme="dark"]{color-scheme:dark}
+  html[data-scheme="dark"] .studio {
+    --paper:#181a19;
+    --ink:#f1ede3;
+    --paint:#242825;
+    --rust:#eb875d;
+    --seafoam:#a8c8b9;
+  }
+  html[data-scheme="dark"] .studio :is(.railhead,.sign,.entry:hover){
+    background:var(--seafoam);
+    color:var(--paint);
+    --rust:#a9411e;
+  }
+  html[data-scheme="dark"] .studio .railhead .bar{border-color:transparent}
+  html[data-scheme="dark"] .studio :is(.title h1,.face h1){color:var(--seafoam)}
+  html[data-scheme="dark"] .studio :is(.entry,.featureline,dl>div){border-color:#636962}
+  html[data-scheme="dark"] .studio :is(.editor,.featureline,.line) .tag{color:var(--seafoam)}
+  html[data-scheme="dark"] .studiofoot{background:#101110;color:#a8c8b9}
+  html[data-scheme="dark"] .studio dt i{outline-color:var(--metal)}
+  html[data-scheme="dark"] .exhibit{color:#fff1d9;background:#1c1917}
+  html[data-scheme="dark"] .exhibit .railhead{background:#1c1917}
+  html[data-scheme="dark"] .exhibit .railhead nav a:is(:hover,[aria-current]){box-shadow:inset 0 -4px var(--orange)}
+  html[data-scheme="dark"] .exhibit .chapter h2{color:var(--cream)}
+  html[data-scheme="dark"] .exhibit :is(.history,.diner,.board){background:#302521}
+  html[data-scheme="dark"] .exhibit .chapter .tag{color:var(--gold)}
+  html[data-scheme="dark"] .exhibit .typecar{background:#391c19}
+  html[data-scheme="dark"] .exhibit .terminal{background:#97211e}
+  html[data-scheme="dark"] .exhibit #sample{background:#1c1917;color:var(--cream)}
+  html[data-scheme="dark"] .exhibit .express{background:var(--cream);padding:4%}
+  html[data-scheme="dark"] .exhibit .plates{background:var(--cream);color:var(--coffee)}
+  html[data-scheme="dark"] .exhibit .skip{color:var(--coffee)}
+  html[data-scheme="dark"] .exhibit .board details[open] summary{color:#1c1917}
+  html[data-scheme="dark"] .exhibit .board details[open] summary:focus-visible{outline-color:var(--cream)}
+  html[data-scheme="dark"] .exhibit .proofs a:focus-visible{outline-color:var(--gold)}
+  html[data-scheme="dark"] #scheme svg {transform:rotate(180deg)}
+}
+@media print{#scheme{display:none}}

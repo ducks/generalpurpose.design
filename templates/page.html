@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="paint"><div class="wrap title"><span class="tag">{{ page.extra.label }}</span><h1>{{ page.title }}</h1></div></div>
+<div class="wrap sheet"><div class="prose">{{ page.content | safe }}</div>
+{% if page.extra.swatches %}<section><h2>Finish schedule</h2><dl>
+{% for color in page.extra.swatches %}<div><dt><i style="background:{{ color.hex }}"></i>{{ color.name }}</dt><dd>{{ color.hex }}</dd></div>{% endfor %}</dl>
+<h2>Build plate</h2><dl><div><dt>Edition</dt><dd>{{ config.extra.version }}</dd></div><div><dt>Domain</dt><dd>{{ config.base_url }}</dd></div><div><dt>Hosting</dt><dd>GitHub Pages</dd></div><div><dt>Project notices</dt><dd><a href="/projects/rss.xml">RSS feed</a></dd></div></dl></section>
+{% else %}<aside class="sign"><strong>General<br>Purpose<br>Design</strong>Made to use and used to make.</aside>{% endif %}</div>
+{% endblock %}

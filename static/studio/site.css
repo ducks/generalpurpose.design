@@ -1,0 +1,492 @@
+@font-face {
+  font-family: Manufaktur;
+  src: url("../fonts/Manufaktur-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wilco Loft Sans";
+  src: url("../fonts/WilcoLoftSans-Treble.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --plate: Manufaktur, Impact, sans-serif;
+  --display: "Wilco Loft Sans", Arial, sans-serif;
+}
+:root {
+  --paint: #a8c8b9;
+  --paper: #f1ede3;
+  --ink: #242825;
+  --rust: #c65d36;
+  --green: #38554b;
+  --metal: #b8bdb8;
+  --pad: clamp(18px, 4vw, 88px);
+  --space: clamp(54px, 8vw, 148px);
+  --gap: clamp(18px, 2.7vw, 52px);
+  --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+  --rule: 1px solid currentColor;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    clamp(17px, 1.36vw, 23px)/1.48 Arial,
+    Helvetica,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.052em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -8em;
+  background: var(--paper);
+  padding: 12px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 6px;
+}
+.wrap {
+  width: min(100% - 2 * var(--pad), 1760px);
+  margin: auto;
+}
+.bar,
+.line,
+.featureline,
+.subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.bar,
+.tag,
+dt,
+summary,
+figcaption,
+.entry,
+.note {
+  font: clamp(12px, 0.95vw, 16px)/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.bar {
+  min-height: 78px;
+  gap: 20px;
+}
+.bar a,
+.feature,
+.entry,
+.line a {
+  text-decoration: none;
+}
+.where {
+  margin-right: auto;
+}
+nav {
+  display: flex;
+  gap: var(--gap);
+}
+nav a,
+.studiofoot a {
+  padding: 12px 0;
+}
+nav a:hover,
+nav a[aria-current],
+.studiofoot a:hover {
+  box-shadow: inset 0 -4px var(--rust);
+}
+.paint,
+.railhead {
+  background: var(--paint);
+}
+.railhead .bar {
+  border-bottom: var(--rule);
+}
+.face {
+  container-type: inline-size;
+  padding: clamp(44px, 5vw, 90px) 0 clamp(34px, 3.8vw, 80px);
+  display: grid;
+  grid-template-columns: 66% 1fr;
+  align-items: end;
+  gap: var(--gap);
+}
+
+.subtitle {
+  display: block;
+  padding-bottom: 0.35vw;
+}
+.editor p,
+.title p,
+.prose > p:first-child {
+  font-size: clamp(28px, 2.75vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.047em;
+  text-wrap: pretty;
+}
+.subtitle .tag {
+  display: block;
+  margin-top: 2.2vw;
+}
+.showcase {
+  padding-block: var(--gap) var(--space);
+}
+.cover {
+  width: 100%;
+  object-fit: cover;
+  object-position: 93% center;
+}
+.feature,
+.badge {
+  display: block;
+}
+.featureline {
+  border-bottom: var(--rule);
+  padding: 20px 0;
+}
+.featureline h2,
+.entry strong {
+  margin-right: auto;
+  font:
+    500 clamp(28px, 3.2vw, 64px)/1.08 Arial,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.045em;
+}
+.tag i,
+dt i {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6em;
+  background: var(--rust);
+}
+.go {
+  font-size: clamp(24px, 2.8vw, 46px);
+}
+.feature:hover h2,
+.line a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+}
+.editor,
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  padding-block: var(--space);
+}
+.editor p {
+  margin-bottom: 20px;
+  max-width: 36ch;
+}
+.line {
+  padding: 14px 0;
+  background: none;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 10% 1fr 34% auto auto;
+  align-items: center;
+  gap: var(--gap);
+  padding: 26px clamp(12px, 1.5vw, 28px);
+  border-top: var(--rule);
+}
+.entry strong {
+  font-size: clamp(23px, 2.3vw, 40px);
+}
+.entry:hover {
+  background: var(--paint);
+}
+.title {
+  padding-block: var(--space);
+}
+.title h1 {
+  font-size: clamp(48px, 9vw, 164px);
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.title p {
+  max-width: 36ch;
+}
+.listing {
+  padding-block: var(--pad) var(--space);
+}
+.sheet {
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8vw;
+}
+.prose {
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
+.prose > * + * {
+  margin-top: 1.4em;
+}
+.prose h2,
+.sheet h2 {
+  font-size: clamp(27px, 2.6vw, 50px);
+  margin-bottom: 24px;
+}
+.listing .prose {
+  margin: var(--pad) auto;
+}
+.sign {
+  align-self: start;
+  background: var(--paint);
+  padding: 10%;
+}
+
+dl {
+  margin-bottom: 42px;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: baseline;
+  gap: 8px;
+  border-top: var(--rule);
+  padding: 12px 0;
+}
+dd {
+  overflow-wrap: anywhere;
+}
+dt i {
+  outline: 1px solid var(--ink);
+}
+.spec {
+  padding: 18px 0;
+  border-block: var(--rule);
+  margin: 28px 0;
+}
+.spec dl {
+  margin: 18px 0 0;
+}
+.studiofoot {
+  background: var(--ink);
+  color: var(--paper);
+}
+.signature {
+  padding-block: 18px;
+  line-height: 1.65;
+}
+.signature a {
+  padding: 0;
+}
+.signature a:hover {
+  box-shadow: none;
+  text-decoration: underline;
+}
+.gallery {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gallery > * {
+  flex: 1 1 240px;
+}
+iframe {
+  width: 100%;
+  border: var(--rule);
+}
+@media (max-width: 950px) {
+  .face {
+    grid-template-columns: 65% 1fr;
+  }
+
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+  .sign {
+    max-width: 440px;
+  }
+  .entry {
+    grid-template-columns: 12% 1fr auto auto;
+  }
+  .entry span:nth-child(3) {
+    display: none;
+  }
+  .where {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .bar {
+    min-height: 65px;
+    gap: 10px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+  .bar,
+  .note,
+  .tag,
+  .entry,
+  figcaption,
+  dt {
+    font-size: 11px;
+  }
+  .face {
+    display: block;
+    padding-block: 38px 25px;
+  }
+  .subtitle {
+    display: flex;
+    margin-top: 26px;
+    align-items: end;
+  }
+
+  .subtitle .tag {
+    text-align: right;
+    font-size: 10px;
+  }
+  .cover {
+    aspect-ratio: 1.25;
+    object-position: 94%;
+  }
+  .featureline {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .featureline h2 {
+    grid-row: 2;
+  }
+  .note {
+    display: none;
+  }
+  .go {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+  }
+  .entry strong {
+    grid-area: 2/1/3/4;
+  }
+  .studiofoot .bar {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    font-size: 11pt;
+    background: white;
+  }
+  .railhead,
+  .studiofoot,
+  .skip {
+    display: none;
+  }
+  .wrap {
+    width: auto;
+  }
+  figure,
+  .entry,
+  .spec {
+    break-inside: avoid;
+  }
+  .cover {
+    aspect-ratio: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+
+
+.badge, .face h1, .sign strong {
+  font: 900 58px/.9 var(--plate);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.face h1 {
+  font-size: 8.18cqw;
+  line-height: .77;
+}
+.subtitle p, .title h1, .sign {
+  font: 700 3.13cqw/.85 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.title h1 {font-size: min(15vw, clamp(84px,11vw,198px))}
+.sheet {container-type: inline-size}
+.sign {font-size: min(4.15cqw, 24px)}
+.sign strong {
+  display: block;
+  font-size: min(16cqw, 94px);
+  line-height: .79;
+  margin-bottom: 40%;
+}
+@media(min-width:951px) {
+  .sign {font-size: 2.13cqw}
+  .sign strong {font-size: 7.8cqw}
+}
+@media(max-width:650px) {
+  .badge {font-size: 45px}
+  .face h1 {font-size: 12.35cqw}
+  .subtitle p {font-size: 6.7cqw}
+}
