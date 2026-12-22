@@ -1,0 +1,16 @@
+public/
+dist/
+result
+.zola*
+__pycache__/
+*.woff*
+*.ttf
+*.otf
+*.zip
+*.tar.gz
+*.log
+node_modules/
+
+mainline/
+.ruff_cache/
+docs/screenshots/
