@@ -1,0 +1,8 @@
+bowls = [
+  ["House shoyu", "Chicken broth, pork belly, scallion, soy egg", "16"],
+  ["Red miso", "Charred corn, chile oil, pork, butter", "18"],
+  ["Black garlic tonkotsu", "Pork broth, garlic oil, wood ear, soft egg", "19"],
+  ["Mushroom shio", "Kombu, roasted shiitake, sesame, greens", "16"],
+]
+extras = [["Extra noodles", "3"], ["Soy egg", "2"]]
+bill = [["20:00", "8 PM", "Ruby Static"], ["22:00", "10 PM", "Velvet June"], ["00:00", "Midnight", "The House Revue"]]

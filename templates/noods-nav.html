@@ -1,0 +1,4 @@
+{% for label in ["Home","Menu","Tonight","Souvenirs"] %}
+{% set slug = label | lower %}
+<a href="{{ root }}{% if slug != 'home' %}{{ slug }}/{% endif %}"{% if view == slug %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
