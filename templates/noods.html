@@ -23,11 +23,17 @@
 <header>
 <a href="{{ root }}"><img src="{{ root }}Live-Noods.svg" alt="Live Noods · Lick It Up! — Home" width="1774" height="887"></a>
 <nav aria-label="Main">{% include "noods-nav.html" %}</nav>
+<fieldset class="lighting">
+<legend>Live Noods color scheme</legend>
+<label><input type="radio" name="lighting" autocomplete="off" value="day">Day</label>
+<label><input type="radio" name="lighting" autocomplete="off" value="night" checked>Night</label>
+</fieldset>
+<script src="{{ root }}lighting.js"></script>
 </header>
 <main id="main">
 {% if view == "home" %}
 <section class="street">
-<img src="./roadside.webp" width="1536" height="1024" alt="The Live Noods sign above red lanterns reflecting on wet pavement in Portland.">
+<div class="roadside" role="img" aria-label="The Live Noods marquee beside a row of red lanterns on a rain-wet Portland street."></div>
 <div class="pitch"><p class="label">Portland, Oregon</p>
 <h1>Dinner<br>and a <br>show.</h1>
 <div class="actions"><a href="./menu/">See the menu</a><a href="./tonight/">Tonight’s bill</a></div></div>

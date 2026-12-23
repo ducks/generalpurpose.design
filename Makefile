@@ -24,6 +24,7 @@ lint: setup
 	node --check scripts/noods.cjs
 	node --check static/studio/mode.js
 	node --check content/projects/mainline-coffee/rail.js
+	node --check content/projects/live-noods/lighting.js
 	zola check --skip-external-links
 test: build
 	python3 -m unittest discover -s scripts -p 'test_*.py' -v

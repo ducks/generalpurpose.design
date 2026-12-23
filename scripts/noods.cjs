@@ -46,6 +46,33 @@ async function proof() {
           await page.keyboard.press("ArrowLeft");
           assert(await choices.first().isChecked());
         }
+        const day = page.locator('input[value="day"]');
+        const night = page.locator('input[value="night"]');
+        const photo = page.locator(".roadside");
+        const hero = i === 0 ? await photo.boundingBox() : null;
+        if (hero) assert.match(await photo.evaluate(el => getComputedStyle(el).backgroundImage), /roadside-night\.webp/);
+        const frameColors = () => page.locator("header, footer").evaluateAll(
+          nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+        assert.deepEqual(await frameColors(), Array(2).fill("rgb(10, 7, 6)"));
+        await night.focus();
+        await page.keyboard.press("ArrowLeft");
+        assert(await day.isChecked());
+        if (hero) {
+          assert.deepEqual(await photo.boundingBox(), hero);
+          assert.match(await photo.evaluate(el => getComputedStyle(el).backgroundImage), /roadside-day\.webp/);
+          await page.evaluate(async () => {
+            const image = new Image();
+            image.src = "./roadside-day.webp";
+            await image.decode();
+          });
+        }
+        assert.deepEqual(await frameColors(), Array(2).fill("rgb(255, 240, 206)"));
+        assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+          "rgb(255, 240, 206)");
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        await page.screenshot({path: "/tmp/noods-day-" + width + "-" + i + ".jpg", fullPage: true});
+        await page.keyboard.press("ArrowRight");
+        assert(await night.isChecked());
         for (const region of ["header", "footer"]) {
           const links = page.locator(region + " nav a");
           assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)),
@@ -66,6 +93,18 @@ async function proof() {
       await page.close();
       console.log("No-JS navigation passed at", width);
     }
+    const tab = await browser.newPage();
+    await tab.goto(base);
+    assert(await tab.locator('input[value="night"]').isChecked());
+    await tab.locator(".lighting label").first().click();
+    for (const route of routes) {
+      await tab.goto(base + route);
+      assert(await tab.locator('input[value="day"]').isChecked());
+    }
+    await tab.locator(".lighting label").last().click();
+    await tab.goBack();
+    assert(await tab.locator('input[value="night"]').isChecked());
+    console.log("Day/night preference persists across pages and browser history");
   } finally {
     await browser.close();
   }
