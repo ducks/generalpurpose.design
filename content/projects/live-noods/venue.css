@@ -9,21 +9,24 @@ body {
   --ink: var(--ln-keyline);
   --paper: var(--ln-outline);
   --red: var(--ln-lipstick);
-  --pink: var(--ln-neon);
+  --accent: var(--ln-neon);
+  --text: var(--paper);
+  --ground: var(--ink);
+  --focus: var(--ln-noodles);
   --gutter: clamp(20px, 5vw, 96px);
   margin: 0;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--text);
+  background: var(--ground);
   font: 18px/1.45 Arial, sans-serif;
 }
 h1, p, figure, dl, dd, ol {margin: 0}
 img {display: block; width: 100%; height: auto}
 a {color: inherit; text-underline-offset: .25em}
-:focus-visible {outline: 3px solid var(--ln-noodles); outline-offset: 5px}
-.skip {position: absolute; top: -6rem; left: 12px; padding: 10px; background: var(--ink); z-index: 2}
+:focus-visible {outline: 3px solid var(--focus); outline-offset: 5px}
+.skip {position: absolute; top: -6rem; left: 12px; padding: 10px; background: var(--ground); z-index: 2}
 .skip:focus {top: 10px}
 header, footer, nav, .mast, .actions {display: flex; align-items: center; justify-content: space-between}
-header, footer {padding: 6px var(--gutter); gap: 1rem}
+header, footer {background: var(--ground); padding: 6px var(--gutter); gap: 1rem}
 header {border-bottom: 2px solid var(--red)}
 header img {width: clamp(146px, 13vw, 212px)}
 nav {gap: clamp(14px, 3vw, 64px)}
@@ -33,14 +36,20 @@ nav a, .actions a, h1, li, figcaption {
   text-decoration: none;
 }
 nav a {padding-block: 14px}
-nav a:is(:hover,[aria-current]) {color: var(--pink); text-decoration: underline; text-decoration-thickness: 2px}
+nav a:is(:hover,[aria-current]) {color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px}
 .label, time, .price, footer {font: bold clamp(13px, 1.05vw, 19px)/1.4 monospace; text-transform: uppercase; letter-spacing: .055em}
 footer {padding-block: 32px; border-top: 2px solid var(--red); flex-wrap: wrap; font-size: 12px}
 footer nav {gap: 20px}
 footer nav a {font-size: 19px}
-footer a:hover {color: var(--pink)}
+footer a:hover {color: var(--accent)}
 .street {position: relative; isolation: isolate; overflow: hidden}
-.street > img {position: absolute; inset: 0; z-index: -1; object-fit: cover; object-position: center 26%}
+.roadside {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center 26% / cover no-repeat url("roadside-night.webp");
+}
+body:has([value="day"]:checked) .roadside {background-image: url("roadside-day.webp")}
 .pitch {padding: 5vw var(--gutter); min-height: 52vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center}
 .pitch h1 {
   font-size: 12.3vw;
@@ -51,9 +60,8 @@ footer a:hover {color: var(--pink)}
 }
 .pitch .label {color: var(--ln-noodles); background: var(--ink); padding: .35em .65em}
 .actions {gap: 10px}
-.actions a {background: var(--red); padding: .7em 1em; font-size: clamp(18px, 1.7vw, 36px)}
+.actions a {color: var(--paper); background: var(--red); padding: .7em 1em; font-size: clamp(18px, 1.7vw, 36px)}
 .actions a + a {color: var(--ink); background: var(--paper)}
-.actions a:hover {color: var(--ink); background: var(--pink)}
 .paper, .bill, .goods {width: min(90%, 1100px); margin: clamp(24px,5vw,90px) auto}
 .paper {max-width: 820px; padding: clamp(21px,4vw,65px); color: var(--ink); background: var(--paper); outline: 6px double var(--red); outline-offset: -14px}
 .mast {color: var(--red); border-bottom: 6px double; padding-bottom: 22px}
@@ -68,12 +76,12 @@ dd {font-size: clamp(16px,1.8vw,19px)}
 .extras dt, .extras dd {font-size: clamp(16px,2vw,21px)}
 .bill, .goods {text-align: center}
 .bill h1, .goods h1 {font-size: min(14vw,164px); line-height: .9; margin-bottom: .25em}
-.bill ol {padding: 0; border-block: 7px double var(--pink)}
-.bill li {display: grid; align-items: center; grid-template-columns: 18% 1fr; padding: .24em 0; text-align: left; color: var(--pink); font-size: min(9vw,108px)}
+.bill ol {padding: 0; border-block: 7px double var(--accent)}
+.bill li {display: grid; align-items: center; grid-template-columns: 18% 1fr; padding: .24em 0; text-align: left; color: var(--accent); font-size: min(9vw,108px)}
 .bill li + li {border-top: 1px solid}
-time {color: var(--paper); font-size: clamp(16px, 1.8vw, 24px)}
+time {color: var(--text); font-size: clamp(16px, 1.8vw, 24px)}
 .bill p {margin: 2rem 0; font-size: clamp(14px, 1.6vw, 22px)}
-.goods h1 {color: var(--pink)}
+.goods h1 {color: var(--accent)}
 figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
 @media(max-width: 920px) {
   footer {flex-direction: column; text-align: center}
@@ -84,10 +92,10 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
   header img {width: 142px}
   nav, footer nav {gap: 4vw}
   nav a, footer nav a {font-size: 5.1vw}
-  .street > img {position: static}
-  .pitch {padding: 26px var(--gutter) 32px}
+  .roadside {position: static; aspect-ratio: 3 / 2}
+  .pitch {padding: 18px var(--gutter) 32px}
   .pitch .label {padding: 0}
-  .pitch h1 {font-size: 18.6vw; margin: 16px 0 24px}
+  .pitch h1 {font-size: 18.6vw; margin: 12px 0 20px}
   .pitch h1 br:nth-of-type(2) {display: none}
   .actions {width: 100%}
   .actions a {flex: 1; padding-inline: 4px; text-align: center; font-size: 5.2vw}
@@ -110,7 +118,7 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
 }
 .marquee .wing {aspect-ratio: 1; object-fit: cover}
 .marquee > span {padding: 2vw 3vw}
-.marquee .label {display: inline-block; color: var(--pink); margin-top: 1.5vw}
+.marquee .label {display: inline-block; color: var(--accent); margin-top: 1.5vw}
 .marquee:hover .label {text-decoration: underline}
 .marquee:focus-visible {outline-offset: -6px}
 .spread {
@@ -134,7 +142,7 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
   grid-column: 1;
   grid-row: 1;
 }
-.portraits legend, .portraits input {
+legend, .portraits input, .lighting input {
   position: absolute;
   clip-path: inset(50%);
   width: 1px;
@@ -145,19 +153,19 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
 .portraits label:has(:checked) + figure {display: block}
 .portraits label {position: relative; cursor: pointer; grid-row: 2; border-bottom: 4px solid transparent; padding-bottom: 5px}
 .portraits label img {aspect-ratio: 1; object-fit: cover}
-.portraits label:hover {border-color: var(--paper)}
-.portraits label:has(:checked) {border-color: var(--pink)}
-.portraits label:has(:focus-visible) {outline: 3px solid var(--ln-noodles); outline-offset: 2px}
+.portraits label:hover {border-color: var(--text)}
+.portraits label:has(:checked) {border-color: var(--accent)}
+.portraits label:has(:focus-visible) {outline: 3px solid var(--focus); outline-offset: 2px}
 .portraits figcaption {
   margin: 0;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 12px 0;
-  color: var(--pink);
+  color: var(--accent);
   font-size: clamp(32px, 3vw, 48px);
 }
-.portraits .label {color: var(--paper)}
+.portraits .label {color: var(--text)}
 @media(min-width: 961px) {
   .spread .paper {padding: clamp(30px, 3vw, 48px)}
   .spread .mast h1 {font-size: min(7vw, 100px)}
@@ -171,6 +179,60 @@ figcaption {margin: 32px 0 12px; font-size: clamp(32px, 4vw, 62px)}
   .marquee .wing {aspect-ratio: 4/5}
   .marquee > span {grid-area: 2 / 1 / 3 / -1; padding: 24px 16%}
   .marquee .label {margin-top: 10px}
+}
+/* Keep the sign in place as the lights change. */
+.lighting {
+  display: flex;
+  border: 1px solid currentColor;
+  padding: 2px;
+  margin: 0;
+  min-width: 0;
+  font: bold 13px/1 monospace;
+  text-transform: uppercase;
+}
+.lighting label {
+  position: relative;
+  padding: 12px 10px;
+  cursor: pointer;
+  text-align: center;
+  min-width: 52px;
+}
+.lighting label:has(:checked) {background: var(--accent); color: var(--ground)}
+.lighting label:has(:focus-visible) {outline: 3px solid var(--focus); outline-offset: 4px}
+.lighting label:hover {text-decoration: underline; text-underline-offset: 3px}
+body:has([value="day"]:checked) {
+  --ground: var(--paper);
+  --text: var(--ink);
+  --accent: var(--red);
+  --focus: var(--ink);
+}
+.actions a:hover {color: var(--ink); background: var(--ln-neon)}
+body:has([value="day"]:checked) .actions a:hover {background: var(--ln-noodles); color: var(--ink)}
+@media(min-width: 701px) {
+  .pitch {
+    color: var(--paper);
+    --focus: var(--ln-noodles);
+    justify-content: flex-start;
+    padding-top: clamp(24px, 4vw, 7vh);
+  }
+  .pitch h1 {font-size: clamp(9vw, 19vh, 12.3vw)}
+  .pitch h1 {-webkit-text-stroke: .014em var(--ink); paint-order: stroke fill}
+}
+@media(max-width: 700px) {
+  body:has([value="day"]:checked) .actions a + a:not(:hover) {background: var(--ink); color: var(--paper)}
+  body:has([value="day"]:checked) .pitch h1 {
+    color: var(--red);
+    text-shadow: .032em .032em var(--ln-noodles);
+  }
+  body:has([value="day"]:checked) .pitch .label {color: var(--ink); background: none; padding: 0}
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-inline: var(--gutter);
+  }
+  header nav {grid-area: 2 / 1 / 3 / -1; justify-content: space-between}
+  .lighting {grid-area: 1 / 2}
+  .lighting label {min-width: 46px; padding-inline: 7px}
 }
 @media print {
   .portraits, .marquee {display: none}
