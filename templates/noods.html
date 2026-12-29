@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="{{ root }}venue.css">
 </head>
 <body class="{{ view }}">
-<a class="skip" href="#main">Skip to content</a>
+<button class="skip" hidden>Skip to content</button>
 <header>
 <a href="{{ root }}"><img src="{{ root }}Live-Noods.svg" alt="Live Noods · Lick It Up! — Home" width="1774" height="887"></a>
 <nav aria-label="Main">{% include "noods-nav.html" %}</nav>
@@ -30,7 +30,7 @@
 </fieldset>
 <script src="{{ root }}lighting.js"></script>
 </header>
-<main id="main">
+<main id="main" tabindex="-1" accesskey="m">
 {% if view == "home" %}
 <section class="street">
 <div class="roadside" role="img" aria-label="The Live Noods marquee beside a row of red lanterns on a rain-wet Portland street."></div>
@@ -44,6 +44,7 @@
 <span class="label">View the menu →</span></span>
 <img class="wing" loading="lazy" src="./food/extra-hot.webp" alt="" width="800" height="1000">
 </a>
+{% set p = page %}{% include "project-extras.html" %}
 {% elif view == "menu" %}
 <div class="spread">
 <section class="paper">
@@ -81,6 +82,5 @@
 <footer><nav aria-label="Footer">{% include "noods-nav.html" %}</nav>
 <p>A fictional Portland venue by <a href="{{ root }}../../">General Purpose Design</a>.</p>
 <a href="{{ root }}../">GP–002 / Project index</a></footer>
-{% include "analytics.html" %}
 </body>
 </html>

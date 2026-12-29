@@ -1,6 +1,6 @@
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
+const { spawn, execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const host = "http://127.0.0.1:14123";
 const output = process.env.PROOFS || "docs/screenshots";
@@ -9,31 +9,15 @@ const pages = {
   home: "/",
   catalog: "/projects/",
   mainline: rail,
+  method: "/brief/",
   about: "/about/",
   colophon: "/colophon/",
   missing: "/404.html",
 };
-async function checkProjectHover(page) {
-  const link = page.locator(".feature:has(.cover)").first();
-  if (!(await link.count())) return;
-  const row = link.locator(".entry, .featureline");
-  const initial = await row.boundingBox();
-  for (const target of [link.locator(".cover"), row]) {
-    await target.hover();
-    await page.waitForFunction(
-      el => getComputedStyle(el).backgroundColor === "rgb(168, 200, 185)",
-      await row.elementHandle(),
-      {timeout: 3000},
-    );
-    assert.equal(await row.locator(".tag").evaluate(el => getComputedStyle(el).color),
-      "rgb(36, 40, 37)");
-    assert.equal((await row.boundingBox()).width, initial.width);
-  }
-  await page.mouse.move(0, 0);
-  await page.evaluate(() => scrollTo(0, 0));
-}
-
 async function run() {
+  const preview = fs.mkdtempSync(require("node:os").tmpdir() + "/gpd-preview-");
+  const site = preview + "/site";
+  execFileSync("zola", ["build", "--drafts", "--output-dir", site]);
   const server = spawn(
     "python3",
     [
@@ -44,7 +28,7 @@ async function run() {
       "--bind",
       "127.0.0.1",
       "--directory",
-      "public",
+      site,
     ],
     { stdio: ["ignore", "pipe", "ignore"] },
   );
@@ -54,7 +38,9 @@ async function run() {
       server.stdout.once("data", ok);
       server.once("exit", () => fail(Error("Cannot start preview server")));
     });
-    b = await chromium.launch();
+    b = await chromium.launch({ executablePath: process.env.CHROMIUM });
+    await require("./manual.cjs")(b);
+    await require("./soft.cjs")(b,host,output);
     fs.mkdirSync(output, { recursive: true });
     const p = await b.newPage({ reducedMotion: "reduce", colorScheme: "dark" });
     const failures = [];
@@ -81,7 +67,6 @@ async function run() {
         await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>i.decode()))});
         assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w);
         await p.screenshot({path:output+"/"+name+"-light-"+w+".jpg",fullPage:true,quality:83});
-        if (name === "home" || name === "catalog") await checkProjectHover(p);
         await p.click("#scheme");
         await p.mouse.move(0,0);
         const report = await p.evaluate(async () => {
@@ -97,9 +82,6 @@ async function run() {
             title: document.title,
           };
         });
-        if (name === "home" && !["Manufaktur", "Wilco Loft Sans"].every(
-          family => report.fonts.some(f => f.includes(family) && f.endsWith(" loaded"))
-        )) failures.push(report);
         if (report.width > w) failures.push([name, w, report.width]);
         if (
           name === "mainline" &&
@@ -111,7 +93,6 @@ async function run() {
           fullPage: true,
           quality: 87,
         });
-        if (name === "home" || name === "catalog") await checkProjectHover(p);
       }
       console.log("Rendered", w);
     }
@@ -121,9 +102,19 @@ async function run() {
       await p.locator(".skip").evaluate((el) => el === document.activeElement),
     );
     await p.keyboard.press("Enter");
-    await p.locator(".showcase > .feature:has(.featureline)").first().click();
+    assert(await p.locator("main:focus").count());
+    await p.click('header nav a[href="/projects/"]');
+    await p.click('.entry[href="/projects/mainline-coffee/"]');
     await p.waitForURL(host + rail);
     assert(await p.locator("#trace").isHidden());
+    const download = p.waitForEvent("download");
+    await p.locator(".brief-intro a[download]").click();
+    assert.deepEqual(
+      fs.readFileSync(await (await download).path()),
+      fs.readFileSync(site + "/downloads/mainline-1.0.zip"),
+    );
+    await p.goto(host + "/projects/mainline/");
+    await p.waitForURL(host + rail);
     await p.locator(".switches button").last().focus();
     await p.keyboard.press("Enter");
     assert.equal(
@@ -181,6 +172,7 @@ async function run() {
   } finally {
     if (b) await b.close();
     server.kill();
+    fs.rmSync(preview, { recursive: true, force: true });
   }
 }
 run().catch((e) => {

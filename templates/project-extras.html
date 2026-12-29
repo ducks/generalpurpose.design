@@ -1,0 +1,8 @@
+{% for source in ["field-notes/_index.md", "field-notes/lessons/_index.md"] %}
+{% set collection = get_section(path=source) %}
+{% for piece in collection.pages %}
+{% if piece.extra.project == p.extra.id %}
+<p class="project-link"><a href="{{ piece.path }}">{{ piece.title }} →</a></p>
+{% endif %}
+{% endfor %}
+{% endfor %}

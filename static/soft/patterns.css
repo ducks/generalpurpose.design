@@ -1,0 +1,118 @@
+.guide {
+  max-width: 1100px;
+  margin-block: clamp(40px, 5vw, 80px);
+}
+.guide h1 {
+  margin-bottom: 16px;
+}
+.guide p {
+  max-width: 64ch;
+}
+.guide section {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.guide dl {
+  margin: 24px 0 0;
+}
+.guide dl > div {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 4%;
+}
+.guide dt,
+.palette {
+  font-weight: bold;
+}
+.guide dt code,
+.palette code {
+  display: block;
+  font-size: 15px;
+  font-weight: normal;
+}
+.guide dd,
+.guide figure,
+.guide label,
+.guide .page-title,
+.guide .section-title {
+  margin: 0;
+}
+.guide dd > :last-child {
+  margin-bottom: 0;
+}
+.guide dd > * + p,
+.guide .note {
+  margin-top: 16px;
+  font-size: 18px;
+}
+.guide .note {
+  margin-top: 0;
+}
+.guide .brand i {
+  width: 76px;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0;
+  list-style: none;
+  gap: 16px;
+}
+.palette span {
+  background: var(--swatch);
+  display: block;
+  height: clamp(60px, 7vw, 100px);
+  margin-bottom: 8px;
+}
+[data-swatch="paper"] {
+  --swatch: var(--paper);
+  border: 1px solid var(--line);
+}
+[data-swatch="ink"] {
+  --swatch: var(--ink);
+}
+[data-swatch="accent"] {
+  --swatch: var(--orange);
+}
+[data-swatch="rule"] {
+  --swatch: var(--line);
+}
+[data-swatch="bill"] {
+  --swatch: var(--bill);
+}
+@media screen and (max-width: 760px) {
+  .guide dl > div {
+    display: block;
+    padding: 22px 0;
+  }
+  .guide dt {
+    display: flex;
+    gap: 6px 14px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .palette {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media print {
+  .palette span {
+    background: var(--selected-color, var(--swatch));
+  }
+  .guide .actions {
+    display: flex !important;
+  }
+  .guide dl > div,
+  .palette {
+    break-inside: avoid;
+  }
+  .guide dl > div {
+    padding: 12px 0;
+  }
+  .guide dd > * + p,
+  .guide .note {
+    font-size: 11pt;
+  }
+}

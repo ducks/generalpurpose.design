@@ -1,23 +1,19 @@
 +++
 title = "Colophon"
-description = "Type, materials, tools and color specifications for General Purpose Design."
+description = "The type, artwork and tools behind the General Purpose Design site."
 [extra]
-label = "Construction notes / Studio edition"
-swatches = [
-{name="Industrial seafoam",hex="#A8C8B9"},
-{name="Machine ivory",hex="#F1EDE3"},
-{name="Graphite",hex="#242825"},
-{name="Oxidized orange",hex="#C65D36"},
-{name="Deep machine green",hex="#38554B"},
-{name="Brushed aluminum",hex="#B8BDB8"}
-]
+label = "GPD / CONSTRUCTION NOTES"
 +++
-The green is paint. The ivory is paper. The tiny orange square marks the piece on display.
+The [Soft Serve duck](/examples/soft-serve/) sits beside the name and fits in a browser tab. The same face appears on the drafting board in both studio illustrations.
 
-## Lettering
+## Paper and ink
 
-Daniel Feldt’s Manufaktur Black forms the nameplate. Wilco Loft Sans Treble sets the section titles and the motto on the studio label. The site serves both as WOFF2 webfonts. The smaller figures use your computer’s monospace. The reading face is its sans serif.
+The day illustration uses a warm paper texture and a vermilion bill. At night the desk lamp lights the drawing while the page turns charcoal. Both scenes come from the approved AI-generated studio studies.
 
-## Fabrication
+## Type
 
-Zola, a static site generator written in Rust, turns Markdown and Tera templates into HTML. Python looks after the inventory. Inkscape, ImageMagick and Chromium handle proofs and images.
+Vault Alarm sets the headings, Atkinson Hyperlegible the body text and Berkeley Mono the labels. See the [GPD style guide](/patterns/) for live examples of headings, body text and captions. The project exhibits keep their own lettering.
+
+## Tools
+
+Zola builds the pages from Markdown and Tera templates. The [project catalog](/projects/) has its own [release feed](/projects/rss.xml).

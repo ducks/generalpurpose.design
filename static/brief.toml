@@ -1,0 +1,23 @@
+schema_version = 1
+version = "1.0"
+name = "The General Purpose Brief"
+principle = "Reuse before redesign."
+required_deliverables = ["brief", "identity", "standards", "applications", "website", "assets"]
+
+[requirements]
+preserve_approved_assets = true
+real_document_routes = true
+no_anchor_navigation = true
+light_and_dark = true
+responsive = true
+accessible = true
+public_safe_downloads = true
+reproducible_build = true
+fictional_commerce_is_demo_only = true
+
+[example]
+id = "GP-001"
+title = "Mainline Coffee"
+brief_route = "/projects/mainline-coffee/"
+concept = true
+website_status = "planned"

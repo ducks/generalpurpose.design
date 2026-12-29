@@ -70,6 +70,33 @@ Start with the thing you wanted to make.
         return folder
 
 
+def prepare_soft_fonts(fonts):
+    kit = Path(os.getenv("SOFT_KIT") or Path.home() / "Downloads/GPD-Soft-Serve.zip")
+    atkinson = ROOT.parent / "fonts/Atkinson-Hyperlegible-Font-Print-and-Web-2020-0514.zip"
+    for filename in (
+        "vault-alarm-regular.woff2",
+        "atkinson-hyperlegible-regular.woff2",
+        "berkeley-mono-regular.woff2",
+        "atkinson-hyperlegible-bold.woff2",
+    ):
+        target = fonts / filename
+        if target.exists():
+            continue
+        source = kit
+        member = "SoftServe/private-fonts/" + filename
+        if filename == "atkinson-hyperlegible-bold.woff2":
+            source = atkinson
+            member = atkinson.stem + "/Web Fonts/WOFF2/Atkinson-Hyperlegible-Bold-102a.woff2"
+            extracted = atkinson.parent / "atkinson" / member
+            if extracted.exists():
+                shutil.copyfile(extracted, target)
+                continue
+        if not source.exists():
+            raise SystemExit(f"Supply {source} or install {target}")
+        with ZipFile(source) as archive:
+            target.write_bytes(archive.read(member))
+
+
 def prepare(bundle):
     fonts = ROOT / "static/fonts"
     fonts.mkdir(parents=True, exist_ok=True)
@@ -98,11 +125,16 @@ def prepare(bundle):
             font.write_bytes(data)
     if not font.read_bytes().startswith(b"wOF2"):
         raise ValueError("Invalid Mainline Rail font")
+    prepare_soft_fonts(fonts)
+    for entry in (ROOT / "scripts/webfonts.sha256").read_text().splitlines():
+        digest, path = entry.split()
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Unexpected webfont in {path}. Replace it with the approved file.")
     inventory()
 
 
 def optimize():
-    for name in ("Mainline-001", "Dining-Car"):
+    for name in ("Mainline-001", "Dining-Car", "mainline-001-editorial"):
         subprocess.run(
             [
                 "magick",
@@ -110,7 +142,7 @@ def optimize():
                 "-resize",
                 "900x",
                 "-quality",
-                "90",
+                "91" if name == "mainline-001-editorial" else "90",
                 RAIL / (name + "-900.webp"),
             ],
             check=True,

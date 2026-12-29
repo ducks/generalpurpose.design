@@ -241,3 +241,10 @@ body:has([value="day"]:checked) .actions a:hover {background: var(--ln-noodles);
   .paper {outline-color: black; color: black}
   .mast, .price {color: black}
 }
+
+.project-link {
+  border-top: 1px solid var(--red);
+  padding: 16px var(--gutter);
+  font-weight: bold;
+}
+.project-link a:hover {color: var(--accent)}

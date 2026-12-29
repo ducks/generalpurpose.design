@@ -1,0 +1,26 @@
+Project and constraints
+What are we making? Which tools, deadlines and approved choices are fixed? What can change?
+
+Audience
+Who arrives, from where? Write their first question and the action that answers it.
+
+Evidence
+Which working example supports the claim? How can a teammate reproduce it?
+
+Page map
+For each route, give a title, reader question, main action and next destination. Which page deserves a bookmark?
+
+Visual hierarchy
+What should stand out first? Describe the motif, type sizes and color roles. What stays aligned in both themes?
+
+Assets and rights
+List sources, permissions, credits, alt text and fallbacks. Which files can travel with this brief?
+
+Responsive behavior
+What stays visible on a phone? What stacks, wraps or changes crop at double text size?
+
+Empty and error states
+What appears before the first item? If a dependency is missing, how does the reader recover and verify success?
+
+Acceptance checks
+Describe one journey from a direct link to a visible result. Repeat by keyboard, on a phone and in both themes. Compare with approved proofs. Who reviews the differences?

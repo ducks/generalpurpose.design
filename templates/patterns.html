@@ -1,0 +1,97 @@
+{% extends "soft.html" %}
+{% block head %}
+<link rel="stylesheet" href="/soft/patterns.css">
+<script defer src="/soft/patterns.js"></script>
+{% endblock %}
+{% block content %}
+<article class="guide">
+<small>{{ section.extra.label }}</small>
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+
+<section>
+<h2>Typography</h2>
+<p>Start with the words people need to find. For an open studio notice, that’s the event name, the hours and the way in.</p>
+<dl>
+  <div>
+    <dt>Page title <code>h1</code></dt>
+    <dd>
+      <div class="page-title" data-type>Open studio</div>
+      <p>Give each page one title. Set it close in Vault Alarm Regular. Write in sentence case and let the type style supply the capitals.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Section heading <code>h2</code></dt>
+    <dd>
+      <div class="section-title" data-type>Getting here</div>
+      <p>Use a short phrase a reader can scan. Leave more space above the heading than below it so it stays with the text it introduces.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Body text <code>p</code></dt>
+    <dd>
+      <p data-type>The studio is open from <strong>10 am to 4 pm</strong> on Saturday. Come through the courtyard and look for the orange door. The entrance on the left is step-free.</p>
+      <p>Set paragraphs in Atkinson Hyperlegible with a line height of 1.5. Aim for 60–72 characters per line. Use bold for the detail a reader might come back to check.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Folio <code>small</code></dt>
+    <dd>
+      <small data-type>03 / STUDIO NOTES</small>
+      <p>Keep recurring labels short. Berkeley Mono lines up the numbers, and the accent separates the label from the title.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Caption <code>figcaption</code></dt>
+    <dd>
+      <figure>
+        <div class="brand"><i aria-hidden="true"></i></div>
+        <figcaption data-type>Fig. 01 / The <a href="/examples/soft-serve/">Soft Serve mark</a>. The two openings in the bill let the paper show through.</figcaption>
+      </figure>
+      <p>Place the caption just below the artwork. Point out a detail worth a second look.</p>
+    </dd>
+  </div>
+</dl>
+<p class="note">The <a href="/colophon/">colophon</a> lists the typefaces used here. <span id="measure-key" hidden>Measurements show the type size and line height in your browser.</span></p>
+</section>
+
+<section>
+<h2>Color</h2>
+<p>Give each color a job. The paper and ink carry the reading. Orange marks a point of interest. Thin rules separate groups without boxing them in.</p>
+<ul class="palette">
+{% for name in ["Paper","Ink","Accent","Rule","Bill"] %}
+  <li><span data-swatch="{{ name | lower }}"></span>{{ name }}</li>
+{% endfor %}
+</ul>
+<p class="note">The bill has its own vermilion in daylight. At night it shares the accent orange. Use the darker daytime accent for small text.</p>
+</section>
+
+<section>
+<h2>Links and controls</h2>
+<dl>
+  <div>
+    <dt>Navigation</dt>
+    <dd>
+      <p>Header links turn orange on hover and stay orange on the current page. In a paragraph, underline the link so it’s easy to find. Try the <a href="/projects/">project catalog</a>.</p>
+      <p>Press Tab to see the focus outline. Keep space around it, especially when two actions sit side by side.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Paired actions</dt>
+    <dd>
+      <div class="actions"><a class="primary" href="/projects/">View projects →</a><a href="/examples/">See examples →</a></div>
+      <p>Fill the main action with ink. Underline the alternative. Use links for destinations and buttons for actions on this page.</p>
+    </dd>
+  </div>
+  <div>
+    <dt>Text field</dt>
+    <dd>
+      <label for="notice">Studio hours<span>Include the day and the opening and closing times.</span></label>
+      <textarea id="notice" autocomplete="off" rows="2">Saturday, 10 am to 4 pm</textarea>
+      <p>Keep the label and hint visible while someone types. Try editing the hours here. This sample stays on the page.</p>
+    </dd>
+  </div>
+</dl>
+</section>
+</article>
+{% endblock %}

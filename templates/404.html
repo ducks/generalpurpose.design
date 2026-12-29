@@ -1,1 +1,9 @@
-{% extends "base.html" %}{% block title %}Missing page · General Purpose Design{% endblock %}{% block content %}<section class="wrap title"><span class="tag">404 / Catalog error</span><h1>Misfiled.</h1><p>There’s nothing at this address. <a href="/projects/">Check the index.</a></p></section>{% endblock %}
+{% extends "soft.html" %}
+{% block content %}
+<article>
+<small>404 / PAGE MISSING</small>
+<h1>Back to the drawing board</h1>
+<p>We couldn’t find a page at this address. Check the spelling or browse the project catalog.</p>
+<div class="actions"><a class="primary" href="/">Home</a><a href="/projects/">Projects →</a></div>
+</article>
+{% endblock %}

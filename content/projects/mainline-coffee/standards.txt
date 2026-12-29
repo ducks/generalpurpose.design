@@ -1,0 +1,21 @@
+MAINLINE COFFEE / GP–001
+Identity kit 1.0 · General Purpose Design · Jake Goldsborough
+
+Mainline is a fictional Portland coffee roaster imagined as a passenger railway in 1976.
+These files are for reviewing the concept. No transfer of ownership or permission for
+commercial use is implied. Confirm reproduction rights before reuse.
+
+Mainline.svg is the primary mark. Express.svg names the coffee category.
+Emblem.svg fits a stamp or small label. Use Ink on light stock and Cream on dark.
+Keep at least one lowercase i stem of clear space. Preserve proportions and the
+continuous tracks. From top to bottom, signal red #BB151B, orange #EF560B, gold
+#F8A008. Cream #FFF1D9 and espresso #401B12 complete the print palette.
+
+Brand lettering uses Mainline Rail 1.020. The studio site uses Vault Alarm,
+Atkinson Hyperlegible and Berkeley Mono. Obtain fonts separately from their owners.
+Use the supplied vectors for the logo.
+
+Original identity and artwork proofs from the Mainline 1.4 design bundle.
+Bag, mug and 150 × 54 mm ticket PDFs are visual proofs. Confirm dielines,
+material, bleed, ink and output color with a printer before production.
+The manifest lists each file and its SHA-256 digest.
