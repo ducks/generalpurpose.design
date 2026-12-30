@@ -202,10 +202,18 @@ class Site(unittest.TestCase):
 
     def test_manual(self):
         project = Path("projects/general-purpose-design")
-        if read(ROOT / "content" / project / "index.md").get("draft"):
-            self.assertFalse((PUBLIC / project).exists())
-            for path in ["index.html", "projects/index.html", "projects/rss.xml"]:
-                self.assertNotIn(str(project), (PUBLIC / path).read_text())
+        studio = (PUBLIC / project / "index.html").read_text()
+        self.assertIn('href="/">View the site', studio)
+        self.assertIn('class="studio-proof"', studio)
+        self.assertIn(
+            'href="/projects/general-purpose-design/"', (PUBLIC / "projects/index.html").read_text()
+        )
+        self.assertIn(
+            ORIGIN + "/projects/general-purpose-design/",
+            [item.text for item in ET.parse(PUBLIC / "projects/rss.xml").findall(".//item/link")],
+        )
+        for chapter in ("study", "manual", "patterns", "examples", "brief"):
+            self.assertFalse((PUBLIC / project / chapter).exists())
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
             subprocess.run(["zola", "build", "--drafts", "-o", site], cwd=ROOT, check=True)
@@ -249,7 +257,7 @@ class Site(unittest.TestCase):
             self.assertTrue((book / route / "index.html").is_file(), route)
         studio = (book / "index.html").read_text()
         self.assertIn('href="/">View the site', studio)
-        self.assertIn('href="/projects/general-purpose-design/study/"', studio)
+        self.assertIn('href="/examples/soft-serve/"', studio)
         for heading in (
             "The brief",
             "The idea",
