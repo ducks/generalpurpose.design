@@ -84,7 +84,7 @@ Start with docs/adding-projects.md. See docs/content.md for metadata, docs/compo
 
 ## GP-003 · General Purpose Design
 
-Preview the draft with `make setup && zola serve --drafts`. Open the project index at `http://127.0.0.1:1111/projects/` and select General Purpose Design. The illustrated studio starts at `/projects/general-purpose-design/`. The earlier field manual cover is at `/projects/general-purpose-design/study/`. Regular builds omit the draft and its chapters.
+Preview the draft with `make setup && zola serve --drafts`. Open the project index at `http://127.0.0.1:1111/projects/` and select General Purpose Design. The studio brief starts at `/projects/general-purpose-design/`. Its live preview opens the real homepage. Follow Projects back to GP–003 to see the brief inside itself. Use Start over to return the preview to the homepage. The earlier field manual cover is at `/projects/general-purpose-design/study/`. Regular builds omit the draft and its chapters.
 
 The project record, artwork, styles, script and plain text brief live in `content/projects/general-purpose-design/`. Edit `brief.txt` once for the rendered text and download. The chapters live in `content/exhibits/general-purpose-design/`. Keep the draft flags in the project record and exhibit section in sync.
 

@@ -222,7 +222,7 @@ class Site(unittest.TestCase):
             self.assertNotIn(f'href="/{path}/"', catalog)
             self.assertTrue((site / path / "index.html").is_file())
             detail = (site / "projects" / project / "index.html").read_text()
-            if project in ("mainline-coffee", "live-noods"):
+            if "brief" in read(projects[piece["extra"]["project"]])["extra"]:
                 self.assertNotIn(f'href="/{path}/"', detail)
             else:
                 self.assertIn(f'href="/{path}/"', detail)
@@ -242,6 +242,19 @@ class Site(unittest.TestCase):
         ]
         for route in routes:
             self.assertTrue((book / route / "index.html").is_file(), route)
+        studio = (book / "index.html").read_text()
+        self.assertIn('href="/">View the site', studio)
+        self.assertIn('href="/projects/general-purpose-design/study/"', studio)
+        for heading in (
+            "The brief",
+            "The idea",
+            "Identity",
+            "Standards",
+            "Applications",
+            "Website",
+            "Assets",
+        ):
+            self.assertIn(f"<h2>{heading}</h2>", studio)
         brief = (book / "brief/index.html").read_text()
         self.assertEqual(
             unescape(re.search(r"<pre[^>]*>(.*?)</pre>", brief, re.S)[1]),
