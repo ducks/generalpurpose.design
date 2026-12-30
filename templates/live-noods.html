@@ -1,0 +1,68 @@
+{% extends "design-brief.html" %}
+{% block project_extras %}{% endblock %}
+{% block cover_art %}
+<fieldset class="frontage">
+<legend>Street view</legend>
+<label><input type="radio" name="street" value="day">Day</label>
+<label><input type="radio" name="street" value="night" checked>Night</label>
+<img class="day" src="roadside-day.webp" width="1536" height="1024" alt="The roadside marquee beside the restaurant in daylight.">
+<img class="night" src="{{ brief.art }}" width="{{ brief.width }}" height="{{ brief.height }}" alt="{{ brief.alt }}" fetchpriority="high">
+</fieldset>
+{% endblock %}
+{% block work %}
+{% set info = load_data(path="data/noods.toml") %}
+<section class="brief-pair">
+<div>
+<h2>Identity</h2>
+<p>Miss Miso dives headfirst into a bowl of ramen. Her heels stick up above the steam. The cream outline keeps the whole sign together against the sky.</p>
+<figure><a class="sign" href="Live-Noods.svg"><img src="Live-Noods.svg" alt="Live Noods · Lick It Up!" width="1774" height="887"></a>
+<figcaption>The full sign · <a href="Live-Noods.svg">Inspect the lettering ↗</a></figcaption></figure>
+</div>
+<div>
+<h3>Below the neon</h3>
+<p>The letters on the light box change with the bill. Three lines tell you what to expect before you get to the door.</p>
+<figure><a class="lightbox" href="marquee.svg"><img src="marquee.svg" width="960" height="300" alt="Hand pulled noodles. Live entertainment. Open late."></a>
+<figcaption>The marquee · <a href="marquee.svg">Inspect the signboard ↗</a></figcaption></figure>
+</div>
+</section>
+<section class="brief-section">
+<h2>Standards</h2>
+<div class="chips">
+{% for color in [["Porcelain","FFF0CE"],["Lacquer","0A0706"],["Lipstick","DA0000"],["Neon","FF4998"],["Noodles","FFCC00"],["Peach","FFC17F"]] %}
+<div><span style="background-color: #{{ color[1] }}"></span>{{ color[0] }} <code>#{{ color[1] }}</code></div>
+{% endfor %}
+</div>
+<div class="type-row">
+<div><h3>The menu in type</h3>
+<p>Wilco Loft Sans Treble announces the show in capitals. The menu uses plain sans serif for ingredients. Prices and showtimes sit in a column of fixed-width figures so you can scan them in a hurry.</p>
+<p>Use lipstick red on porcelain in daylight and neon pink on lacquer after dark. Leave the sign’s outline intact. At browser-tab size, keep just the <a href="favicon.svg">steaming bowl</a>.</p></div>
+<figure class="specimen">
+<img src="miss-miso.png" alt="Miss Miso in the ramen bowl" width="380" height="466">
+<strong>Hand pulled<br>noodles</strong>
+<div>{{ info.bowls[0][0] }} <b>${{ info.bowls[0][2] }}</b></div>
+<span>{{ info.bowls[0][1] }}</span>
+</figure>
+</div>
+</section>
+<section class="brief-section">
+<h2>Applications</h2>
+<div class="type-row">
+<figure><a href="applications.webp"><img loading="lazy" src="applications.webp" width="1536" height="1024" alt="An embroidered Live Noods jacket, neon window sign, matchbook and empty bowl."></a>
+<figcaption>Jacket, window, matches and bowl · Concept studies</figcaption></figure>
+<div><h3>One last sip</h3>
+<p>The back of a satin jacket has room for the whole act. The matchbook gets the name in red. On the bowl, the punch line waits at the bottom.</p>
+<p>Finish the broth and there it is, in lipstick script. <em>Lick It Up!</em></p></div>
+</div>
+</section>
+<section class="brief-section">
+<h3>The kitchen lineup</h3>
+<div class="lineup">
+{% for photo in info.portraits %}
+<figure><a href="food/{{ photo.image }}.webp"><img loading="lazy" src="food/{{ photo.image }}.webp" width="800" height="1000" alt="{{ photo.alt }}"></a><figcaption>{{ photo.title }}</figcaption></figure>
+{% endfor %}
+</div>
+</section>
+{% endblock %}
+{% block preview %}
+<figure class="site-proof"><a href="{{ brief.website }}"><img loading="lazy" src="venue.webp" alt="Visit Live Noods · Dinner and a show"></a><figcaption>Live Noods · Night view</figcaption></figure>
+{% endblock %}

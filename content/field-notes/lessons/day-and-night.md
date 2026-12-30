@@ -9,7 +9,7 @@ label = "GP–002 / CONSTRUCTION"
 next = "/projects/live-noods/night/"
 action = "Notes · What does nighttime look like?"
 +++
-Open [Live Noods](/projects/live-noods/) and find **See the menu**. Keep your eye on the link while you switch from Night to Day. Now do it again and watch the windows behind the sign.
+Open [Live Noods](/projects/live-noods/) and select **View the site**. Find **See the menu**. Keep your eye on the link while you switch from Night to Day. Now do it again and watch the windows behind the sign.
 
 The first pass tells you whether you can still find dinner. The second tells you what time it is. Give each a separate pass in your own design.
 

@@ -8,6 +8,7 @@ const pages = {
   home: "/",
   catalog: "/projects/",
   mainline: rail,
+  liveNoods: "/projects/live-noods/",
   method: "/brief/",
   about: "/about/",
   colophon: "/colophon/",
@@ -30,6 +31,7 @@ async function run() {
     b = await chromium.launch({ executablePath: process.env.CHROMIUM });
     await require("./manual.cjs")(b);
     await require("./soft.cjs")(b,host,output);
+    await require("./noods.cjs")(b, host, output);
     await require("./storefront.cjs")(b, host, output);
     const p = await b.newPage({ reducedMotion: "reduce", colorScheme: "dark" });
     const failures = [];

@@ -1,0 +1,52 @@
+@import url(palette.css);
+@font-face {
+  font-family: Loft;
+  src: url("../../fonts/WilcoLoftSans-Treble.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.frontage { min-width: 0; border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: auto auto 1fr; align-self: center }
+.frontage legend,.frontage input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%) }
+.frontage img { grid-area: 1 / 1 / 2 / -1 }
+.frontage label {
+  grid-area: 1 / 1; align-self: end; z-index: 1; margin: 0 0 16px 16px;
+  background: var(--ln-keyline); color: var(--ln-outline); cursor: pointer;
+  font: 16px/44px m,monospace; text-transform: uppercase; padding-inline: 16px;
+}
+.frontage label + label { grid-column: 2; margin-left: 0 }
+.frontage label:has(:checked),.frontage label:hover { color: var(--ln-keyline); background: var(--ln-neon) }
+.frontage label:has(:focus-visible) { outline: 3px solid var(--ln-noodles); outline-offset: 3px; z-index: 2 }
+.frontage .day,.frontage:has([value="day"]:checked) .night { display: none }
+.frontage:has([value="day"]:checked) .day { display: block }
+.sign,.lightbox { display: grid; place-items: center; aspect-ratio: 2; background: var(--ln-keyline); padding: 6% 12% }
+.lightbox { background: var(--ln-lipstick) }
+.chips,.lineup { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; margin-block: 24px; font-weight: bold }
+.chips span { display: block; height: 82px; border: var(--rule); margin-bottom: 10px }
+.chips code { display: block; font: 16px m,monospace }
+.specimen { background: var(--ln-outline); color: var(--ln-keyline); padding: 8%; outline: 6px double var(--ln-lipstick); outline-offset: -14px; font: 18px/1.4 Arial,sans-serif }
+.design-brief .specimen img { float: right; width: 22% }
+.specimen strong { display: block; font: 700 clamp(40px,5cqw,92px)/.9 Loft,sans-serif; text-transform: uppercase; color: var(--ln-lipstick) }
+.specimen div { clear: both; display: flex; justify-content: space-between; border-top: 5px double var(--ln-lipstick); margin-top: 18px; padding-block: 14px 4px; font-size: 1.25em; font-weight: bold }
+.specimen b { color: var(--ln-lipstick); font-family: monospace }
+.lineup { grid-template-columns: repeat(5,1fr); margin-bottom: 0 }
+.lineup a { display: block }
+@media screen and (max-width: 900px) {
+  .chips { grid-template-columns: repeat(3,1fr) }
+  .lineup { grid-template-columns: repeat(3,1fr) }
+}
+@media screen and (max-width: 600px) {
+  .chips,.lineup { grid-template-columns: repeat(2,1fr) }
+  .chips span { height: 54px }
+  .specimen { padding: 28px; font-size: 16px }
+  .specimen strong { font-size: 10vw }
+}
+@media print {
+  .frontage label { display: none }
+  .specimen strong { font-size: 26pt }
+  .chips,.brief-section:has(.lineup) { break-inside: avoid }
+  .chips,.lineup { gap: 8px; margin-block: 10px; font-size: 9pt }
+  .chips code { font-size: 8pt }
+  .chips span { height: 36px }
+  .related { display: none }
+  .design-brief { print-color-adjust: exact }
+}
