@@ -82,6 +82,8 @@ Copy a page in `content/examples/`. Use a unique filename, title, description an
 
 Start with docs/adding-projects.md. See docs/content.md for metadata, docs/components.md for templates, docs/typography.md for fonts, and docs/deployment.md for Caddy, release verification and rollback. The design record is in docs/identity.md and docs/decisions. Release notes are in CHANGELOG.md. Merging to main publishes to GitHub Pages after checks pass.
 
+See [optional static analytics](analytics/README.md) for new Moist sites.
+
 ## GP-003 · General Purpose Design
 
 Preview the draft with `make setup && zola serve --drafts`. Open the project index at `http://127.0.0.1:1111/projects/` and select General Purpose Design. The studio brief starts at `/projects/general-purpose-design/`. Its live preview opens the real homepage. Follow Projects back to GP–003 to see the brief inside itself. Use Start over to return the preview to the homepage. The earlier field manual cover is at `/projects/general-purpose-design/study/`. Regular builds omit the draft and its chapters.

@@ -1,0 +1,17 @@
+name: GPD static site analytics
+description: Install an origin-locked GoatCounter loader into a rendered Pages artifact
+inputs:
+  directory:
+    description: Rendered public directory
+    required: true
+  hostname:
+    description: Production hostname (defaults to the artifact CNAME)
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SITE_DIR: ${{ inputs.directory }}
+        SITE_HOST: ${{ inputs.hostname }}
+      run: python3 "$GITHUB_ACTION_PATH/install.py" "$SITE_DIR" --hostname "$SITE_HOST" --production
