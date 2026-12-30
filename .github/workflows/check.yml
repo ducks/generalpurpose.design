@@ -14,33 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v31
       - name: Restore webfonts
         env:
-          MANUFAKTUR: ${{ vars.MANUFAKTUR_WOFF2 }}
-          WILCO: ${{ vars.WILCO_WOFF2 }}
-          VAULT_ALARM: ${{ vars.VAULT_ALARM_WOFF2 }}
-          ATKINSON: ${{ vars.ATKINSON_WOFF2 }}
-          ATKINSON_BOLD: ${{ vars.ATKINSON_BOLD_WOFF2 }}
-          BERKELEY_MONO: ${{ vars.BERKELEY_MONO_WOFF2 }}
-          FLYRAIL_MEDIUM: ${{ secrets.FLYRAIL_MEDIUM_WOFF2 }}
-          FLYRAIL_CONDENSED: ${{ secrets.FLYRAIL_CONDENSED_WOFF2 }}
-          FLYRAIL_WIDE: ${{ secrets.FLYRAIL_WIDE_WOFF2 }}
-        run: |
-          mkdir -p static/fonts
-          printf %s "$MANUFAKTUR" | base64 -d > static/fonts/Manufaktur-Black.woff2
-          printf %s "$WILCO" | base64 -d > static/fonts/WilcoLoftSans-Treble.woff2
-          printf %s "$FLYRAIL_MEDIUM" | base64 -d > content/projects/mainline-coffee/Flyrail-Medium.woff2
-          printf %s "$FLYRAIL_CONDENSED" | base64 -d > content/projects/mainline-coffee/Flyrail-Condensed.woff2
-          printf %s "$FLYRAIL_WIDE" | base64 -d > content/projects/mainline-coffee/Flyrail-Wide.woff2
-          printf %s "$VAULT_ALARM" | base64 -d > static/fonts/vault-alarm-regular.woff2
-          printf %s "$ATKINSON" | base64 -d > static/fonts/atkinson-hyperlegible-regular.woff2
-          printf %s "$ATKINSON_BOLD" | base64 -d > static/fonts/atkinson-hyperlegible-bold.woff2
-          printf %s "$BERKELEY_MONO" | base64 -d > static/fonts/berkeley-mono-regular.woff2
-          sha256sum -c scripts/webfonts.sha256
+          MANUFAKTUR_WOFF2: ${{ vars.MANUFAKTUR_WOFF2 }}
+          WILCO_WOFF2: ${{ vars.WILCO_WOFF2 }}
+          VAULT_ALARM_WOFF2: ${{ secrets.VAULT_ALARM_WOFF2 }}
+          ATKINSON_WOFF2: ${{ secrets.ATKINSON_WOFF2 }}
+          ATKINSON_BOLD_WOFF2: ${{ secrets.ATKINSON_BOLD_WOFF2 }}
+          BERKELEY_MONO_WOFF2: ${{ secrets.BERKELEY_MONO_WOFF2 }}
+          FLYRAIL_MEDIUM_WOFF2: ${{ secrets.FLYRAIL_MEDIUM_WOFF2 }}
+          FLYRAIL_CONDENSED_WOFF2: ${{ secrets.FLYRAIL_CONDENSED_WOFF2 }}
+          FLYRAIL_WIDE_WOFF2: ${{ secrets.FLYRAIL_WIDE_WOFF2 }}
+        run: python3 scripts/restore_fonts.py
+      - uses: cachix/install-nix-action@v31
       - run: nix develop --command make release
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: public
   deploy:

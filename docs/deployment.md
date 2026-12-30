@@ -2,14 +2,20 @@
 
 The catalog workflow checks pull requests and publishes main to generalpurpose.design. The custom domain is set in GitHub Pages settings. Check the workflow and the live site after pushing. Revert a bad change on main to roll back.
 
-Six studio WOFF2 files use Actions variables. Flyrail requires three separate Actions secrets named FLYRAIL_MEDIUM_WOFF2, FLYRAIL_CONDENSED_WOFF2 and FLYRAIL_WIDE_WOFF2. Confirm embedding and hostname coverage before configuring them or publishing either output. Base64 carries the bytes through text fields. Only when updating fonts, refresh scripts/webfonts.sha256 and run these commands from the project root.
+The two existing Actions variables are MANUFAKTUR_WOFF2 and WILCO_WOFF2. Store the other seven verified files as repository Actions secrets. Confirm embedding and hostname coverage before publication. The restore step checks every input against `scripts/webfonts.sha256` before writing any files. A manual run on a feature branch tests the build without uploading a Pages artifact or deploying.
 
+To provision missing inputs from an authorized checkout, verify the local files first and run only the commands needed.
+
+    sha256sum -c scripts/webfonts.sha256
     base64 -w0 static/fonts/Manufaktur-Black.woff2 | gh variable set MANUFAKTUR_WOFF2
     base64 -w0 static/fonts/WilcoLoftSans-Treble.woff2 | gh variable set WILCO_WOFF2
-    base64 -w0 static/fonts/vault-alarm-regular.woff2 | gh variable set VAULT_ALARM_WOFF2
-    base64 -w0 static/fonts/atkinson-hyperlegible-regular.woff2 | gh variable set ATKINSON_WOFF2
-    base64 -w0 static/fonts/atkinson-hyperlegible-bold.woff2 | gh variable set ATKINSON_BOLD_WOFF2
-    base64 -w0 static/fonts/berkeley-mono-regular.woff2 | gh variable set BERKELEY_MONO_WOFF2
+    base64 -w0 static/fonts/vault-alarm-regular.woff2 | gh secret set VAULT_ALARM_WOFF2
+    base64 -w0 static/fonts/atkinson-hyperlegible-regular.woff2 | gh secret set ATKINSON_WOFF2
+    base64 -w0 static/fonts/atkinson-hyperlegible-bold.woff2 | gh secret set ATKINSON_BOLD_WOFF2
+    base64 -w0 static/fonts/berkeley-mono-regular.woff2 | gh secret set BERKELEY_MONO_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Medium.woff2 | gh secret set FLYRAIL_MEDIUM_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Condensed.woff2 | gh secret set FLYRAIL_CONDENSED_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Wide.woff2 | gh secret set FLYRAIL_WIDE_WOFF2
 
 # Release and recovery
 
