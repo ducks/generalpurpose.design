@@ -18,14 +18,15 @@ Open http://127.0.0.1:1111/ and stop with Ctrl+C. If the port is occupied use `z
 | Command | Result |
 | --- | --- |
 | make setup | Install and verify webfonts and validate identifiers |
-| make preview | Preview drafts and the Mainline store together on port 14131 |
-| make proof | Preview the published catalog and local store together on port 14125 |
+| make preview | Preview drafts, Mainline and Live Noods together on port 14131 |
+| make proof | Preview the published catalog and both local sites on port 14125 |
 | make project SLUG=example-project | Scaffold an unpublished Markdown project |
 | make optimize | Rebuild responsive and social variants of the locomotive and the dining car |
 | make fmt or make format | Format Python helpers |
 | make lint | Check Python formatting, lint, JS syntax and local Zola links |
-| make build | Generate public/ and dist/mainline/ |
+| make build | Generate public/, dist/mainline/ and dist/live-noods/ |
 | make storefront | Build the standalone Mainline site in dist/mainline/ |
+| make venue | Build the standalone Live Noods site in dist/live-noods/ |
 | make test | Build, check output, and publish a second project in a disposable directory |
 | make check | Lint and test |
 | make screenshots | Exercise the browser and update proofs in docs/screenshots |
@@ -44,6 +45,12 @@ Run `make storefront` to generate the independent static site in `dist/mainline/
 Edit `storefront/content/` for editorial pages and `data/services.toml` for coffees. The storefront build stages the selected artwork, theme controls and product pages in a temporary tree. The catalog and demo cart use the same data. Cart choices are local to this browser. The store never processes orders.
 
 Run `make check` for both builds, links, identity checks and the asset manifest. Run `make screenshots` with the browser prerequisites above for keyboard navigation, cart updates, theme isolation, reloading, mobile and print proofs. See [the storefront decision](docs/decisions/008-mainline-storefront.md).
+
+## Live Noods
+
+Use the same `make preview` server for [Design Brief 002](http://127.0.0.1:14131/projects/live-noods/) and the [venue](http://127.0.0.1:14131/live-noods/). The menu, tonight’s bill and souvenirs have separate pages. Their former studio URLs redirect to the venue. The studio’s `make dev` server alone does not mount the standalone sites.
+
+Edit the brief in `content/projects/live-noods/` and `templates/live-noods.html`. Edit the restaurant in `venue/`. Both read `data/noods.toml` and use the original project artwork. Run `make venue` to build the restaurant or `node scripts/noods.cjs` to exercise the combined preview with the browser dependencies above. See [the split](docs/decisions/010-live-noods-brief.md).
 
 ## Soft Serve
 

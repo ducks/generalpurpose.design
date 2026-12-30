@@ -55,6 +55,18 @@ class Site(unittest.TestCase):
                 self.assertIn('content="0; url=/projects/mainline-coffee/"', redirect)
                 self.assertTrue((root / "projects/mainline-coffee/index.html").exists())
                 continue
+            if file.parent.parent == root / "projects/live-noods" and file.parent.name in (
+                "menu",
+                "tonight",
+                "souvenirs",
+            ):
+                target = (
+                    read(BOOK / "live-noods/index.md")["extra"]["brief"]["website"]
+                    + file.parent.name
+                    + "/"
+                )
+                self.assertIn(f'content="0; url={target}"', file.read_text())
+                continue
             page = Links()
             html = file.read_text()
             page.feed(html)
@@ -83,6 +95,36 @@ class Site(unittest.TestCase):
             for src in re.findall(r"url\(([^)]+)\)", file.read_text()):
                 src = src.strip().strip(chr(34)).strip(chr(39))
                 self.assertTrue((file.parent / src).is_file(), src)
+
+    def test_venue(self):
+        root = ROOT / "dist/live-noods"
+        slug = "projects/live-noods"
+        brief = (PUBLIC / slug / "index.html").read_text()
+        website = read(ROOT / "content" / slug / "index.md")["extra"]["brief"]["website"]
+        self.check_links(root, website.rstrip("/"))
+        self.assertIn(f'href="{website}"', brief)
+        self.assertNotIn("lighting.js", brief)
+        for heading in (
+            "The brief",
+            "The idea",
+            "Identity",
+            "Standards",
+            "Applications",
+            "Website",
+            "Assets",
+        ):
+            self.assertIn(f"<h2>{heading}</h2>", brief)
+        for route in ("", "menu", "tonight", "souvenirs"):
+            html = (root / route / "index.html").read_text()
+            self.assertIn(f'href="{ORIGIN}/{slug}/"', html)
+            self.assertIn('src="/lighting.js"', html)
+            self.assertNotIn("project-link", html)
+        self.assertIn("Off the bill", (root / "404.html").read_text())
+        self.assertEqual([root / "WilcoLoftSans-Treble.woff2"], list(root.rglob("*.woff2")))
+        self.assertEqual(
+            (root / "Live-Noods.svg").read_bytes(),
+            (BOOK / "live-noods/Live-Noods.svg").read_bytes(),
+        )
 
     def test_storefront(self):
         root = ROOT / "dist/mainline"
@@ -180,7 +222,7 @@ class Site(unittest.TestCase):
             self.assertNotIn(f'href="/{path}/"', catalog)
             self.assertTrue((site / path / "index.html").is_file())
             detail = (site / "projects" / project / "index.html").read_text()
-            if project == "mainline-coffee":
+            if project in ("mainline-coffee", "live-noods"):
                 self.assertNotIn(f'href="/{path}/"', detail)
             else:
                 self.assertIn(f'href="/{path}/"', detail)

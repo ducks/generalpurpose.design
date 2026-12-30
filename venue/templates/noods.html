@@ -1,0 +1,92 @@
+{% set root = config.extra.prefix %}
+{% set canonical = config.base_url ~ "/404.html" %}
+{% if current_url %}{% set canonical = current_url %}{% endif %}
+{% set info = load_data(path="noods.toml") %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if view == "missing" %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ config.base_url }}/social.jpg">
+<link rel="icon" href="{{ root }}favicon.svg">
+<link rel="stylesheet" href="{{ root }}palette.css">
+<link rel="stylesheet" href="{{ root }}venue.css">
+</head>
+<body class="{{ view }}">
+<button class="skip" hidden>Skip to content</button>
+<header>
+<a href="{{ root }}"><img src="{{ root }}Live-Noods.svg" alt="Live Noods · Lick It Up! — Home" width="1774" height="887"></a>
+<nav aria-label="Main">{% include "noods-nav.html" %}</nav>
+<fieldset class="lighting">
+<legend>Live Noods color scheme</legend>
+<label><input type="radio" name="lighting" autocomplete="off" value="day">Day</label>
+<label><input type="radio" name="lighting" autocomplete="off" value="night" checked>Night</label>
+</fieldset>
+<script src="{{ root }}lighting.js"></script>
+</header>
+<main id="main" tabindex="-1" accesskey="m">
+{% if view == "home" %}
+<section class="street">
+<div class="roadside" role="img" aria-label="The Live Noods marquee beside a row of red lanterns on a rain-wet Portland street."></div>
+<div class="pitch"><p class="label">Portland, Oregon</p>
+<h1>Dinner<br>and a <br>show.</h1>
+<div class="actions"><a href="{{ root }}menu/">See the menu</a><a href="{{ root }}tonight/">Tonight’s bill</a></div></div>
+</section>
+<a class="marquee" href="{{ root }}menu/">
+<img class="wing" loading="lazy" src="./food/hand-pulled.webp" alt="" width="800" height="1000">
+<span><img loading="lazy" src="./marquee.svg" alt="Hand Pulled Noodles · Live Entertainment · Open Late" width="960" height="300">
+<span class="label">View the menu →</span></span>
+<img class="wing" loading="lazy" src="./food/extra-hot.webp" alt="" width="800" height="1000">
+</a>
+
+{% elif view == "menu" %}
+<div class="spread">
+<section class="paper">
+<div class="mast"><h1>Hand Pulled<br>Noodles</h1><img src="../miss-miso.png" width="380" height="466" alt="Miss Miso diving into a bowl of noodles"></div>
+<dl>{% for row in info.bowls %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd><dd class="price">${{ row[2] }}</dd></div>{% endfor %}</dl>
+<dl class="extras">{% for row in info.extras %}<div><dt>{{ row[0] }}</dt><dd class="price">${{ row[1] }}</dd></div>{% endfor %}</dl>
+</section>
+<fieldset class="portraits">
+<legend>Kitchen lineup</legend>
+{% for photo in info.portraits %}
+<label><input type="radio" name="portrait" id="{{ photo.image }}"{% if loop.first %} checked{% endif %} aria-label="{{ photo.title }}">
+<img src="../food/{{ photo.image }}.webp" width="800" height="1000" alt=""></label>
+<figure>
+<img src="../food/{{ photo.image }}.webp" width="800" height="1000" alt="{{ photo.alt }}"{% if not loop.first %} fetchpriority="low"{% endif %}>
+<figcaption><span class="label">No. 0{{ loop.index }}</span>{{ photo.title }}</figcaption>
+</figure>
+{% endfor %}
+</fieldset>
+</div>
+{% elif view == "tonight" %}
+<section class="bill">
+<h1>Tonight’s bill</h1>
+<ol>{% for act in info.bill %}<li><time datetime="{{ act[0] }}">{{ act[1] }}</time>{{ act[2] }}</li>{% endfor %}</ol>
+<p class="label">Last call for noodles · 1:30 AM</p>
+</section>
+{% elif view == "missing" %}
+<section class="bill">
+<h1>Off the bill</h1>
+<p>That page is missing. <a href="{{ root }}">Back to Live Noods →</a></p>
+</section>
+{% else %}
+<section class="goods">
+<h1>Souvenirs</h1>
+<figure><img src="../applications.webp" width="1536" height="1024" alt="Embroidered Live Noods jacket, the neon storefront and a matchbook beside an empty ramen bowl.">
+<figcaption>Satin jacket. Pocket matches. One last sip.</figcaption></figure>
+<p>Empty the bowl and it says “Lick It Up!”</p>
+</section>
+{% endif %}
+</main>
+<footer><nav aria-label="Footer">{% include "noods-nav.html" %}</nav>
+<p>A fictional Portland venue by <a href="{{ config.extra.brief }}">General Purpose Design</a>.</p>
+<a href="{{ config.extra.brief }}">GP–002 / Design brief ↗</a></footer>
+</body>
+</html>

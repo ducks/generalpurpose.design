@@ -24,3 +24,7 @@ For an authorized release, unpack into a new versioned directory. Use an atomic 
 ## Mainline host
 
 The GPD workflow uploads only `public/`. The independent Mainline output is `dist/mainline/`, built by `make storefront`. It expects its own origin root and `404.html` as the host’s missing-page response. Keep its publication separate. Before publishing the cross-site links, verify the host, typeface permissions, canonical URL and return link to Design Brief 001. The temporary loopback preview rewrites those links locally.
+
+## Live Noods host
+
+The provisional venue origin is `https://live-noods.generalpurpose.design/` in GP–002’s brief metadata. Confirm the address, artwork permissions and Wilco Loft Sans webfont license before publishing. Build with `make venue`. The separate root is `dist/live-noods/` with its own `404.html`. Verify the venue is available before publishing links or redirects from the studio.

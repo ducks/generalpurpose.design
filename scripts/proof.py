@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import storefront
+import venue
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -31,6 +32,8 @@ class Preview(SimpleHTTPRequestHandler):
         root = Path(self.directory)
         if urlsplit(self.path).path.startswith("/mainline/"):
             root = root / "mainline"
+        elif urlsplit(self.path).path.startswith(venue.PREFIX):
+            root = root / venue.PREFIX.strip("/")
         content = (root / "404.html").read_bytes()
         self.send_response(404)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -52,6 +55,7 @@ if __name__ == "__main__":
         else:
             shutil.copytree(ROOT / "public", site)
         storefront.attach(site)
+        venue.attach(site)
         handler = partial(Preview, directory=str(site))
         server = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", args.port), handler))
         print(f"Local proof at http://127.0.0.1:{args.port}/", flush=True)

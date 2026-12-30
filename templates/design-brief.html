@@ -18,7 +18,9 @@
 {% if brief.download %}<a {% if not brief.website %}class="primary" {% endif %}href="{{ brief.download }}" download>Download assets ↓</a>{% endif %}
 </div>
 </div>
+{% block cover_art %}
 <img src="{{ brief.art }}" {% if brief.small %}srcset="{{ brief.small }} 900w, {{ brief.art }} {{ brief.width }}w" sizes="(max-width: 800px) 96vw, 63vw"{% endif %} width="{{ brief.width }}" height="{{ brief.height }}" alt="{{ brief.alt }}" fetchpriority="high">
+{% endblock %}
 </div>
 {% block divider %}{% endblock %}
 <section class="brief-pair">
