@@ -27,6 +27,8 @@ lint: setup
 	node --check content/projects/live-noods/lighting.js
 	zola check --skip-external-links
 test: build
+	python3 -m unittest discover -s analytics
+	node --check analytics/gpd-analytics.js
 	python3 -m unittest discover -s scripts -p 'test_*.py' -v
 check: lint test
 screenshots: build
