@@ -27,10 +27,8 @@ For an authorized release, unpack into a new versioned directory. Use an atomic 
 
 
 
-## Mainline host
+## Project sites on Pages
 
-The GPD workflow uploads only `public/`. The independent Mainline output is `dist/mainline/`, built by `make storefront`. It expects its own origin root and `404.html` as the host’s missing-page response. Keep its publication separate. Before publishing the cross-site links, verify the host, typeface permissions, canonical URL and return link to Design Brief 001. The temporary loopback preview rewrites those links locally.
+The Pages workflow publishes `public/` only. After the studio build, `scripts/mount_sites.py` builds Mainline at `/mainline/` and Live Noods at `/live-noods/` using the studio origin for canonical URLs and previews. It also updates the studio links and the three legacy venue redirects. The root Pages 404 handles missing paths. Drafts stay local.
 
-## Live Noods host
-
-The provisional venue origin is `https://live-noods.generalpurpose.design/` in GP–002’s brief metadata. Confirm the address, artwork permissions and Wilco Loft Sans webfont license before publishing. Build with `make venue`. The separate root is `dist/live-noods/` with its own `404.html`. Verify the venue is available before publishing links or redirects from the studio.
+To prepare for separate hosting, use `make storefront` and `make venue` for the independent outputs in `dist/mainline/` and `dist/live-noods/`. Confirm hostnames, webfont coverage and return links before switching the studio back to separate domains.

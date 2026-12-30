@@ -36,6 +36,10 @@ Open http://127.0.0.1:1111/ and stop with Ctrl+C. If the port is occupied use `z
 
 For browser checks supply playwright-core 1.65.1 and its matching Chromium. In an isolated directory install with npm, run its playwright-core install chromium command and set NODE_PATH to that directory’s node_modules. No Node code runs on the web server. Browser checks start a temporary loopback server on port 14123.
 
+## GitHub Pages
+
+`make build` places the studio and both working projects in `public/`. The Pages workflow serves `/mainline/` and `/live-noods/` under the studio domain. The independent builds in `dist/` still target their own origins. Use `make proof` to inspect the combined production output locally.
+
 ## Mainline Coffee
 
 Use `make preview` to review both sites on **one local server**. Open http://127.0.0.1:14131/projects/mainline-coffee/ and select **View the site**, or open http://127.0.0.1:14131/mainline/ directly. Stop with Ctrl+C and restart after edits. The preview combines temporary builds and gives each site its own 404. The GPD development server from `make dev` handles the studio alone.

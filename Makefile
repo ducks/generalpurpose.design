@@ -20,6 +20,7 @@ venue: setup
 	python3 scripts/venue.py
 build: setup
 	zola build
+	python3 scripts/mount_sites.py
 	python3 scripts/storefront.py
 	python3 scripts/venue.py
 project:
