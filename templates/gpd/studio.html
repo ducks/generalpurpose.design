@@ -1,16 +1,87 @@
-{% extends "soft.html" %}
-{% block content %}
-<article>
-<small>GP–003 / IDENTITY</small>
-<h1>{{ page.title }}</h1>
-<p>I needed a mark I could put on a drawing board and shrink to fit in a browser tab. Both jobs went to the duck.</p>
+{% extends "design-brief.html" %}
+{% block cover_art %}
+<div class="studio-cover" role="img" aria-label="The Soft Serve duck on a drawing board beside a window overlooking the lake."></div>
+{% endblock %}
+{% block work %}
+<section class="brief-pair">
+<div>
+<h2>Identity</h2>
+<h3>Soft Serve · 06</h3>
+<p>The bill started out as a pair of round ends with a little rise between them. Cover the eyes and it looks like a loaf of bread. Put the dots back and somebody’s looking at you.</p>
+<p>Try the duck at the size of a browser icon. The holes in the bill can go. The space between the eyes and the bill has to stay.</p>
+</div>
+<div class="duck-test">
+<div class="ducks">
+{% for mode in ["light","dark"] %}<a href="/soft/soft-serve-{{ mode }}.svg"><img src="/soft/soft-serve-{{ mode }}.svg" width="120" height="70" alt="Soft Serve duck · {{ mode }} artwork"></a>{% endfor %}
+</div>
+<label hidden for="duck-size">Mark width <output for="duck-size">120 px</output>
+<input type="range" id="duck-size" min="16" max="120" value="120"></label>
+</div>
+</section>
+<section class="brief-section">
+<h2>Standards</h2>
+<div class="type-row">
+<div>
+<h3>Paper and ink</h3>
+<p>In daylight, the bill is vermilion against warm paper. After dark the eyes turn cream and the bill picks up the orange of the desk lamp. Try the switch at the top of the page.</p>
+</div>
+<div class="inks">
+{% for ink in [["Paper","ffedd1"],["Ink","282828"],["Bill","ed4a18"],["Night bill","fe8019"]] %}
+<div><span style="background-color: #{{ ink[1] }}"></span>{{ ink[0] }} <code>#{{ ink[1] | upper }}</code></div>
+{% endfor %}
+</div>
+</div>
+<div class="type-row lettering">
+<div><h3>Three voices</h3>
+<p>Vault Alarm puts the studio name over the door. Atkinson Hyperlegible carries the story. Berkeley Mono keeps the project numbers in line.</p>
+<a href="/patterns/">Open the style guide →</a></div>
+<div class="specimen">
+<small>GP–003 / Portland, Oregon</small>
+<strong>Good design for<br> general purposes.</strong>
+<p>Two dots and a very wide bill.</p>
+</div>
+</div>
+</section>
+<section class="brief-section">
+<h2>Applications</h2>
+<p>One side of the card tells you where to find me. The other side is all bill.</p>
+<div class="cards">
 <figure>
-<div class="studio-cover" role="img" aria-label="The Soft Serve duck on a drafting table overlooking the lake."></div>
-<figcaption>Switch the theme to see the studio at a different hour.</figcaption>
+<div class="card address">
+<strong>General<br>Purpose<br>Design.</strong>
+<span>Jake Goldsborough<br>Portland, Oregon</span>
+<code>generalpurpose.design</code>
+</div>
+<figcaption>Front · Studio card study</figcaption>
 </figure>
-{% set p = page %}{% include "project-extras.html" %}
-<h2>From the sketchbook</h2>
-<p>An <a href="{{ page.path }}study/">earlier study</a> paired a geometric fan with a field manual for building websites. The <a href="/patterns/">current style guide</a> shows the type, colors and controls that came with the duck.</p>
-<a class="row" href="/projects/">← All projects</a>
-</article>
+<figure>
+<div class="card face"><img src="/soft/soft-serve-dark.svg" alt="Cream eyes and orange bill on charcoal" width="120" height="70"></div>
+<figcaption>Back · 3½ × 2 in at actual print size</figcaption>
+</figure>
+</div>
+<p class="caption">Print at 100% to check the size. The paper, ink and trim still need a physical proof.</p>
+</section>
+{% endblock %}
+{% block preview %}
+<a href="/" target="_top">Back to the drawing board →</a>
+{% endblock %}
+{% block project_extras %}
+<section class="studio-proof" hidden aria-label="Working studio website">
+<div class="proof-bar">
+<strong>Live preview</strong>
+<button type="button">Start over ↺</button>
+</div>
+<template><iframe title="Explore General Purpose Design" loading="lazy" src="/"></iframe></template>
+</section>
+<section class="brief-pair">
+<div><h3>Studio files</h3>
+<div class="file-links">
+<a href="/soft/soft-serve-light.svg" download>Day mark ↓</a>
+<a href="/soft/soft-serve-dark.svg" download>Night mark ↓</a>
+<a href="/soft/favicon.svg" download>Favicon ↓</a>
+<a href="/soft/paper.png" download>Paper ↓</a>
+</div></div>
+<div><h3>From the sketchbook</h3>
+<p>Before the duck there was a geometric fan. The <a href="{{ page.path }}study/">earlier study</a> paired it with a field manual for building websites.</p></div>
+</section>
 {% endblock %}

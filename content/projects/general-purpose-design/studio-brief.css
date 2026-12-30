@@ -1,0 +1,55 @@
+.design-brief [hidden] { display: none }
+.brief-cover { grid-template-columns: 36% 1fr; align-items: center }
+.brief-intro h1 { font-size: 6.9cqw }
+.design-brief a:is(:hover,:active),.proof-bar button:is(:hover,:active) { color: var(--orange); text-decoration: none }
+.design-brief .primary:is(:hover,:active) { color: var(--paper); background: var(--orange) }
+.ducks,.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.ducks { border: var(--rule) }
+.ducks a { background: #ffedd1 url(../../soft/paper.png); display: grid; place-items: center; min-height: 180px }
+.ducks a + a { background: #282828 }
+.ducks img { width: var(--mark,120px); max-width: 100% }
+.duck-test label { font-size: 18px }
+.duck-test output { float: right; font: 16px m,monospace }
+#duck-size { width: 100%; height: 44px; margin: 0; accent-color: var(--orange) }
+.inks { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; font-size: 18px; font-weight: bold }
+.inks span { display: block; height: 90px; border: var(--rule); margin-bottom: 8px }
+.inks code { display: block; font: 15px m,monospace }
+.lettering { padding-top: var(--gutter); border-top: var(--rule) }
+.specimen strong,.address strong { display: block; font: 5cqw/.98 var(--display); text-transform: uppercase }
+.specimen small { display: block; margin-bottom: 12px }
+.specimen p { margin-top: 12px }
+.cards { gap: var(--gutter); margin-block: var(--gutter) }
+.card { aspect-ratio: 7/4; container-type: inline-size; border: 1px solid #544b38 }
+.address { background: #ffedd1 url(../../soft/paper.png); color: #282828; display: flex; flex-direction: column; align-items: start; justify-content: space-between; padding: 5% }
+.address strong { font-size: 10.7cqw }
+.address span { font: 4.2cqw/1.1 a,sans-serif }
+.address code { color: #bc390d; font: 3.5cqw m,monospace }
+.face { display: grid; place-items: center; background: #282828 }
+.face img { width: 66% }
+.studio-proof { border: var(--rule); margin-bottom: var(--gutter) }
+.proof-bar { background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: space-between; padding-inline: 14px; font: 16px m,monospace }
+.proof-bar button { font: inherit; padding-inline: 6px }
+.proof-bar button:is(:hover,:active) { background: var(--paper) }
+.studio-proof iframe { display: block; border: 0; width: 100%; height: clamp(480px,61cqw,85vh) }
+.file-links { display: flex; flex-wrap: wrap; gap: 0 22px }
+.file-links a { display: inline-flex; align-items: center; min-height: 44px }
+@media screen and (max-width: 1000px) {
+  .inks { grid-template-columns: repeat(2,1fr) }
+  .inks span { height: 48px }
+}
+@media screen and (max-width: 800px) {
+  .brief-cover,.cards { grid-template-columns: minmax(0,1fr) }
+  .brief-intro h1 { font-size: min(18vw,98px) }
+  .specimen strong { font-size: 10vw }
+  .ducks a { min-height: 130px }
+}
+@media print {
+  .brief-intro h1 { font-size: 30pt }
+  .studio-proof,.duck-test label,.related { display: none }
+  .cards { grid-template-columns: repeat(2,3.5in); gap: 4mm; break-inside: avoid }
+  .design-brief { print-color-adjust: exact }
+  .inks { gap: 4px; font-size: 8pt }
+  .inks code { font-size: 7pt }
+  .inks span { height: 30px }
+  .ducks a { min-height: 100px }
+}

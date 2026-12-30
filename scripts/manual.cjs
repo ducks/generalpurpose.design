@@ -23,12 +23,41 @@ async function verify(browser) {
   await page.goto(new URL("/projects/", host).href);
   await page.click('.entry[href="/projects/general-purpose-design/"]');
   assert.equal(page.url(), host + "/");
+  const preview = page.frameLocator(".studio-proof iframe");
+  await page.locator(".studio-proof").scrollIntoViewIfNeeded();
+  await preview.locator(".hero .primary").click();
+  await preview.locator('.entry[href="/projects/general-purpose-design/"]').click();
+  await preview.locator(".brief-intro").waitFor();
+  assert.equal(await preview.locator("iframe").count(), 0);
+  await page.click(".proof-bar button");
+  await preview.locator(".hero").waitFor();
+  await page.locator("#duck-size").focus();
+  await page.keyboard.press("Home");
+  assert.equal(await page.locator(".ducks img").first().evaluate(img => img.width), 16);
+  await page.keyboard.press("End");
+  assert.equal(await page.locator(".duck-test output").textContent(), "120 px");
+  await page.click(".brief-intro .primary");
+  assert.equal(page.url(), new URL("/", host).href);
+  await page.goto(host + "/");
   await page.click('footer a[href="/projects/"]');
   assert.equal(page.url(), new URL("/projects/", host).href);
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const colorScheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme });
+      await page.goto(host + "/");
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      await page.locator(".studio-proof").scrollIntoViewIfNeeded();
+      await preview.locator(".hero").waitFor();
+      await preview.locator("body").evaluate(() => document.fonts.ready);
+      assert(await preview.locator("html").evaluate(el => el.scrollWidth === el.clientWidth));
+      await page.screenshot({
+        path: output + "/studio-brief-" + width + "-" + colorScheme + ".jpg",
+        fullPage: true,
+      });
+      if (width === 1440 && colorScheme === "dark")
+        await page.pdf({ path: output + "/studio-brief.pdf", format: "A4", printBackground: true });
       for (const route of routes) {
         await page.goto(host + "/" + route);
         assert.equal(

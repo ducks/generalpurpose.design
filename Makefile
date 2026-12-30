@@ -37,6 +37,7 @@ lint: setup
 	node --check scripts/soft.cjs
 	node --check scripts/manual.cjs
 	node --check content/projects/general-purpose-design/site.js
+	node --check content/projects/general-purpose-design/studio-brief.js
 	node --check scripts/noods.cjs
 	node --check static/soft/patterns.js
 	node --check static/studio/mode.js
