@@ -19,3 +19,7 @@
     if (event.key === key || event.key === null) restore();
   });
 })();
+
+const skip = document.querySelector(".skip");
+skip.hidden = false;
+skip.onclick = () => document.querySelector("main").focus();

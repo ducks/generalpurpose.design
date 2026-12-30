@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="poster">
+<div>
+<h1>Coffee for<br>the long haul.</h1>
+<p>Small-batch coffee, inspired by the golden era of rail travel.</p>
+<div class="actions"><a class="button" href="{{ root }}coffee/">Current departures <span aria-hidden="true">→</span></a><a class="button secondary" href="{{ root }}subscriptions/">Subscriptions</a></div>
+</div>
+<img src="{{ root }}mainline-001-flyrail.webp" srcset="{{ root }}mainline-001-flyrail-900.webp 900w, {{ root }}mainline-001-flyrail.webp 1983w" sizes="(max-width: 930px) 90vw, 58vw" width="1983" height="793" alt="Locomotive 001 rounds a wooded bend in the evening sun." fetchpriority="high">
+</section>
+<div class="stripe"></div>
+<nav class="destinations" aria-label="Destinations">
+{% for dest in config.extra.destinations %}
+<a href="{{ root }}{{ dest[0] }}/">
+<strong>{{ dest[2] }}</strong>
+<span>{{ dest[3] }}</span>
+<span aria-hidden="true">→</span>
+</a>
+{% endfor %}
+</nav>
+{% endblock %}

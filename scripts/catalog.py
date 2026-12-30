@@ -15,9 +15,9 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "content/projects"
-BUNDLE = Path.home() / "Downloads/Mainline-Bundle-1.4.zip"
+BUNDLE = ROOT.parent / "fonts/Flyrail.zip"
 RAIL = BOOK / "mainline-coffee"
-FONT = "MainlineRail-Regular.woff2"
+FLYRAIL = ("Flyrail-Medium.woff2", "Flyrail-Condensed.woff2", "Flyrail-Wide.woff2")
 
 
 def read(file):
@@ -70,6 +70,33 @@ Start with the thing you wanted to make.
         return folder
 
 
+def prepare_soft_fonts(fonts):
+    kit = Path(os.getenv("SOFT_KIT") or Path.home() / "Downloads/GPD-Soft-Serve.zip")
+    atkinson = ROOT.parent / "fonts/Atkinson-Hyperlegible-Font-Print-and-Web-2020-0514.zip"
+    for filename in (
+        "vault-alarm-regular.woff2",
+        "atkinson-hyperlegible-regular.woff2",
+        "berkeley-mono-regular.woff2",
+        "atkinson-hyperlegible-bold.woff2",
+    ):
+        target = fonts / filename
+        if target.exists():
+            continue
+        source = kit
+        member = "SoftServe/private-fonts/" + filename
+        if filename == "atkinson-hyperlegible-bold.woff2":
+            source = atkinson
+            member = atkinson.stem + "/Web Fonts/WOFF2/Atkinson-Hyperlegible-Bold-102a.woff2"
+            extracted = atkinson.parent / "atkinson" / member
+            if extracted.exists():
+                shutil.copyfile(extracted, target)
+                continue
+        if not source.exists():
+            raise SystemExit(f"Supply {source} or install {target}")
+        with ZipFile(source) as archive:
+            target.write_bytes(archive.read(member))
+
+
 def prepare(bundle):
     fonts = ROOT / "static/fonts"
     fonts.mkdir(parents=True, exist_ok=True)
@@ -87,22 +114,27 @@ def prepare(bundle):
             name = next(n for n in files.namelist() if Path(n).name == filename)
             target.write_bytes(files.read(name))
 
-    font = RAIL / FONT
-    if not font.exists():
-        if not bundle.exists():
-            raise SystemExit(f"Supply {bundle} or copy type/{FONT} to {RAIL}")
-        with ZipFile(bundle) as archive:
-            data = archive.read("Mainline/type/" + FONT)
-            if not data.startswith(b"wOF2"):
-                raise ValueError("Expected a WOFF2 file")
-            font.write_bytes(data)
-    if not font.read_bytes().startswith(b"wOF2"):
-        raise ValueError("Invalid Mainline Rail font")
+    for name in FLYRAIL:
+        target = RAIL / name
+        if not target.exists():
+            if not bundle.exists():
+                raise SystemExit(f"Supply {bundle} or install {target}")
+            with ZipFile(bundle) as archive:
+                target.write_bytes(archive.read("Flyrail/" + name))
+    prepare_soft_fonts(fonts)
+    verify_fonts()
     inventory()
 
 
+def verify_fonts():
+    for entry in (ROOT / "scripts/webfonts.sha256").read_text().splitlines():
+        digest, path = entry.split()
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Unexpected webfont in {path}. Replace it with the approved file.")
+
+
 def optimize():
-    for name in ("Mainline-001", "Dining-Car"):
+    for name in ("Mainline-001", "Dining-Car", "mainline-001-flyrail"):
         subprocess.run(
             [
                 "magick",
@@ -110,7 +142,7 @@ def optimize():
                 "-resize",
                 "900x",
                 "-quality",
-                "90",
+                "91" if name == "mainline-001-flyrail" else "90",
                 RAIL / (name + "-900.webp"),
             ],
             check=True,
@@ -118,11 +150,13 @@ def optimize():
     subprocess.run(
         [
             "magick",
-            RAIL / "Mainline-001.webp",
+            RAIL / "mainline-001-flyrail.webp",
             "-resize",
-            "1200x630^",
+            "1200x630",
+            "-background",
+            "#282828",
             "-gravity",
-            "East",
+            "Center",
             "-extent",
             "1200x630",
             "-quality",
@@ -134,12 +168,7 @@ def optimize():
 
 
 def package():
-    if (
-        hashlib.sha256((RAIL / FONT).read_bytes()).hexdigest()
-        != "bc3d2fd599776a39657deb9afbf21f766869ceabfc90aabf6d17dce17ca66c4e"
-    ):
-        raise ValueError("Release requires the original Mainline Rail 1.02 webfont")
-
+    verify_fonts()
     version = tomllib.loads((ROOT / "config.toml").read_text())["extra"]["version"]
     if version not in (ROOT / "CHANGELOG.md").read_text() or not re.fullmatch(
         r"\d{4}\.\d+\.\d+", version

@@ -1,0 +1,48 @@
+{% extends "soft.html" %}
+{% block head %}
+<link rel="stylesheet" href="/soft/brief.css">
+{% if page.extra.style %}<link rel="stylesheet" href="{{ page.path }}{{ page.extra.style }}">{% endif %}
+{% if page.extra.script %}<script defer src="{{ page.path }}{{ page.extra.script }}"></script>{% endif %}
+{% endblock %}
+{% block content %}
+{% set brief = page.extra.brief %}
+<article class="design-brief">
+<div class="brief-cover">
+<div class="brief-intro">
+<small><a href="/projects/">Projects</a> &nbsp;/&nbsp; {{ page.title }}</small>
+<h1>{{ page.title }}.</h1>
+<small>Design brief {{ page.extra.id | replace(from="GP-",to="") }}</small>
+<p>{{ page.description }}</p>
+<div class="actions">
+{% if brief.website %}<a class="primary" href="{{ brief.website }}">View the site ↗</a>{% endif %}
+{% if brief.download %}<a {% if not brief.website %}class="primary" {% endif %}href="{{ brief.download }}" download>Download assets ↓</a>{% endif %}
+</div>
+</div>
+<img src="{{ brief.art }}" {% if brief.small %}srcset="{{ brief.small }} 900w, {{ brief.art }} {{ brief.width }}w" sizes="(max-width: 800px) 96vw, 63vw"{% endif %} width="{{ brief.width }}" height="{{ brief.height }}" alt="{{ brief.alt }}" fetchpriority="high">
+</div>
+{% block divider %}{% endblock %}
+<section class="brief-pair">
+<div><h2>The brief</h2><p>{{ brief.assignment }}</p><p>{{ brief.constraints }}</p></div>
+<div><h2>The idea</h2>{{ page.content | safe }}</div>
+</section>
+{% block work %}{% endblock %}
+<section class="brief-pair">
+<div><h2>Website</h2><p>{{ brief.experience }}</p>
+{% if brief.website %}
+{% block preview %}{% if brief.preview %}<figure class="site-proof"><a href="{{ brief.website }}"><img loading="lazy" src="{{ brief.preview }}" alt="Visit the {{ page.title }} storefront"></a><figcaption>{{ brief.preview_caption }}</figcaption></figure>
+{% else %}<a href="{{ brief.website }}">View the site ↗</a>{% endif %}{% endblock %}
+{% endif %}</div>
+<div><h2>Assets</h2><p>{{ brief.assets }}</p>
+{% if brief.download %}<p><a href="{{ brief.download }}" download>Download assets · v{{ brief.version }} ↓</a> &nbsp; <a href="{{ brief.download }}.sha256">SHA-256</a></p>{% endif %}</div>
+</section>
+{% block project_extras %}{% set p = page %}{% include "project-extras.html" %}{% endblock %}
+<section class="related">
+<h2>More projects</h2>
+{% set projects = get_section(path="projects/_index.md") %}
+{% for other in projects.pages | sort(attribute="extra.id") %}
+{% if other.path != page.path and not other.draft %}<a href="{{ other.path }}">{{ other.extra.id }} / {{ other.title }} →</a>{% endif %}
+{% endfor %}
+<a href="/projects/">All projects →</a>
+</section>
+</article>
+{% endblock %}

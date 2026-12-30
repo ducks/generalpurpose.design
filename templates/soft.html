@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/studio/mode.js"></script>
+{% set title = "Back to the drawing board" %}
+{% set description = "Page missing. Browse the projects or return home." %}
+{% if page %}{% set title = page.title %}{% set description = page.description %}
+{% elif section %}{% set title = section.title %}{% set description = section.description %}{% if not description %}{% set description = config.description %}{% endif %}{% endif %}
+<title>{{ title }} · {% if current_path and current_path == "/" %}Portland, Oregon{% elif title == config.title %}{{ page.extra.id }}{% else %}{{ config.title }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+{% if current_url %}<link rel="canonical" href="{{ current_url }}">{% else %}<link rel="canonical" href="{{ config.base_url }}/404.html"><meta name="robots" content="noindex">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{% if page and page.extra.social %}{{ page.permalink }}{{ page.extra.social }}{% else %}{{ get_url(path='soft/studio-day.webp') }}{% endif %}">
+<link rel="alternate" type="application/rss+xml" title="Project releases" href="/projects/rss.xml">
+{% for size in [16,32,48] %}<link rel="icon" type="image/png" sizes="{{ size }}x{{ size }}" href="/soft/icon-{{ size }}.png">
+{% endfor %}<link rel="icon" type="image/svg+xml" href="/soft/favicon.svg">
+<link rel="stylesheet" href="/soft/foundation.css">
+<link rel="stylesheet" href="/soft/fonts.css">
+<link rel="stylesheet" href="/soft/site.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<button class="skip" hidden>Skip to content</button>
+<header>
+<a class="brand" href="/" aria-label="General Purpose Design home"><i aria-hidden="true"></i>General Purpose Design</a>
+<nav aria-label="Main">
+{% for name in config.extra.navigation %}
+{% set path = "/" ~ name | lower ~ "/" %}
+<a href="{{ path }}"{% if current_path and current_path == path %} aria-current="page"{% elif current_path and path in current_path %} aria-current="true"{% endif %}>{{ name }}</a>
+{% endfor %}
+{% include "scheme.html" %}
+</nav>
+</header>
+<main tabindex="-1" accesskey="m">{% block content %}{% endblock %}</main>
+<footer>
+{% for name in config.extra.navigation %}
+{% set path = "/" ~ name | lower ~ "/" %}
+<a href="{{ path }}"{% if current_path and current_path == path %} aria-current="page"{% elif current_path and path in current_path %} aria-current="true"{% endif %}>{{ name }}</a>
+{% endfor %}
+<a href="/projects/rss.xml">RSS</a>
+<button id="system" hidden>Use system theme</button>
+</footer>
+</body>
+</html>

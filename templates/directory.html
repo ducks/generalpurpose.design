@@ -1,0 +1,20 @@
+{% extends "soft.html" %}
+{% block content %}
+<article>
+<small>{{ section.extra.label }}</small>
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+{% for item in section.pages %}
+<a class="row entry" href="{{ item.path }}">
+{% if item.slug == "soft-serve" %}
+<div class="samples"><img src="/soft/soft-serve-light.svg" width="120" height="70" alt="Soft Serve on paper"></div>
+{% elif item.slug == "tributary" %}
+<span class="terminal">Placeville / Demo<br>r Reply → Enter Send</span>
+{% endif %}
+<strong>{{ item.title }} →</strong>
+{{ item.extra.problem }}
+</a>
+{% endfor %}
+<a class="row" href="/projects/">Browse projects →</a>
+</article>
+{% endblock %}

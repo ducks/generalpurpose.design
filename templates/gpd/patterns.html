@@ -1,0 +1,13 @@
+{% extends "gpd/book.html" %}
+{% block body %}
+<article>
+<small>GPD &nbsp; / &nbsp; <a href="{{ book.path }}">Home</a></small>
+<h1>{{ title }}</h1>
+<p>Choose the problem your reader has run into.</p>
+{% set section = get_section(path="exhibits/general-purpose-design/patterns/_index.md") %}
+{% for item in section.pages %}
+<a class="row" href="{{ item.path }}"><small>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</small><div><strong>{{ item.title }}</strong><br>{{ item.extra.problem }}</div>→</a>
+{% endfor %}
+<a class="next" href="{{ book.path }}examples/tributary/">See the Tributary page map →</a>
+</article>
+{% endblock %}

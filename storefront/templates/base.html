@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set root = config.extra.prefix %}
+{% set products = load_data(path="products.json") %}
+{% set title = "End of the line." %}
+{% set description = "This stop is off the map. Return to Mainline Coffee or browse current departures." %}
+{% if page %}{% set title = page.title %}{% set description = page.description %}
+{% elif section %}{% set title = section.title %}{% set description = section.description %}{% endif %}
+<script src="{{ root }}mode.js" data-key="mainline:scheme"></script>
+<title>{{ title }} · Mainline Coffee</title>
+<meta name="description" content="{{ description }}">
+{% if current_url %}<link rel="canonical" href="{{ current_url }}">{% else %}<link rel="canonical" href="{{ config.base_url }}/404.html"><meta name="robots" content="noindex">{% endif %}
+<meta property="og:image" content="{{ config.base_url }}/social.jpg">
+<meta property="og:title" content="{{ title }} · Mainline Coffee">
+<meta property="og:description" content="{{ description }}">
+<link rel="icon" href="{{ root }}mainline-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}foundation.css">
+{% if root != "/" %}<link rel="stylesheet" href="/soft/fonts.css">{% endif %}
+<link rel="stylesheet" href="{{ root }}flyrail.css">
+<link rel="stylesheet" href="{{ root }}store.css">
+<script type="application/json" id="catalog">{{ products | json_encode | safe }}</script>
+<script src="{{ root }}cart.js" defer></script>
+</head>
+<body>
+<button class="skip" hidden>Skip to content</button>
+<header>
+<a class="logo" href="{{ root }}" aria-label="Mainline Coffee home">
+{% for variant in ["light", "dark", "print"] %}<img class="{{ variant }}" src="{{ root }}mainline-lockup-{{ variant }}.svg" width="365" height="72" alt="">{% endfor %}
+</a>
+<nav aria-label="Main">
+{% for dest in config.extra.destinations %}
+{% set path = "/" ~ dest[0] ~ "/" %}
+<a href="{{ root }}{{ dest[0] }}/"{% if current_path and current_path == path %} aria-current="page"{% elif current_path and path in current_path %} aria-current="true"{% endif %}>{{ dest[1] }}</a>
+{% endfor %}
+</nav>
+<div class="tools">
+<a class="cargo" href="{{ root }}cart/"{% if current_path and current_path == "/cart/" %} aria-current="page"{% endif %}>
+<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 4h5l5 18h15M8 9h21l-3 9H10"/><circle cx="13" cy="27" r="1.5"/><circle cx="24" cy="27" r="1.5"/></svg>
+<span class="sr">Demo cart</span><span id="count" hidden></span>
+</a>
+{% include "scheme.html" %}</div>
+</header>
+<main tabindex="-1">{% block content %}{% endblock %}</main>
+<footer>
+<div><strong>Mainline Coffee</strong>A <a href="{{ config.extra.studio }}">General Purpose Design</a> concept. Fictional shop.</div>
+<button id="system" hidden>Use system theme</button>
+<div class="links">{% for name in ["Contact","Shipping","Wholesale"] %}<a href="{{ root }}{{ name | lower }}/">{{ name }}</a>{% endfor %}</div>
+</footer>
+</body>
+</html>

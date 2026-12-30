@@ -1,6 +1,8 @@
 # Assembly
 
-base.html supplies the skip link, navigation, SEO, optional scripts and footer. The title, theme, head and content blocks are overridable. record.html, photo.html and spec.html consume a project variable named p. The page template can set p to page before including them. Supply cover and alt together. The optional small source is 900 pixels wide. Match the full image width to the photo template or customize the source set.
+soft.html supplies the studio shell. project-extras.html matches writing to a GP number for links inside the exhibits. design-brief.html supplies the common project layout. See the fields in docs/content.md. directory.html lists examples. catalog.html lists dated projects. The style guide and cover each extend soft.html.
+
+For the original exhibit layouts, base.html supplies the skip link, navigation, SEO, optional scripts and footer. The title, theme, head and content blocks are overridable. record.html, photo.html and spec.html consume a project variable named p. The page template can set p to page before including them. Supply cover and alt together. The optional small source is 900 pixels wide. Match the full image width to the photo template or customize the source set.
 
 Markdown examples for trusted authors
 

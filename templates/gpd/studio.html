@@ -1,0 +1,16 @@
+{% extends "soft.html" %}
+{% block content %}
+<article>
+<small>GP–003 / IDENTITY</small>
+<h1>{{ page.title }}</h1>
+<p>I needed a mark I could put on a drawing board and shrink to fit in a browser tab. Both jobs went to the duck.</p>
+<figure>
+<div class="studio-cover" role="img" aria-label="The Soft Serve duck on a drafting table overlooking the lake."></div>
+<figcaption>Switch the theme to see the studio at a different hour.</figcaption>
+</figure>
+{% set p = page %}{% include "project-extras.html" %}
+<h2>From the sketchbook</h2>
+<p>An <a href="{{ page.path }}study/">earlier study</a> paired a geometric fan with a field manual for building websites. The <a href="/patterns/">current style guide</a> shows the type, colors and controls that came with the duck.</p>
+<a class="row" href="/projects/">← All projects</a>
+</article>
+{% endblock %}

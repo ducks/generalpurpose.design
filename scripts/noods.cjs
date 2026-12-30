@@ -4,7 +4,7 @@ const base = (process.env.ORIGIN || "http://127.0.0.1:1111") + "/projects/live-n
 const routes = ["", "menu/", "tonight/", "souvenirs/"];
 
 async function proof() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
   try {
     for (const width of [375, 768, 1440]) {
       const page = await browser.newPage({
@@ -28,7 +28,7 @@ async function proof() {
         assert(await page.evaluate(() => [...document.images].every(img => img.naturalWidth)));
         await page.screenshot({path: "/tmp/noods-" + width + "-" + i + ".jpg", fullPage: true});
         await page.keyboard.press("Tab");
-        assert(await page.locator(".skip:focus-visible").count());
+        assert(await page.locator("header a:focus-visible").count());
         if (path === "menu/") {
           const choices = page.locator(".portraits input");
           const active = page.locator(".portraits figure:visible");

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% set book = get_page(path="projects/general-purpose-design/index.md") %}
+<script src="{{ book.path }}site.js"></script>
+{% set title = page.title %}
+<title>{{ title }} · GP-003</title>
+<meta name="description" content="{{ title }} — GP-003, an editorial design study.">
+<link rel="canonical" href="{{ current_url }}">
+<meta property="og:image" content="{{ book.permalink }}mark.svg">
+<link rel="icon" href="{{ book.path }}mark.svg">
+<link rel="stylesheet" href="{{ book.path }}site.css">
+</head>
+<body>
+<button class="skip" hidden>Skip to content</button>
+<header>
+<a href="{{ book.path }}"{% if current_path == book.path %} aria-current="page"{% endif %}><img src="{{ book.path }}mark.svg" width="36" height="36" alt="">General Purpose Design</a>
+<nav aria-label="Main">
+{% for name in ["Manual","Patterns","Brief"] %}
+{% set path = book.path ~ name | lower ~ "/" %}
+<a href="{{ path }}"{% if current_path and current_path == path %} aria-current="page"{% elif current_path and path in current_path %} aria-current="true"{% endif %}>{{ name }}</a>
+{% endfor %}
+</nav>
+<select id="mode" aria-label="Color theme" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</header>
+<main tabindex="-1">
+{% block body %}
+<article>
+<small>GPD &nbsp; / &nbsp; {% if page.extra.problem %}<a href="{{ book.path }}patterns/">Patterns</a>{% elif page.slug == "tributary" %}<a href="{{ book.path }}manual/">Manual</a> &nbsp; / &nbsp; Worked example{% else %}<a href="{{ book.path }}">Home</a>{% endif %}</small>
+<h1>{{ title }}</h1>
+{{ page.content | safe }}
+{% if page.slug == "brief" %}
+<div class="actions"><button id="copy" hidden>Copy brief</button><a download href="{{ book.path }}brief.txt">Download text ↓</a><span role="status"></span></div>
+<pre tabindex="0">{{ load_data(path="content/projects/general-purpose-design/brief.txt",format="plain") }}</pre>
+{% endif %}
+<a class="next" href="{{ page.extra.next }}">{{ page.extra.action }} →</a>
+</article>
+{% endblock %}
+</main>
+<footer><a href="{{ book.path }}">{{ book.extra.id }} · Field manual</a> &nbsp; / &nbsp; <a href="/projects/">Project index</a></footer>
+</body>
+</html>

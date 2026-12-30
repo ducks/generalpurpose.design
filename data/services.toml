@@ -1,20 +1,32 @@
 [[service]]
 name = "Express"
+price = 1800
+flavor = "Dark chocolate, burnt sugar, walnut"
+body = "A short, heavy cup with a little bite at the end. Pull it straight for the platform or add steamed milk if you have time to sit down."
 roast = "Espresso"
 brew = "Short pull"
 note = "A small cup for the stretch between finding your keys and missing your train."
 [[service]]
 name = "Local"
+price = 1600
+flavor = "Toasted almond, caramel, red apple"
+body = "The pot we’d leave on the table. A round, easy house blend with enough sweetness to go back for a second cup after the toast is gone."
 roast = "House blend"
 brew = "Filter pot"
 note = "Stops at every table. Leave the pot within reach."
 [[service]]
 name = "Daybreak"
+price = 2000
+flavor = "Apricot, honey, black tea"
+body = "A bright cup for the first stretch of daylight. Brew it slowly and save the last few sips until the cup has cooled. That’s when the fruit comes through."
 roast = "Light roast"
 brew = "Pour-over"
 note = "For the first window seat of the morning. Allow time for the water to come through."
 [[service]]
 name = "Sleeper"
+price = 1800
+flavor = "Cocoa, fig, brown sugar"
+body = "A gentle decaf for the long ride home. A little time in the press brings out the cocoa. Particularly good with whatever’s left on the dessert trolley."
 roast = "Decaffeinated"
 brew = "French press"
 note = "A cup after dinner with some prospect of sleep."

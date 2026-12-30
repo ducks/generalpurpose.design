@@ -1,0 +1,101 @@
+.design-brief {
+  --gutter: clamp(24px, 3vw, 60px);
+  --rule: 1px solid var(--line);
+  max-width: none;
+  margin: 0 1.56cqw;
+  padding: 0 .78cqw;
+  font-size: clamp(18px, 1.47cqw, 25px);
+  line-height: 1.42;
+}
+.design-brief :is(img,svg) { display: block; width: 100%; height: auto }
+.design-brief figure { margin: 0 }
+.design-brief :is(figcaption,.caption) { font-size: .84em; margin: 12px 0 0 }
+.design-brief h2 { font-size: clamp(36px,4cqw,72px); line-height: 1; margin: 0 0 .4em }
+.design-brief h3 {
+  font: clamp(26px,2.5cqw,44px)/1.1 var(--display);
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+.design-brief p:last-child { margin-bottom: 0 }
+.brief-cover {
+  display: grid;
+  grid-template-columns: 32% minmax(0,1fr);
+  gap: 2%;
+  padding: 1.5cqw 0;
+}
+.brief-intro { padding: 1cqw 0; align-self: center }
+.brief-intro small {
+  text-transform: uppercase;
+  font-size: clamp(14px,1.12cqw,21px);
+  letter-spacing: .04em;
+  margin: 0 0 1.2em;
+}
+.brief-intro small:first-child { color: inherit }
+.brief-intro h1 { font-size: 7.05cqw; line-height: .96; margin: 0 0 .22em }
+.brief-intro p { max-width: 29ch; margin-bottom: 1.2em }
+.brief-intro .primary { padding: 12px 20px; font-size: clamp(17px,1.27cqw,24px) }
+.brief-cover > img { height: 100%; max-height: 37cqw; align-self: center; min-height: 0; object-fit: cover; object-position: 96% 50% }
+.design-brief .site-proof img { border: var(--rule) }
+.brief-pair, .brief-section, .related {
+  padding: var(--gutter) 0;
+  border-top: var(--rule);
+}
+.brief-pair, .type-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.brief-pair > div:first-child { padding-right: var(--gutter) }
+.brief-pair > div + div { border-left: var(--rule); padding-left: var(--gutter) }
+.type-row { gap: var(--gutter); margin-top: var(--gutter); align-items: center }
+.related { display: flex; gap: 20px 4vw; align-items: center; flex-wrap: wrap }
+.related h2 { margin: 0 auto 0 0 }
+.design-brief .project-link { border-top: var(--rule); padding: 16px 0; margin: 0 }
+@media screen and (max-width: 1060px) {
+  .brief-cover { grid-template-columns: 38% minmax(0,1fr) }
+  .brief-intro h1 { font-size: 8.4cqw }
+}
+@media screen and (max-width: 800px) {
+  .design-brief { margin: 0 4%; padding: 0 }
+  .brief-cover,.brief-pair,.type-row { grid-template-columns: minmax(0,1fr); gap: 24px }
+  .brief-cover { padding: 28px 0 0 }
+  .brief-cover > img { height: auto; max-height: none; aspect-ratio: 1.8 }
+  .brief-intro h1 { font-size: clamp(58px,17vw,102px); max-width: 5em }
+  .brief-intro p { max-width: 42ch }
+  .brief-pair > div:first-child { padding: 0 }
+  .brief-pair > div + div { border: 0; padding: 0 }
+}
+@media print {
+  .design-brief { font-size: 10pt; --gutter: 14pt }
+  .design-brief h2 { font-size: 22pt }
+  .design-brief h3 { font-size: 16pt }
+  .brief-intro small { font-size: 9pt }
+  .brief-cover,.brief-pair,.type-row,.related { break-inside: avoid }
+  .brief-cover { grid-template-columns: 38% minmax(0,1fr) }
+  .brief-intro h1 { font-size: 32pt }
+}
+
+.method {
+  max-width: 1120px;
+  margin-block: clamp(40px, 5vw, 80px);
+}
+.method h1 { margin-bottom: 24px }
+.method p { max-width: 62ch }
+.method h2 { border-top: 1px solid var(--line); padding-top: 24px }
+@media screen and (min-width: 900px), print {
+  .method {
+    display: grid;
+    grid-template-columns: 32% minmax(0,1fr);
+  }
+  .method > * { grid-column: 1 / -1 }
+  .method h2 { grid-column: 1; font-size: clamp(26px, 2.5vw, 36px); padding-right: 12px }
+  .method h2 + p { grid-column: 2; border-top: 1px solid var(--line) }
+  .method h2,.method h2 + p { margin: 0; padding-block: 26px }
+  .method #when-it-s-done ~ p,.method .actions { grid-column: 2 }
+  .method strong { color: var(--orange) }
+}
+@media print {
+  .method { font-size: 10pt; margin: 0 }
+  .method h2 { font-size: 14pt }
+  .method h2,.method h2 + p { padding-block: 9pt }
+  .method h1 { margin-bottom: 12pt }
+}

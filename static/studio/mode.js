@@ -1,37 +1,62 @@
-// Run before styles paint, including on a direct link to an exhibition.
 (() => {
-  const key = "gpd:scheme";
+  const key = document.currentScript.dataset.key || "gpd:scheme";
   const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)");
-  function preferred() {
+  function read() {
     try {
-      const saved = localStorage.getItem(key);
-      if (saved === "dark" || saved === "light") return saved;
-    } catch { /* Storage is optional. */ }
-    return system.matches ? "dark" : "light";
+      const value = localStorage.getItem(key);
+      if (value === "dark" || value === "light") return value;
+    } catch {}
+    return null;
   }
-  root.dataset.scheme = preferred();
-  document.addEventListener("DOMContentLoaded", () => {
+  let choice = read();
+  function paint() {
+    const dark = (choice || (system.matches ? "dark" : "light")) === "dark";
+    root.dataset.scheme = dark ? "dark" : "light";
     const button = document.getElementById("scheme");
     if (!button) return;
-    function render(next) {
-      root.dataset.scheme = next;
-      button.setAttribute("aria-pressed", String(next === "dark"));
-      button.title = next === "dark" ? "Switch to light mode" : "Switch to dark mode";
-      button.querySelector("span").textContent = next === "dark" ? "Light" : "Dark";
-    }
-    render(preferred());
     button.hidden = false;
-    button.addEventListener("click", () => {
-      const next = root.dataset.scheme === "dark" ? "light" : "dark";
-      render(next);
-      try { localStorage.setItem(key, next); } catch { /* Keep the in-page choice. */ }
-    });
-    const sync = () => render(preferred());
-    window.addEventListener("pageshow", sync);
-    system.addEventListener("change", sync);
-    window.addEventListener("storage", event => {
-      if (event.key === key || event.key === null) sync();
-    });
+    button.setAttribute(
+      "aria-label",
+      dark ? "Use light mode" : "Use dark mode",
+    );
+    const label = button.querySelector("span");
+    if (label) label.textContent = dark ? "Light" : "Dark";
+    const reset = document.getElementById("system");
+    if (reset) {
+      reset.hidden = !choice;
+      reset.textContent = "Use system theme";
+    }
+  }
+  function change(value) {
+    choice = value;
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch {}
+    paint();
+  }
+  paint();
+  system.addEventListener("change", paint);
+  addEventListener("storage", () => {
+    choice = read();
+    paint();
+  });
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      choice = read();
+      paint();
+    }
+  });
+  addEventListener("DOMContentLoaded", () => {
+    paint();
+    document.getElementById("scheme").onclick = () =>
+      change(root.dataset.scheme === "dark" ? "light" : "dark");
+    document
+      .getElementById("system")
+      ?.addEventListener("click", () => change(null));
+    const skip = document.querySelector(".skip");
+    skip.hidden = false;
+    skip.onclick = () => document.querySelector("main").focus();
   });
 })();

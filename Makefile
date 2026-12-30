@@ -2,15 +2,23 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := help
 export SLUG BUNDLE
 RUFF ?= ruff
-.PHONY: help setup format fmt lint test check build clean release-check release project dev screenshots optimize
+.PHONY: help setup format fmt lint test check build clean release-check release project dev screenshots optimize proof preview storefront
 help:
-	@echo "setup dev build project SLUG=name optimize fmt format lint test check screenshots release-check release clean"
+	@echo "setup proof preview dev build storefront project SLUG=name optimize fmt format lint test check screenshots release-check release clean"
 setup:
 	python3 scripts/catalog.py setup
+	python3 scripts/identity.py
+preview: setup
+	python3 scripts/proof.py --drafts --port 14131
+proof: build
+	python3 scripts/proof.py
 dev: setup
 	zola serve --interface 127.0.0.1
+storefront: setup
+	python3 scripts/storefront.py
 build: setup
 	zola build
+	python3 scripts/storefront.py
 project:
 	python3 scripts/catalog.py project
 optimize:
@@ -20,8 +28,14 @@ fmt format:
 lint: setup
 	$(RUFF) format --check scripts
 	$(RUFF) check scripts
+	node --check storefront/static/cart.js
+	node --check scripts/storefront.cjs
 	node --check scripts/screens.cjs
+	node --check scripts/soft.cjs
+	node --check scripts/manual.cjs
+	node --check content/projects/general-purpose-design/site.js
 	node --check scripts/noods.cjs
+	node --check static/soft/patterns.js
 	node --check static/studio/mode.js
 	node --check content/projects/mainline-coffee/rail.js
 	node --check content/projects/live-noods/lighting.js

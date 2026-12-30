@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+{% set path = page.path %}
+{% if path == "/coffee/" %}
+<section class="sheet">
+<small>Portland, Oregon / Coffee</small>
+<h1>{{ title }}</h1>{{ page.content | safe }}
+<div class="board">
+{% for item in products %}{% if item.roast %}
+<a href="{{ root }}{{ item.path }}"><b>{{ item.number }}</b><strong>{{ item.name }}</strong><span>{{ item.roast }}</span><span>{{ item.flavor }}</span><span>${{ item.dollars }} →</span></a>
+{% endif %}{% endfor %}
+</div>
+<p class="fine">12 oz bags · Example prices in USD · Fictional coffees and tasting notes</p>
+<a class="button" href="{{ root }}subscriptions/">Start a regular service →</a>
+</section>
+{% elif page.extra.product or path == "/subscriptions/" %}
+{% set recurring = path == "/subscriptions/" %}
+{% if recurring %}{% set item = products | first %}{% else %}{% set item = products[page.extra.index] %}{% endif %}
+{% include "product.html" %}
+{% elif path == "/cart/" %}
+<section class="sheet">
+<small>Demo cart</small><h1>{{ title }}</h1>
+<p>Example prices in USD. Nothing will be charged or shipped.</p>
+<noscript>The demo cart needs JavaScript. You can still browse all four coffees.</noscript>
+<div id="cart"></div>
+<div class="actions"><a class="button" href="{{ root }}coffee/">Browse coffee →</a><button type="button" id="clear" hidden>Reset cart</button></div>
+<p role="status"></p>
+</section>
+{% elif path == "/merchandise/" %}
+<section class="sheet"><small>Merchandise</small><h1>{{ title }}</h1>{{ page.content | safe }}
+<div class="spread">
+<a href="{{ root }}merchandise/mug/"><img src="{{ root }}Mug-Flyrail.png" alt="Mainline Coffee diner mug print study" width="1500" height="450"><h2>Diner mug →</h2></a>
+<div><img src="{{ root }}Ticket-Flyrail.svg" width="1500" height="540" alt="Mainline Frequent Rider ticket"><h2>Frequent rider</h2>
+<p>Eight punches and a month of imaginary travel. Try the working punch in the design brief and print a 150 × 54 mm pass.</p>
+<div class="actions"><a href="{{ config.extra.studio }}">Visit the ticket office →</a></div></div></div></section>
+{% elif path == "/journal/" %}
+<section class="sheet"><small>Mainline journal</small><h1>{{ title }}</h1>{{ page.content | safe }}
+<a class="spread feature" href="{{ root }}journal/dining-car/"><img src="{{ root }}Mug-Flyrail.png" alt="Mainline Coffee diner mug print study" width="1500" height="450">
+<div><small>Dispatch 01 / Design</small><h2>The other side of the mug →</h2><p>Who should be able to read the name on a cup? The person drinking the coffee or the person sitting across the table?</p></div></a></section>
+{% else %}
+<article class="text">
+{% if path == "/journal/dining-car/" %}<small><a href="{{ root }}journal/">Dispatches</a> / 01</small>{% else %}<small>Mainline Coffee / Portland, Oregon</small>{% endif %}
+<h1>{{ title }}</h1>
+{% if path == "/about/" %}<img src="{{ root }}mainline-001-flyrail.webp" srcset="{{ root }}mainline-001-flyrail-900.webp 900w, {{ root }}mainline-001-flyrail.webp 1983w" sizes="(max-width:900px) 92vw, 900px" width="1983" height="793" alt="A red, orange and gold M wraps the nose of locomotive 001 above the lamps.">
+{% elif path == "/journal/dining-car/" %}<img src="{{ root }}Mug-Flyrail.png" alt="Mainline Coffee diner mug print study" width="1500" height="450">{% endif %}
+{{ page.content | safe }}
+{% if path == "/journal/dining-car/" %}<a href="{{ root }}merchandise/mug/">Inspect the diner mug →</a>
+{% elif path == "/shipping/" %}<a href="{{ root }}subscriptions/">See regular service →</a>
+{% else %}<a href="{{ config.extra.studio }}">Read the Mainline design brief →</a>{% endif %}
+</article>
+{% endif %}
+{% endblock %}

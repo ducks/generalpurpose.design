@@ -1,0 +1,10 @@
+{% extends "soft.html" %}
+{% block head %}<link rel="stylesheet" href="/soft/brief.css">{% endblock %}
+{% block content %}
+{% set spec = load_data(path="static/brief.toml") %}
+<article class="method">
+<small>GPD / STUDIO STANDARD &nbsp; V{{ spec.version }}</small>
+{{ load_data(path="static/brief.md", format="plain") | markdown | safe }}
+<div class="actions"><a class="primary" href="/brief.md" download>Markdown ↓</a><a href="/brief.toml" download>Download TOML ↓</a></div>
+</article>
+{% endblock %}

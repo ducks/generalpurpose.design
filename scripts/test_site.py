@@ -1,16 +1,21 @@
 """Offline publishing and output checks."""
 
+import hashlib
+import os
 import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 import xml.etree.ElementTree as ET
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from zipfile import ZipFile
 
-from catalog import BOOK, FONT, RAIL, ROOT, inventory, read, scaffold
+from catalog import BOOK, FLYRAIL, RAIL, ROOT, inventory, read, scaffold
 
 PUBLIC = ROOT / "public"
 ORIGIN = "https://generalpurpose.design"
@@ -20,14 +25,11 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
-        self.ids = set()
         self.canonical = None
         self.preview = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if "id" in a:
-            self.ids.add(a["id"])
         for field in ("src", "href", "poster"):
             if field in a:
                 self.links.append(a[field])
@@ -42,30 +44,167 @@ class Links(HTMLParser):
 
 class Site(unittest.TestCase):
     def test_links(self):
+        self.check_links(PUBLIC)
+
+    def check_links(self, root, origin=ORIGIN):
         pages = {}
-        for file in PUBLIC.rglob("*.html"):
+        titles = set()
+        for file in root.rglob("*.html"):
+            if file == root / "projects/mainline/index.html":
+                redirect = file.read_text()
+                self.assertIn('content="0; url=/projects/mainline-coffee/"', redirect)
+                self.assertTrue((root / "projects/mainline-coffee/index.html").exists())
+                continue
             page = Links()
-            page.feed(file.read_text())
+            html = file.read_text()
+            page.feed(html)
+            self.assertEqual(len(re.findall(r"<h1\b", html)), 1, file)
+            (title,) = re.findall(r"<title>(.+?)</title>", html.partition("</head>")[0])
+            self.assertNotIn(title, titles, file)
+            titles.add(title)
+            self.assertRegex(html, r'<meta name="description" content="[^"]+">')
+            self.assertNotIn("stats.generalpurpose.design", html)
             pages[file] = page
         for file, page in pages.items():
-            url = ORIGIN + "/" + file.relative_to(PUBLIC).as_posix().removesuffix("index.html")
-            if file.name != "404.html":
-                self.assertEqual(page.canonical, url)
+            url = origin + "/" + file.relative_to(root).as_posix().removesuffix("index.html")
+            self.assertEqual(page.canonical, url)
             self.assertTrue(page.preview)
             for link in page.links:
+                self.assertTrue(link, file)
                 target = urlsplit(urljoin(url, link))
-                if target.netloc != urlsplit(ORIGIN).netloc:
+                if target.netloc != urlsplit(origin).netloc:
                     continue
-                path = PUBLIC / unquote(target.path.lstrip("/"))
+                path = root / unquote(target.path.lstrip("/"))
                 if path.is_dir():
                     path = path / "index.html"
                 self.assertTrue(path.is_file(), f"{file} → {link}")
-                if target.fragment and path in pages:
-                    self.assertIn(target.fragment, pages[path].ids)
-        for file in PUBLIC.rglob("*.css"):
+                self.assertNotIn("#", link, file)
+        for file in root.rglob("*.css"):
             for src in re.findall(r"url\(([^)]+)\)", file.read_text()):
                 src = src.strip().strip(chr(34)).strip(chr(39))
                 self.assertTrue((file.parent / src).is_file(), src)
+
+    def test_storefront(self):
+        root = ROOT / "dist/mainline"
+        website = read(RAIL / "index.md")["extra"]["brief"]["website"]
+        self.assertIn(website, (PUBLIC / "projects/mainline-coffee/index.html").read_text())
+        origin = (os.getenv("MAINLINE_URL") or website).rstrip("/")
+        self.check_links(root, origin)
+        routes = {
+            "",
+            "coffee/",
+            "subscriptions/",
+            "cart/",
+            "merchandise/",
+            "merchandise/mug/",
+            "about/",
+            "journal/",
+            "journal/dining-car/",
+            "contact/",
+            "shipping/",
+            "wholesale/",
+        }
+        routes.update(f"coffee/{name}/" for name in ("express", "local", "daybreak", "sleeper"))
+        self.assertEqual(
+            {p.relative_to(root).as_posix() for p in root.rglob("index.html")},
+            {route + "index.html" for route in routes},
+        )
+        self.assertIn("End of the line.", (root / "404.html").read_text())
+        self.assertCountEqual(
+            [*FLYRAIL, "atkinson-hyperlegible-regular.woff2", "atkinson-hyperlegible-bold.woff2"],
+            [file.name for file in root.rglob("*.woff2")],
+        )
+        for name in (
+            *FLYRAIL,
+            "mainline-lockup-dark.svg",
+            "mainline-lockup-light.svg",
+            "mainline-lockup-print.svg",
+            "mainline-emblem.svg",
+            "mainline-001-flyrail.webp",
+            "Ticket-Flyrail.svg",
+            "Mug-Flyrail.png",
+        ):
+            self.assertEqual((root / name).read_bytes(), (RAIL / name).read_bytes())
+        for file in root.rglob("*.html"):
+            html = file.read_text()
+            self.assertNotIn('href="#', html)
+            self.assertNotIn("studio-day", html)
+            for theme in ("light", "dark", "print"):
+                self.assertIn(f'src="/mainline-lockup-{theme}.svg"', html)
+            self.assertNotIn("Mainline.svg", html)
+            self.assertNotIn("Dining-Car", html)
+            self.assertIn('href="https://generalpurpose.design/projects/mainline-coffee/"', html)
+
+    def test_soft_serve(self):
+        for route in [
+            "brief",
+            "manual",
+            "patterns",
+            "examples",
+            "examples/tributary",
+            "examples/soft-serve",
+        ]:
+            self.assertTrue((PUBLIC / route / "index.html").is_file(), route)
+        for path in [
+            "brief.txt",
+            "soft/brief.js",
+            "patterns/navigation",
+            "patterns/recovery",
+        ]:
+            self.assertFalse((PUBLIC / path).exists(), path)
+
+    def test_manual(self):
+        project = Path("projects/general-purpose-design")
+        if read(ROOT / "content" / project / "index.md").get("draft"):
+            self.assertFalse((PUBLIC / project).exists())
+            for path in ["index.html", "projects/index.html", "projects/rss.xml"]:
+                self.assertNotIn(str(project), (PUBLIC / path).read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            subprocess.run(["zola", "build", "--drafts", "-o", site], cwd=ROOT, check=True)
+            self.check_links(site)
+            self.assertIn(str(project), (site / "projects/index.html").read_text())
+            self.check_manual(site / project)
+            self.check_project_writing(site)
+
+    def check_project_writing(self, site):
+        catalog = (site / "projects/index.html").read_text()
+        projects = inventory()
+        for file in (ROOT / "content/field-notes").rglob("*.md"):
+            if file.name == "_index.md":
+                continue
+            piece = read(file)
+            project = projects[piece["extra"]["project"]].parent.name
+            path = piece["path"]
+            self.assertTrue(path.startswith(f"projects/{project}/"))
+            self.assertNotIn(f'href="/{path}/"', catalog)
+            self.assertTrue((site / path / "index.html").is_file())
+            detail = (site / "projects" / project / "index.html").read_text()
+            if project == "mainline-coffee":
+                self.assertNotIn(f'href="/{path}/"', detail)
+            else:
+                self.assertIn(f'href="/{path}/"', detail)
+            if piece.get("draft"):
+                self.assertFalse((PUBLIC / path).exists())
+                self.assertNotIn(piece["title"], (PUBLIC / "projects/index.html").read_text())
+
+    def check_manual(self, book):
+        routes = [
+            "",
+            "manual",
+            "patterns",
+            "patterns/navigation",
+            "patterns/failure",
+            "examples/tributary",
+            "brief",
+        ]
+        for route in routes:
+            self.assertTrue((book / route / "index.html").is_file(), route)
+        brief = (book / "brief/index.html").read_text()
+        self.assertEqual(
+            unescape(re.search(r"<pre[^>]*>(.*?)</pre>", brief, re.S)[1]),
+            (book / "brief.txt").read_text(),
+        )
 
     def test_inventory(self):
         feed = ET.parse(PUBLIC / "projects/rss.xml")
@@ -78,23 +217,79 @@ class Site(unittest.TestCase):
             path = "/projects/" + file.parent.name + "/"
             self.assertIn(ORIGIN + path, urls)
             self.assertIn(path, (PUBLIC / "projects/index.html").read_text())
-            self.assertIn(key.replace("-", "–"), (PUBLIC / "index.html").read_text())
+            self.assertIn(key.replace("-", "–"), (PUBLIC / "projects/index.html").read_text())
         self.assertIn(
             ORIGIN + "/projects/mainline-coffee/", [x.text for x in feed.findall(".//item/link")]
         )
 
+    def test_brief(self):
+        spec = tomllib.loads((PUBLIC / "brief.toml").read_text())
+        text = (PUBLIC / "brief.md").read_text()
+        method = (PUBLIC / "brief/index.html").read_text()
+        self.assertIn(spec["name"], method)
+        self.assertIn(spec["principle"], text)
+        for part in spec["required_deliverables"]:
+            self.assertIn("## " + part.title(), text)
+            self.assertIn(f'id="{part}"', method)
+        example = spec["example"]
+        self.assertEqual(example["id"], read(RAIL / "index.md")["extra"]["id"])
+        detail = (PUBLIC / example["brief_route"].strip("/") / "index.html").read_text()
+        for heading in (
+            "The brief",
+            "The idea",
+            "Identity",
+            "Standards",
+            "Applications",
+            "Website",
+            "Assets",
+        ):
+            self.assertIn(f"<h2>{heading}</h2>", detail)
+        catalog = (PUBLIC / "projects/index.html").read_text()
+        self.assertLess(catalog.index("GP–001"), catalog.index("GP–002"))
+        self.assertNotIn("<details", catalog)
+        self.assertIn(example["brief_route"], method)
+
+    def test_identity_download(self):
+        kit = ROOT / "dist/history/mainline-1.0.zip"
+        self.assertFalse(list(PUBLIC.rglob("*.zip")))
+        self.assertEqual(
+            kit.with_suffix(".zip.sha256").read_text().split()[0],
+            hashlib.sha256(kit.read_bytes()).hexdigest(),
+        )
+        expected = {
+            f"{name}{suffix}.svg"
+            for name in ("Mainline", "Express", "Emblem")
+            for suffix in ("", "-Ink", "-Cream")
+        }
+        expected.update(["standards.txt", "Bag.pdf", "Mug.pdf", "Ticket.pdf"])
+        with ZipFile(kit) as files:
+            self.assertCountEqual(files.namelist(), expected | {"SHA256SUMS"})
+            manifest = files.read("SHA256SUMS").decode().splitlines()
+            for name in expected:
+                data = files.read(name)
+                self.assertEqual(data, (RAIL / name).read_bytes())
+                self.assertIn(f"{hashlib.sha256(data).hexdigest()}  {name}", manifest)
+
     def test_artwork(self):
-        for src in ["Mainline.svg", "Emblem.svg", "Ticket.svg", "Bag.svg", "Mug.svg", FONT]:
+        for src in [
+            "Mainline.svg",
+            "Emblem.svg",
+            "Ticket.svg",
+            "Bag.svg",
+            "Mug.svg",
+            "mainline-001-flyrail.webp",
+            "Ticket-Flyrail.svg",
+            *FLYRAIL,
+        ]:
             self.assertEqual(
                 (RAIL / src).read_bytes(), (PUBLIC / "projects/mainline-coffee" / src).read_bytes()
             )
         self.assertCountEqual(
+            [f.name for f in PUBLIC.rglob("*") if f.suffix in (".woff2", ".woff", ".otf", ".ttf")],
             [
-                f.name
-                for f in PUBLIC.rglob("*")
-                if f.suffix in (".woff2", ".woff", ".otf", ".ttf", ".zip")
+                Path(line.split()[1]).name
+                for line in (ROOT / "scripts/webfonts.sha256").read_text().splitlines()
             ],
-            [FONT, "Manufaktur-Black.woff2", "WilcoLoftSans-Treble.woff2"],
         )
 
     def test_next_number(self):

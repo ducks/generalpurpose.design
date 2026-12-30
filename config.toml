@@ -1,14 +1,15 @@
 base_url = "https://generalpurpose.design"
 title = "General Purpose Design"
-description = "An independent design practice in Portland, Oregon. Made to use and used to make."
+description = "Good design for general purposes. A collection of identities, software and objects by Jake Goldsborough in Portland, Oregon."
 default_language = "en"
 generate_feeds = false
 feed_filenames = ["rss.xml"]
 build_search_index = false
+ignored_content = ["**/MainlineRail-Regular.woff2"]
+ignored_static = ["**/mainline-1.0.zip", "**/mainline-1.0.zip.sha256"]
 [extra]
 location = "Portland, Oregon"
 established = 2026
 version = "2026.12.21"
 production_origin = "https://generalpurpose.design"
-goatcounter = "https://stats.generalpurpose.design"
-navigation = ["Projects","About","Colophon"]
+navigation = ["Projects","Brief","About","Colophon"]

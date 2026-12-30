@@ -93,3 +93,8 @@ $("#print").onclick = () => {
 window.addEventListener("afterprint", () =>
   document.body.classList.remove("pass-only"),
 );
+
+for (const button of document.querySelectorAll("[data-focus]")) {
+  button.hidden = false;
+  button.onclick = () => document.getElementById(button.dataset.focus).focus();
+}

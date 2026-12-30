@@ -21,14 +21,13 @@
 <link rel="stylesheet" href="/studio/schemes.css">
 </head>
 <body class="{% block theme %}studio{% endblock %}">
-<a href="#main" class="skip">Skip to content</a>
+<button hidden class="skip">Skip to content</button>
 <header class="railhead"><div class="wrap bar">
 <a href="/" class="badge" aria-label="General Purpose Design home">GP</a>
 <span class="where">Portland, OR &nbsp; / &nbsp; Est. {{ config.extra.established }}</span>
 <nav aria-label="Main">{% for name in config.extra.navigation %}{% set url = "/" ~ name | lower ~ "/" %}<a href="{{ url }}"{% if current_path and url in current_path %} aria-current="{% if current_path == url %}page{% else %}true{% endif %}"{% endif %}>{{ name }}</a>{% endfor %}</nav>
-<button type="button" id="scheme" hidden aria-label="Dark mode" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path fill="currentColor" d="M10 1.5a8.5 8.5 0 0 0 0 17Z"/></svg><span>Light</span></button>
+<button type="button" id="scheme" hidden aria-label="Dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path fill="currentColor" d="M10 1.5a8.5 8.5 0 0 0 0 17Z"/></svg><span>Light</span></button>
 </div></header>
-<main id="main">{% block content %}{% endblock %}</main>
-<footer class="studiofoot"><div class="wrap bar"><div class="signature"><a href="/">General Purpose Design</a><br>Made to use and used to make.</div><a href="/projects/rss.xml">RSS ↗</a></div></footer>
-{% include "analytics.html" %}
+<main id="main" tabindex="-1" accesskey="m">{% block content %}{% endblock %}</main>
+<footer class="studiofoot"><div class="wrap bar"><div class="signature"><a href="/">General Purpose Design</a><br>Made to use and used to make.</div><button id="system" hidden>Use system theme</button><a href="/projects/rss.xml">RSS ↗</a></div></footer>
 </body></html>

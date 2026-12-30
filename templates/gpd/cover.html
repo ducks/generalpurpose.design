@@ -1,0 +1,15 @@
+{% extends "gpd/book.html" %}
+{% block body %}
+<section>
+<div>
+<small>GPD &nbsp; / &nbsp; Field manual</small>
+<h1>General<br>Purpose<br>Design<span>.</span></h1>
+<p>Turn a rough idea into a site people can find their way around.</p>
+<a href="{{ book.path }}manual/">Open the manual →</a>
+</div>
+<figure><div class="fan"></div><figcaption>Fig. 01 &nbsp; / &nbsp; One form, twelve turns</figcaption></figure>
+</section>
+<a class="row" href="{{ book.path }}patterns/"><small>01</small><strong>Patterns</strong><span>Solve a design problem</span>→</a>
+<a class="row" href="{{ book.path }}brief/"><small>02</small><strong>Brief</strong><span>Start a project</span>→</a>
+<a class="row" href="{{ book.path }}examples/tributary/"><small>03</small><strong>Worked example</strong><span>Plan a software site</span>→</a>
+{% endblock %}
