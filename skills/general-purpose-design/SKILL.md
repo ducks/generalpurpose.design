@@ -67,3 +67,13 @@ local commands, proofs, known limitations and remaining decisions. Include only 
 Consult [the founding brief](references/General-Purpose-Design-Prompt.md) for additional examples and detailed criteria.
 Sections 2, 5, 6, 8 and 9 cover house style, typography, paired scenes, visual checks and handoff.
 The brief also describes building a separate skill collection. Its release and packaging tasks apply only when requested.
+
+## Scaffold analytics for Moist
+
+For every new production getmoist.dev site, put its exact hostname in the built
+CNAME and include the analytics action from this repository immediately before
+upload-pages-artifact. Pin the full reviewed commit. Pass directory with the
+rendered root and hostname if CNAME is absent. Register the host in
+ducks/getmoist.dev and the browser allowlist in ducks/pond-nix. Use the same
+action for the assembled production artifact only. Do not add a second snippet.
+Other brands retain their own dashboards. See analytics/README.md.

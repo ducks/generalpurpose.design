@@ -35,3 +35,5 @@ For browser checks supply playwright-core 1.65.1 and its matching Chromium. In a
 ## Project map
 
 Start with docs/adding-projects.md. See docs/content.md for metadata, docs/components.md for templates, docs/typography.md for fonts, and docs/deployment.md for Caddy, release verification and rollback. The design record is in docs/identity.md and docs/decisions. Release notes are in CHANGELOG.md. Merging to main publishes to GitHub Pages after checks pass.
+
+See [optional static analytics](analytics/README.md) for new Moist sites.
