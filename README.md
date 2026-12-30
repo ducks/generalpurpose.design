@@ -90,9 +90,9 @@ See [optional static analytics](analytics/README.md) for new Moist sites.
 
 ## GP-003 · General Purpose Design
 
-Preview the draft with `make setup && zola serve --drafts`. Open the project index at `http://127.0.0.1:1111/projects/` and select General Purpose Design. The studio brief starts at `/projects/general-purpose-design/`. Its live preview opens the real homepage. Follow Projects back to GP–003 to see the brief inside itself. Use Start over to return the preview to the homepage. The earlier field manual cover is at `/projects/general-purpose-design/study/`. Regular builds omit the draft and its chapters.
+Run `make dev`. Open the project index at `http://127.0.0.1:1111/projects/` and select General Purpose Design. The studio brief starts at `/projects/general-purpose-design/`. Its live preview opens the real homepage. Follow Projects back to GP–003 to see the brief inside itself. Use Start over to return the preview to the homepage. With drafts enabled, the earlier field manual cover is at `/projects/general-purpose-design/study/`. Regular builds omit the draft and its chapters.
 
-The project record, artwork, styles, script and plain text brief live in `content/projects/general-purpose-design/`. Edit `brief.txt` once for the rendered text and download. The chapters live in `content/exhibits/general-purpose-design/`. Keep the draft flags in the project record and exhibit section in sync.
+The project record, artwork, styles, script and plain text brief live in `content/projects/general-purpose-design/`. Edit `brief.txt` once for the rendered text and download. The chapters live in `content/exhibits/general-purpose-design/`. The studio brief is public. Keep the earlier field manual exhibit in draft.
 
 To add a pattern, copy `patterns/failure.md` within that exhibit. Give it a unique path under the project, title, weight, reader problem, next URL and action label. Explain the situation, decision, counterexample, tradeoff and test. The index lists patterns by weight. Add the route to `scripts/test_site.py` and `scripts/manual.cjs`.
 
