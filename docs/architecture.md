@@ -11,4 +11,4 @@ The shared mode.js stores explicit theme choices locally. The studio WebPs are C
 
 ## Storefront
 
-The standalone Zola tree is in `storefront/`. `scripts/storefront.py` stages its pages and web assets, reads the service list, generates one page per priced item and builds into `dist/mainline/`. The studio shell and the storefront share `static/soft/foundation.css`, `templates/scheme.html` and `static/studio/mode.js`. The Mainline header and footer remain project specific. `scripts/proof.py` mounts a local version under `/mainline/` and rewrites the studio’s links in a temporary copy only.
+The standalone Zola tree is in `storefront/`. `scripts/storefront.py` stages its pages and web assets, reads the service list, generates one page per priced item and builds into `dist/mainline/`. The studio shell and the storefront share `static/soft/foundation.css`, `templates/scheme.html` and `static/studio/mode.js`. The Mainline header and footer remain project specific. `scripts/proof.py` mounts a local version under `/mainline/` and uses the same project paths as the GitHub Pages build.

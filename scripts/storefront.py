@@ -12,6 +12,7 @@ from catalog import FLYRAIL, RAIL, ROOT, read, verify_fonts
 
 STORE = ROOT / "storefront"
 BRIEF = "/projects/mainline-coffee/"
+PREFIX = "/mainline/"
 ASSETS = [
     "mainline-lockup-light.svg",
     "mainline-lockup-dark.svg",
@@ -48,7 +49,7 @@ def products():
     return items
 
 
-def build(output, preview=False):
+def build(output, mounted=False):
     with tempfile.TemporaryDirectory() as tmp:
         site = Path(tmp) / "source"
         shutil.copytree(STORE, site)
@@ -66,9 +67,11 @@ def build(output, preview=False):
         base = (
             os.environ.get("MAINLINE_URL") or read(RAIL / "index.md")["extra"]["brief"]["website"]
         )
+        if mounted:
+            base = origin + PREFIX
         with (site / "config.toml").open("a") as config:
-            config.write('prefix = "/mainline/"\n' if preview else 'prefix = "/"\n')
-            config.write("studio = " + json.dumps(("" if preview else origin) + BRIEF) + "\n")
+            config.write("prefix = " + json.dumps(PREFIX if mounted else "/") + "\n")
+            config.write("studio = " + json.dumps(("" if mounted else origin) + BRIEF) + "\n")
         items = products()
         (site / "products.json").write_text(json.dumps(items))
         for index, item in enumerate(items):
@@ -93,11 +96,11 @@ def build(output, preview=False):
 
 
 def attach(directory):
-    """Link the draft preview without changing either site's production URLs."""
-    build(directory / "mainline", preview=True)
+    """Mount the shop under the studio origin for Pages and local previews."""
+    build(directory / PREFIX.strip("/"), mounted=True)
     file = directory / BRIEF.strip("/") / "index.html"
     remote = read(RAIL / "index.md")["extra"]["brief"]["website"]
-    file.write_text(file.read_text().replace(f'href="{remote}"', 'href="/mainline/"'))
+    file.write_text(file.read_text().replace(f'href="{remote}"', f'href="{PREFIX}"'))
 
 
 if __name__ == "__main__":

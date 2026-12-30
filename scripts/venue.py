@@ -25,10 +25,12 @@ ASSETS = (
 )
 
 
-def build(output, preview=False):
+def build(output, mounted=False):
     verify_fonts()
     origin = tomllib.loads((ROOT / "config.toml").read_text())["base_url"]
     website = read(PROJECT / "index.md")["extra"]["brief"]["website"]
+    if mounted:
+        website = origin + PREFIX
     with tempfile.TemporaryDirectory() as tmp:
         site = Path(tmp) / "venue"
         shutil.copytree(ROOT / "venue", site)
@@ -41,8 +43,8 @@ def build(output, preview=False):
         for photo in tomllib.loads((site / "noods.toml").read_text())["portraits"]:
             shutil.copy(PROJECT / "food" / (photo["image"] + ".webp"), static / "food")
         with (site / "config.toml").open("a") as config:
-            config.write("brief = " + json.dumps(("" if preview else origin) + BRIEF) + "\n")
-            config.write("prefix = " + json.dumps(PREFIX if preview else "/") + "\n")
+            config.write("brief = " + json.dumps(("" if mounted else origin) + BRIEF) + "\n")
+            config.write("prefix = " + json.dumps(PREFIX if mounted else "/") + "\n")
         subprocess.run(
             [
                 "zola",
@@ -59,7 +61,7 @@ def build(output, preview=False):
 
 
 def attach(directory):
-    build(directory / PREFIX.strip("/"), preview=True)
+    build(directory / PREFIX.strip("/"), mounted=True)
     website = read(PROJECT / "index.md")["extra"]["brief"]["website"]
     for file in (directory / BRIEF.strip("/")).rglob("index.html"):
         file.write_text(file.read_text().replace(website, PREFIX))

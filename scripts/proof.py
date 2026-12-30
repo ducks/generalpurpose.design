@@ -10,8 +10,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import storefront
-import venue
+import mount_sites
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -30,10 +29,10 @@ class Preview(SimpleHTTPRequestHandler):
         if code != 404:
             return super().send_error(code, message, explain)
         root = Path(self.directory)
-        if urlsplit(self.path).path.startswith("/mainline/"):
-            root = root / "mainline"
-        elif urlsplit(self.path).path.startswith(venue.PREFIX):
-            root = root / venue.PREFIX.strip("/")
+        for prefix in mount_sites.PREFIXES:
+            if urlsplit(self.path).path.startswith(prefix):
+                root = root / prefix.strip("/")
+                break
         content = (root / "404.html").read_bytes()
         self.send_response(404)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -52,10 +51,9 @@ if __name__ == "__main__":
         site = Path(stack.enter_context(tempfile.TemporaryDirectory())) / "site"
         if args.drafts:
             subprocess.run(["zola", "build", "--drafts", "-o", site], cwd=ROOT, check=True)
+            mount_sites.attach(site)
         else:
             shutil.copytree(ROOT / "public", site)
-        storefront.attach(site)
-        venue.attach(site)
         handler = partial(Preview, directory=str(site))
         server = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", args.port), handler))
         print(f"Local proof at http://127.0.0.1:{args.port}/", flush=True)

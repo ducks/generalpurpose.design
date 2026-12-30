@@ -2,14 +2,20 @@
 
 The catalog workflow checks pull requests and publishes main to generalpurpose.design. The custom domain is set in GitHub Pages settings. Check the workflow and the live site after pushing. Revert a bad change on main to roll back.
 
-Six studio WOFF2 files use Actions variables. Flyrail requires three separate Actions secrets named FLYRAIL_MEDIUM_WOFF2, FLYRAIL_CONDENSED_WOFF2 and FLYRAIL_WIDE_WOFF2. Confirm embedding and hostname coverage before configuring them or publishing either output. Base64 carries the bytes through text fields. Only when updating fonts, refresh scripts/webfonts.sha256 and run these commands from the project root.
+The two existing Actions variables are MANUFAKTUR_WOFF2 and WILCO_WOFF2. Store the other seven verified files as repository Actions secrets. Confirm embedding and hostname coverage before publication. The restore step checks every input against `scripts/webfonts.sha256` before writing any files. A manual run on a feature branch tests the build without uploading a Pages artifact or deploying.
 
+To provision missing inputs from an authorized checkout, verify the local files first and run only the commands needed.
+
+    sha256sum -c scripts/webfonts.sha256
     base64 -w0 static/fonts/Manufaktur-Black.woff2 | gh variable set MANUFAKTUR_WOFF2
     base64 -w0 static/fonts/WilcoLoftSans-Treble.woff2 | gh variable set WILCO_WOFF2
-    base64 -w0 static/fonts/vault-alarm-regular.woff2 | gh variable set VAULT_ALARM_WOFF2
-    base64 -w0 static/fonts/atkinson-hyperlegible-regular.woff2 | gh variable set ATKINSON_WOFF2
-    base64 -w0 static/fonts/atkinson-hyperlegible-bold.woff2 | gh variable set ATKINSON_BOLD_WOFF2
-    base64 -w0 static/fonts/berkeley-mono-regular.woff2 | gh variable set BERKELEY_MONO_WOFF2
+    base64 -w0 static/fonts/vault-alarm-regular.woff2 | gh secret set VAULT_ALARM_WOFF2
+    base64 -w0 static/fonts/atkinson-hyperlegible-regular.woff2 | gh secret set ATKINSON_WOFF2
+    base64 -w0 static/fonts/atkinson-hyperlegible-bold.woff2 | gh secret set ATKINSON_BOLD_WOFF2
+    base64 -w0 static/fonts/berkeley-mono-regular.woff2 | gh secret set BERKELEY_MONO_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Medium.woff2 | gh secret set FLYRAIL_MEDIUM_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Condensed.woff2 | gh secret set FLYRAIL_CONDENSED_WOFF2
+    base64 -w0 content/projects/mainline-coffee/Flyrail-Wide.woff2 | gh secret set FLYRAIL_WIDE_WOFF2
 
 # Release and recovery
 
@@ -21,10 +27,8 @@ For an authorized release, unpack into a new versioned directory. Use an atomic 
 
 
 
-## Mainline host
+## Project sites on Pages
 
-The GPD workflow uploads only `public/`. The independent Mainline output is `dist/mainline/`, built by `make storefront`. It expects its own origin root and `404.html` as the host’s missing-page response. Keep its publication separate. Before publishing the cross-site links, verify the host, typeface permissions, canonical URL and return link to Design Brief 001. The temporary loopback preview rewrites those links locally.
+The Pages workflow publishes `public/` only. After the studio build, `scripts/mount_sites.py` builds Mainline at `/mainline/` and Live Noods at `/live-noods/` using the studio origin for canonical URLs and previews. It also updates the studio links and the three legacy venue redirects. The root Pages 404 handles missing paths. Drafts stay local.
 
-## Live Noods host
-
-The provisional venue origin is `https://live-noods.generalpurpose.design/` in GP–002’s brief metadata. Confirm the address, artwork permissions and Wilco Loft Sans webfont license before publishing. Build with `make venue`. The separate root is `dist/live-noods/` with its own `404.html`. Verify the venue is available before publishing links or redirects from the studio.
+To prepare for separate hosting, use `make storefront` and `make venue` for the independent outputs in `dist/mainline/` and `dist/live-noods/`. Confirm hostnames, webfont coverage and return links before switching the studio back to separate domains.

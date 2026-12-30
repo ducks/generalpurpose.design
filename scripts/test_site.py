@@ -65,6 +65,9 @@ class Site(unittest.TestCase):
                     + file.parent.name
                     + "/"
                 )
+                if root == PUBLIC:
+                    target = f"/live-noods/{file.parent.name}/"
+                    self.assertTrue((root / target.strip("/") / "index.html").is_file())
                 self.assertIn(f'content="0; url={target}"', file.read_text())
                 continue
             page = Links()
@@ -102,7 +105,7 @@ class Site(unittest.TestCase):
         brief = (PUBLIC / slug / "index.html").read_text()
         website = read(ROOT / "content" / slug / "index.md")["extra"]["brief"]["website"]
         self.check_links(root, website.rstrip("/"))
-        self.assertIn(f'href="{website}"', brief)
+        self.assertIn('href="/live-noods/"', brief)
         self.assertNotIn("lighting.js", brief)
         for heading in (
             "The brief",
@@ -129,7 +132,9 @@ class Site(unittest.TestCase):
     def test_storefront(self):
         root = ROOT / "dist/mainline"
         website = read(RAIL / "index.md")["extra"]["brief"]["website"]
-        self.assertIn(website, (PUBLIC / "projects/mainline-coffee/index.html").read_text())
+        self.assertIn(
+            'href="/mainline/"', (PUBLIC / "projects/mainline-coffee/index.html").read_text()
+        )
         origin = (os.getenv("MAINLINE_URL") or website).rstrip("/")
         self.check_links(root, origin)
         routes = {
@@ -339,13 +344,21 @@ class Site(unittest.TestCase):
             self.assertEqual(
                 (RAIL / src).read_bytes(), (PUBLIC / "projects/mainline-coffee" / src).read_bytes()
             )
+        checks = (ROOT / "scripts/webfonts.sha256").read_text().splitlines()
+        expected = {Path(path).name: digest for digest, path in (line.split() for line in checks)}
+        fonts = [p for p in PUBLIC.rglob("*") if p.suffix in (".woff2", ".woff", ".otf", ".ttf")]
         self.assertCountEqual(
-            [f.name for f in PUBLIC.rglob("*") if f.suffix in (".woff2", ".woff", ".otf", ".ttf")],
+            [p.name for p in fonts],
             [
-                Path(line.split()[1]).name
-                for line in (ROOT / "scripts/webfonts.sha256").read_text().splitlines()
+                *expected,
+                *FLYRAIL,
+                "atkinson-hyperlegible-regular.woff2",
+                "atkinson-hyperlegible-bold.woff2",
+                "WilcoLoftSans-Treble.woff2",
             ],
         )
+        for font in fonts:
+            self.assertEqual(hashlib.sha256(font.read_bytes()).hexdigest(), expected[font.name])
 
     def test_next_number(self):
         with tempfile.TemporaryDirectory() as tmp:
