@@ -1,8 +1,7 @@
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
-const { spawn, execFileSync } = require("node:child_process");
-const fs = require("node:fs");
-const host = "http://127.0.0.1:14123";
+const { spawn } = require("node:child_process");
+const host = process.env.PROOF_HOST || "http://127.0.0.1:14123";
 const output = process.env.PROOFS || "docs/screenshots";
 const rail = "/projects/mainline-coffee/";
 const pages = {
@@ -15,33 +14,23 @@ const pages = {
   missing: "/404.html",
 };
 async function run() {
-  const preview = fs.mkdtempSync(require("node:os").tmpdir() + "/gpd-preview-");
-  const site = preview + "/site";
-  execFileSync("zola", ["build", "--drafts", "--output-dir", site]);
-  const server = spawn(
+  const server = !process.env.PROOF_HOST && spawn(
     "python3",
-    [
-      "-u",
-      "-m",
-      "http.server",
-      "14123",
-      "--bind",
-      "127.0.0.1",
-      "--directory",
-      site,
-    ],
+    ["-u", "scripts/proof.py", "--drafts", "--port", "14123"],
     { stdio: ["ignore", "pipe", "ignore"] },
   );
   let b;
   try {
-    await new Promise((ok, fail) => {
-      server.stdout.once("data", ok);
+    if (server) await new Promise((ok, fail) => {
+      server.stdout.on("data", (chunk) => {
+        if (chunk.toString().includes("Local proof at")) ok();
+      });
       server.once("exit", () => fail(Error("Cannot start preview server")));
     });
     b = await chromium.launch({ executablePath: process.env.CHROMIUM });
     await require("./manual.cjs")(b);
     await require("./soft.cjs")(b,host,output);
-    fs.mkdirSync(output, { recursive: true });
+    await require("./storefront.cjs")(b, host, output);
     const p = await b.newPage({ reducedMotion: "reduce", colorScheme: "dark" });
     const failures = [];
     p.on("request", request => {
@@ -64,7 +53,12 @@ async function run() {
         await p.keyboard.press("Enter");
         await p.reload();
         assert.equal(await p.locator("html").getAttribute("data-scheme"),"light");
-        await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>i.decode()))});
+        await p.evaluate(async () => {
+          // Full-page proofs also need images below the browser's lazy-load threshold.
+          for (const img of document.images) img.loading = "eager";
+          await document.fonts.ready;
+          await Promise.all([...document.images].map((img) => img.decode()));
+        });
         assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w);
         await p.screenshot({path:output+"/"+name+"-light-"+w+".jpg",fullPage:true,quality:83});
         await p.click("#scheme");
@@ -85,7 +79,7 @@ async function run() {
         if (report.width > w) failures.push([name, w, report.width]);
         if (
           name === "mainline" &&
-          !report.fonts.some((f) => f.includes("Rail loaded"))
+          !report.fonts.some((f) => f.includes("Flyrail") && f.endsWith(" loaded"))
         )
           failures.push(report);
         await p.screenshot({
@@ -107,12 +101,8 @@ async function run() {
     await p.click('.entry[href="/projects/mainline-coffee/"]');
     await p.waitForURL(host + rail);
     assert(await p.locator("#trace").isHidden());
-    const download = p.waitForEvent("download");
-    await p.locator(".brief-intro a[download]").click();
-    assert.deepEqual(
-      fs.readFileSync(await (await download).path()),
-      fs.readFileSync(site + "/downloads/mainline-1.0.zip"),
-    );
+    assert.equal(await p.locator(".brief-intro a[download]").count(), 0);
+    assert.equal(await p.locator(".marks img").count(), 6);
     await p.goto(host + "/projects/mainline/");
     await p.waitForURL(host + rail);
     await p.locator(".switches button").last().focus();
@@ -171,8 +161,7 @@ async function run() {
     );
   } finally {
     if (b) await b.close();
-    server.kill();
-    fs.rmSync(preview, { recursive: true, force: true });
+    if (server) server.kill("SIGINT");
   }
 }
 run().catch((e) => {

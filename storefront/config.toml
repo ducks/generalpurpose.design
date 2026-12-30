@@ -1,0 +1,11 @@
+base_url = "https://mainline.generalpurpose.design"
+title = "Mainline Coffee"
+description = "Coffee for the long haul. A fictional Portland coffee roaster imagined as a passenger railway in 1976."
+[extra]
+destinations = [
+  ["coffee", "Departures", "Current departures", "Explore our latest roasts."],
+  ["subscriptions", "Subscriptions", "Subscriptions", "Fresh coffee, regular service."],
+  ["merchandise", "Merch", "Merchandise", "Railway goods and Mainline gear."],
+  ["about", "About", "The Story", "A coffee company with a rail heritage."],
+  ["journal", "Journal", "Journal", "Dispatches from the rails."]
+]

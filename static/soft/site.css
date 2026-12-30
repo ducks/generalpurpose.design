@@ -1,52 +1,21 @@
-* {
-  box-sizing: border-box;
-}
 :root {
-  --ink: #282828;
-  --paper: #ffedd1;
-  --orange: #bc390d;
   --bill: #ed4a18;
-  --line: #544b38;
-  --texture: url(paper.png);
   --duck: url(soft-serve-light.svg);
   --art: url(studio-day.webp);
 }
 [data-scheme="dark"] {
-  color-scheme: dark;
-  --ink: #ebdbb2;
-  --paper: #282828;
-  --orange: #fe8019;
   --bill: #fe8019;
-  --line: #a89984;
-  --texture: none;
   --duck: url(soft-serve-dark.svg);
   --art: url(studio-night.webp);
   --framing: right 8% / 104.5% 104.5%;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-scheme]) {
-    --ink: #ebdbb2;
-    --paper: #282828;
-    --orange: #fe8019;
     --bill: #fe8019;
-    --line: #a89984;
-    --texture: none;
     --duck: url(soft-serve-dark.svg);
     --art: url(studio-night.webp);
     --framing: right 8% / 104.5% 104.5%;
   }
-}
-html {
-  background: var(--paper) var(--texture);
-}
-body {
-  max-width: 1920px;
-  margin: auto;
-  color: var(--ink);
-  font:
-    20px a,
-    sans-serif;
-  container-type: inline-size;
 }
 a,
 button {
@@ -61,10 +30,6 @@ button {
 :is(header, footer) :is(a, button):is(:hover, :active, [aria-current]) {
   color: var(--orange);
   text-decoration: none;
-}
-:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 4px;
 }
 header,
 nav,
@@ -253,36 +218,6 @@ pre {
     font-size: clamp(28px, 8vw, 52px);
   }
 }
-@font-face {
-  font-family: v;
-  src: url(../fonts/vault-alarm-regular.woff2) format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: a;
-  src: url(../fonts/atkinson-hyperlegible-regular.woff2) format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: a;
-  font-weight: bold;
-  src: url(../fonts/atkinson-hyperlegible-bold.woff2) format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: m;
-  src: url(../fonts/berkeley-mono-regular.woff2) format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: displayFallback;
-  src:
-    local("Arial Bold"), local("Liberation Sans Bold"), local("Noto Sans Bold");
-  size-adjust: 78%;
-}
-:root {
-  --display: v, displayFallback, Impact, sans-serif;
-}
 h1,
 h2,
 .page-title,
@@ -297,25 +232,6 @@ article .row strong {
   aspect-ratio: 120/70;
   background: var(--duck) center/contain no-repeat;
   flex: none;
-}
-.skip {
-  position: absolute;
-  top: -10rem;
-  left: 2%;
-  background: var(--paper);
-  font: inherit;
-  padding: 10px;
-  z-index: 2;
-}
-.skip:focus {
-  top: 8px;
-}
-#scheme svg + svg,
-[data-scheme="dark"] #scheme svg:first-child {
-  display: none;
-}
-[data-scheme="dark"] #scheme svg + svg {
-  display: inline;
 }
 nav a,
 .actions a,

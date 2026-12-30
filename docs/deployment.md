@@ -2,7 +2,7 @@
 
 The catalog workflow checks pull requests and publishes main to generalpurpose.design. The custom domain is set in GitHub Pages settings. Check the workflow and the live site after pushing. Revert a bad change on main to roll back.
 
-The seven WOFF2 files use ordinary Actions variables to keep binaries out of Git. Base64 carries the bytes through text fields. Only when updating fonts, refresh scripts/webfonts.sha256 and run these commands from the project root.
+Six studio WOFF2 files use Actions variables. Flyrail requires three separate Actions secrets named FLYRAIL_MEDIUM_WOFF2, FLYRAIL_CONDENSED_WOFF2 and FLYRAIL_WIDE_WOFF2. Confirm embedding and hostname coverage before configuring them or publishing either output. Base64 carries the bytes through text fields. Only when updating fonts, refresh scripts/webfonts.sha256 and run these commands from the project root.
 
     base64 -w0 static/fonts/Manufaktur-Black.woff2 | gh variable set MANUFAKTUR_WOFF2
     base64 -w0 static/fonts/WilcoLoftSans-Treble.woff2 | gh variable set WILCO_WOFF2
@@ -10,13 +10,17 @@ The seven WOFF2 files use ordinary Actions variables to keep binaries out of Git
     base64 -w0 static/fonts/atkinson-hyperlegible-regular.woff2 | gh variable set ATKINSON_WOFF2
     base64 -w0 static/fonts/atkinson-hyperlegible-bold.woff2 | gh variable set ATKINSON_BOLD_WOFF2
     base64 -w0 static/fonts/berkeley-mono-regular.woff2 | gh variable set BERKELEY_MONO_WOFF2
-    base64 -w0 content/projects/mainline-coffee/MainlineRail-Regular.woff2 | gh variable set RAIL_WOFF2
 
 # Release and recovery
 
-The version is config.toml extra.version. Update it with CHANGELOG.md. Use the pinned dev shell in a clean checkout, provide the authorized Rail file, then run make check, make screenshots and make release. Inspect the archive list, verify the .sha256 file from dist/ and record the source revision. Treat local builds from an uncommitted directory as review candidates.
+The version is config.toml extra.version. Update it with CHANGELOG.md. Use the pinned dev shell in a clean checkout, provide the licensed Flyrail files, then run make check, make screenshots and make release. Inspect the archive list, verify the .sha256 file from dist/ and record the source revision. Treat local builds from an uncommitted directory as review candidates.
 
 Only public/ belongs on a server. Caddyfile expects that tree under /srv and listens on port 8080. For a local container after make build use docker build -t gp-design . and docker run --rm -p 127.0.0.1:8080:8080 gp-design. Check the root, a project, a missing URL, the font and the feed. Stop with Ctrl+C. The Docker image contains the static webfont, so keep it private pending approval.
 
 For an authorized release, unpack into a new versioned directory. Use an atomic symlink change to switch the document root. Replace the example listener with the real domain for Caddy-managed HTTPS or terminate TLS upstream. Validate the configuration with caddy validate --config Caddyfile. Verify the 404 status and canonical domain, keep the prior tree, and revert the symlink to roll back.
 
+
+
+## Mainline host
+
+The GPD workflow uploads only `public/`. The independent Mainline output is `dist/mainline/`, built by `make storefront`. It expects its own origin root and `404.html` as the host’s missing-page response. Keep its publication separate. Before publishing the cross-site links, verify the host, typeface permissions, canonical URL and return link to Design Brief 001. The temporary loopback preview rewrites those links locally.

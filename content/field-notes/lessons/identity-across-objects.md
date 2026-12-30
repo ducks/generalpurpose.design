@@ -29,7 +29,7 @@ In [Mainline Coffee](/projects/mainline-coffee/), a fictional passenger railway 
 
 <figure>
 <img src="/projects/mainline-coffee/Dining-Car-900.webp" width="100%" alt="Broad red, orange and yellow bands cross the bag. Narrower bands wrap around the mug. The ticket has room for punches at the right.">
-<figcaption>Fig. 1 / Follow the yellow stripe from the bag to the mug. Look at how much of the ticket stays clear.</figcaption>
+<figcaption>Fig. 1 · Mainline v1.4 mockup / Follow the yellow stripe from the bag to the mug. Look at how much of the ticket stays clear.</figcaption>
 </figure>
 
 Pick one feature from your first sketch. Try it wide, narrow and interrupted. Keep the order of the colors fixed for all three drawings. Now put the name back wherever it helps.

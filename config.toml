@@ -5,6 +5,8 @@ default_language = "en"
 generate_feeds = false
 feed_filenames = ["rss.xml"]
 build_search_index = false
+ignored_content = ["**/MainlineRail-Regular.woff2"]
+ignored_static = ["**/mainline-1.0.zip", "**/mainline-1.0.zip.sha256"]
 [extra]
 location = "Portland, Oregon"
 established = 2026

@@ -1,4 +1,4 @@
-"""Assemble the public Mainline review download from a fixed set of proofs."""
+"""Assemble the historical Mainline review archive from a fixed set of proofs."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -14,8 +14,8 @@ FILES = [
 
 def build():
     source = ROOT / "content/projects/mainline-coffee"
-    target = ROOT / "static/downloads/mainline-1.0.zip"
-    target.parent.mkdir(exist_ok=True)
+    target = ROOT / "dist/history/mainline-1.0.zip"
+    target.parent.mkdir(parents=True, exist_ok=True)
     payload = {name: (source / name).read_bytes() for name in FILES}
     payload["SHA256SUMS"] = "".join(
         f"{sha256(data).hexdigest()}  {name}\n" for name, data in payload.items()

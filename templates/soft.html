@@ -17,6 +17,8 @@
 <link rel="alternate" type="application/rss+xml" title="Project releases" href="/projects/rss.xml">
 {% for size in [16,32,48] %}<link rel="icon" type="image/png" sizes="{{ size }}x{{ size }}" href="/soft/icon-{{ size }}.png">
 {% endfor %}<link rel="icon" type="image/svg+xml" href="/soft/favicon.svg">
+<link rel="stylesheet" href="/soft/foundation.css">
+<link rel="stylesheet" href="/soft/fonts.css">
 <link rel="stylesheet" href="/soft/site.css">
 {% block head %}{% endblock %}
 </head>
@@ -29,10 +31,7 @@
 {% set path = "/" ~ name | lower ~ "/" %}
 <a href="{{ path }}"{% if current_path and current_path == path %} aria-current="page"{% elif current_path and path in current_path %} aria-current="true"{% endif %}>{{ name }}</a>
 {% endfor %}
-<button id="scheme" hidden>
-<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M17 2A16 16 0 1 0 34 23Q13 27 17 2Z"/></svg>
-<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3"><circle cx="18" cy="18" r="8"/><path d="M18 0v6m0 24v6M0 18h6m24 0h6M5 5l4 4m18 18 4 4M5 31l4-4M27 9l4-4"/></svg>
-</button>
+{% include "scheme.html" %}
 </nav>
 </header>
 <main tabindex="-1" accesskey="m">{% block content %}{% endblock %}</main>

@@ -1,6 +1,7 @@
 """Offline publishing and output checks."""
 
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from zipfile import ZipFile
 
-from catalog import BOOK, FONT, RAIL, ROOT, inventory, read, scaffold
+from catalog import BOOK, FLYRAIL, RAIL, ROOT, inventory, read, scaffold
 
 PUBLIC = ROOT / "public"
 ORIGIN = "https://generalpurpose.design"
@@ -45,7 +46,7 @@ class Site(unittest.TestCase):
     def test_links(self):
         self.check_links(PUBLIC)
 
-    def check_links(self, root):
+    def check_links(self, root, origin=ORIGIN):
         pages = {}
         titles = set()
         for file in root.rglob("*.html"):
@@ -58,20 +59,20 @@ class Site(unittest.TestCase):
             html = file.read_text()
             page.feed(html)
             self.assertEqual(len(re.findall(r"<h1\b", html)), 1, file)
-            (title,) = re.findall(r"<title>(.+?)</title>", html)
+            (title,) = re.findall(r"<title>(.+?)</title>", html.partition("</head>")[0])
             self.assertNotIn(title, titles, file)
             titles.add(title)
             self.assertRegex(html, r'<meta name="description" content="[^"]+">')
             self.assertNotIn("stats.generalpurpose.design", html)
             pages[file] = page
         for file, page in pages.items():
-            url = ORIGIN + "/" + file.relative_to(root).as_posix().removesuffix("index.html")
+            url = origin + "/" + file.relative_to(root).as_posix().removesuffix("index.html")
             self.assertEqual(page.canonical, url)
             self.assertTrue(page.preview)
             for link in page.links:
                 self.assertTrue(link, file)
                 target = urlsplit(urljoin(url, link))
-                if target.netloc != urlsplit(ORIGIN).netloc:
+                if target.netloc != urlsplit(origin).netloc:
                     continue
                 path = root / unquote(target.path.lstrip("/"))
                 if path.is_dir():
@@ -82,6 +83,57 @@ class Site(unittest.TestCase):
             for src in re.findall(r"url\(([^)]+)\)", file.read_text()):
                 src = src.strip().strip(chr(34)).strip(chr(39))
                 self.assertTrue((file.parent / src).is_file(), src)
+
+    def test_storefront(self):
+        root = ROOT / "dist/mainline"
+        website = read(RAIL / "index.md")["extra"]["brief"]["website"]
+        self.assertIn(website, (PUBLIC / "projects/mainline-coffee/index.html").read_text())
+        origin = (os.getenv("MAINLINE_URL") or website).rstrip("/")
+        self.check_links(root, origin)
+        routes = {
+            "",
+            "coffee/",
+            "subscriptions/",
+            "cart/",
+            "merchandise/",
+            "merchandise/mug/",
+            "about/",
+            "journal/",
+            "journal/dining-car/",
+            "contact/",
+            "shipping/",
+            "wholesale/",
+        }
+        routes.update(f"coffee/{name}/" for name in ("express", "local", "daybreak", "sleeper"))
+        self.assertEqual(
+            {p.relative_to(root).as_posix() for p in root.rglob("index.html")},
+            {route + "index.html" for route in routes},
+        )
+        self.assertIn("End of the line.", (root / "404.html").read_text())
+        self.assertCountEqual(
+            [*FLYRAIL, "atkinson-hyperlegible-regular.woff2", "atkinson-hyperlegible-bold.woff2"],
+            [file.name for file in root.rglob("*.woff2")],
+        )
+        for name in (
+            *FLYRAIL,
+            "mainline-lockup-dark.svg",
+            "mainline-lockup-light.svg",
+            "mainline-lockup-print.svg",
+            "mainline-emblem.svg",
+            "mainline-001-flyrail.webp",
+            "Ticket-Flyrail.svg",
+            "Mug-Flyrail.png",
+        ):
+            self.assertEqual((root / name).read_bytes(), (RAIL / name).read_bytes())
+        for file in root.rglob("*.html"):
+            html = file.read_text()
+            self.assertNotIn('href="#', html)
+            self.assertNotIn("studio-day", html)
+            for theme in ("light", "dark", "print"):
+                self.assertIn(f'src="/mainline-lockup-{theme}.svg"', html)
+            self.assertNotIn("Mainline.svg", html)
+            self.assertNotIn("Dining-Car", html)
+            self.assertIn('href="https://generalpurpose.design/projects/mainline-coffee/"', html)
 
     def test_soft_serve(self):
         for route in [
@@ -126,9 +178,12 @@ class Site(unittest.TestCase):
             path = piece["path"]
             self.assertTrue(path.startswith(f"projects/{project}/"))
             self.assertNotIn(f'href="/{path}/"', catalog)
-            self.assertIn(
-                f'href="/{path}/"', (site / "projects" / project / "index.html").read_text()
-            )
+            self.assertTrue((site / path / "index.html").is_file())
+            detail = (site / "projects" / project / "index.html").read_text()
+            if project == "mainline-coffee":
+                self.assertNotIn(f'href="/{path}/"', detail)
+            else:
+                self.assertIn(f'href="/{path}/"', detail)
             if piece.get("draft"):
                 self.assertFalse((PUBLIC / path).exists())
                 self.assertNotIn(piece["title"], (PUBLIC / "projects/index.html").read_text())
@@ -195,8 +250,8 @@ class Site(unittest.TestCase):
         self.assertIn(example["brief_route"], method)
 
     def test_identity_download(self):
-        kit = PUBLIC / "downloads/mainline-1.0.zip"
-        self.assertEqual([kit], list(PUBLIC.rglob("*.zip")))
+        kit = ROOT / "dist/history/mainline-1.0.zip"
+        self.assertFalse(list(PUBLIC.rglob("*.zip")))
         self.assertEqual(
             kit.with_suffix(".zip.sha256").read_text().split()[0],
             hashlib.sha256(kit.read_bytes()).hexdigest(),
@@ -216,7 +271,16 @@ class Site(unittest.TestCase):
                 self.assertIn(f"{hashlib.sha256(data).hexdigest()}  {name}", manifest)
 
     def test_artwork(self):
-        for src in ["Mainline.svg", "Emblem.svg", "Ticket.svg", "Bag.svg", "Mug.svg", FONT]:
+        for src in [
+            "Mainline.svg",
+            "Emblem.svg",
+            "Ticket.svg",
+            "Bag.svg",
+            "Mug.svg",
+            "mainline-001-flyrail.webp",
+            "Ticket-Flyrail.svg",
+            *FLYRAIL,
+        ]:
             self.assertEqual(
                 (RAIL / src).read_bytes(), (PUBLIC / "projects/mainline-coffee" / src).read_bytes()
             )

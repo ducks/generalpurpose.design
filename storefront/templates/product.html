@@ -1,0 +1,37 @@
+<section class="product sheet">
+<div class="description">
+{% if recurring %}<small>Subscriptions</small>
+{% elif item.roast %}<small><a href="{{ root }}coffee/">Coffee</a> / Service {{ item.number }}</small>
+{% else %}<small><a href="{{ root }}merchandise/">Railway goods</a> / Artwork proof</small>{% endif %}
+<h1>{{ title }}</h1>
+{% if recurring %}{{ page.content | safe }}{% else %}<p>{{ item.body }}</p>{% endif %}
+{% if item.roast %}
+<dl><dt>Roast</dt><dd data-field="roast">{{ item.roast }}</dd><dt>Notes</dt><dd data-field="flavor">{{ item.flavor }}</dd><dt>Brew</dt><dd data-field="brew">{{ item.brew }}</dd></dl>
+{% endif %}
+<p><strong data-price>${{ item.dollars }}</strong>{% if item.roast %} / 12 oz bag{% else %} / mug{% endif %} · Example price</p>
+<form id="order" hidden>
+{% if recurring %}
+<label>Coffee<select name="product">{% for option in products %}{% if option.roast %}<option value="{{ option.id }}">{{ option.name }} · {{ option.roast }}</option>{% endif %}{% endfor %}</select></label>
+<label>Delivery<select name="weeks"><option value="1">Every week</option><option value="2" selected>Every two weeks</option><option value="4">Every four weeks</option></select></label>
+{% else %}<input type="hidden" name="product" value="{{ item.id }}">{% endif %}
+{% if item.roast %}<label>Format<select name="format"><option>Whole bean</option><option>Ground</option></select></label>{% endif %}
+<label>Quantity<input name="qty" type="number" min="1" max="99" required value="1"></label>
+<output aria-live="polite"></output>
+<button class="button">Add to demo cart</button>
+<a href="{{ root }}cart/">View cart →</a>
+</form>
+<p role="status"></p>
+<noscript>Enable JavaScript to use the demo cart. <a href="{{ root }}coffee/">See all coffees</a>.</noscript>
+<p class="fine">Fictional shop · No payment, shipment or actual subscription.</p>
+</div>
+{% if item.roast %}
+<div class="label-art" aria-hidden="true">
+<img src="{{ root }}mainline-lockup-print.svg" alt="" width="365" height="72">
+<div class="label-copy"><span>Service <span data-field="number">{{ item.number }}</span></span>
+<strong data-field="name">{{ item.name }}</strong><span data-field="roast">{{ item.roast }}</span></div>
+<div class="stripe"></div><div class="stamp">may be habit forming.</div>
+</div>
+{% else %}
+<figure><img src="{{ root }}Mug-Flyrail.png" alt="Mainline Coffee diner mug print study" width="1500" height="450"><figcaption>Diner mug · Flat artwork proof</figcaption></figure>
+{% endif %}
+</section>

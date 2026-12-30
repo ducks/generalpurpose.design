@@ -1,5 +1,5 @@
 (() => {
-  const key = "gpd:scheme";
+  const key = document.currentScript.dataset.key || "gpd:scheme";
   const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)");
   function read() {

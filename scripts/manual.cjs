@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const host = "http://127.0.0.1:14123/projects/general-purpose-design";
+const host = (process.env.PROOF_HOST || "http://127.0.0.1:14123") + "/projects/general-purpose-design";
 const output = process.env.PROOFS || "docs/screenshots";
 const routes = [
   "study/",

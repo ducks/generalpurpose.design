@@ -1,12 +1,16 @@
 """Serve the built site locally with the designed 404 page."""
 
 import argparse
+import shutil
 import subprocess
 import tempfile
 from contextlib import ExitStack
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
+
+import storefront
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -24,7 +28,10 @@ class Preview(SimpleHTTPRequestHandler):
     def send_error(self, code, message=None, explain=None):
         if code != 404:
             return super().send_error(code, message, explain)
-        content = (Path(self.directory) / "404.html").read_bytes()
+        root = Path(self.directory)
+        if urlsplit(self.path).path.startswith("/mainline/"):
+            root = root / "mainline"
+        content = (root / "404.html").read_bytes()
         self.send_response(404)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(content)))
@@ -39,11 +46,16 @@ if __name__ == "__main__":
     parser.add_argument("--drafts", action="store_true")
     args = parser.parse_args()
     with ExitStack() as stack:
-        site = ROOT / "public"
+        site = Path(stack.enter_context(tempfile.TemporaryDirectory())) / "site"
         if args.drafts:
-            site = Path(stack.enter_context(tempfile.TemporaryDirectory())) / "site"
             subprocess.run(["zola", "build", "--drafts", "-o", site], cwd=ROOT, check=True)
+        else:
+            shutil.copytree(ROOT / "public", site)
+        storefront.attach(site)
         handler = partial(Preview, directory=str(site))
         server = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", args.port), handler))
         print(f"Local proof at http://127.0.0.1:{args.port}/", flush=True)
-        server.serve_forever()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass

@@ -17,7 +17,7 @@ The Local stops at every table.
 
 <figure>
 <img src="/projects/mainline-coffee/Dining-Car-900.webp" width="100%" alt="A bag of Express, a striped mug and a Frequent Rider ticket on a dining car table.">
-<figcaption>Fig. 1 / Somewhere in 1976, a passenger has ordered an entire pound of coffee with breakfast.</figcaption>
+<figcaption>Fig. 1 · Mainline v1.4 mockup / Somewhere in 1976, a passenger has ordered an entire pound of coffee with breakfast.</figcaption>
 </figure>
 
 I like the Local best. I know what kind of pot it comes in. It’s the one with the black plastic handle and the little lip that catches a drop of coffee and saves it for your sleeve. Somebody comes down the aisle with it every few minutes. You put a hand over your cup when you’ve had enough.

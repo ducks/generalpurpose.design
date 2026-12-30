@@ -1,8 +1,9 @@
-@font-face {
-  font-family: Rail;
-  src: url(MainlineRail-Regular.woff2) format("woff2");
-  font-weight: 800;
-  font-display: swap;
+@import url(flyrail.css);
+.site-proof .night,[data-scheme="dark"] .site-proof .day { display: none }
+[data-scheme="dark"] .site-proof .night { display: block }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme]) .site-proof .day { display: none }
+  :root:not([data-scheme]) .site-proof .night { display: block }
 }
 .design-brief {
   --signal: #bb151b;
@@ -26,8 +27,11 @@
   padding: 8px 12px;
   background: var(--paper);
 }
-.design-brief button:hover,.design-brief button[aria-pressed="true"] {
-  background: var(--ink);
+.design-brief a { text-decoration: none }
+.design-brief a:is(:hover,:active) { color: var(--orange) }
+.design-brief .primary:is(:hover,:active) { background: var(--orange); color: var(--paper) }
+.design-brief button:is(:hover,:active,[aria-pressed="true"]) {
+  background: var(--orange);
   color: var(--paper);
   text-decoration: none;
 }
@@ -41,9 +45,9 @@
 .proofs figure + figure { margin-top: 14px }
 #tracks { max-width: 200px; background: var(--cream); padding: 16px }
 .emblem figcaption { margin-bottom: 16px }
-.marks,.objects,.palette { display: grid; gap: clamp(12px,1.7vw,32px) }
+.marks,.palette { display: grid; gap: clamp(12px,1.7vw,32px) }
 .marks { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 4px }
-.objects { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.type-row img[src$="-Flyrail.png"] { background: var(--cream); padding: 6% }
 .plate {
   display: grid;
   place-items: center;
@@ -53,8 +57,9 @@
 }
 .reverse { background: var(--espresso) }
 .plate img { height: 100%; min-height: 0; object-fit: contain }
-.marks figure:last-child .plate img { width: 48% }
-.objects .plate { aspect-ratio: 1.5 }
+.marks .plate { padding-block: 6% }
+.marks figure:first-child .plate { background: #fbf1c7 }
+.marks figure:first-child .reverse { background: #282828 }
 .marks + .caption { margin-bottom: var(--gutter) }
 .palette { grid-template-columns: repeat(5,1fr); font-weight: bold; margin: 22px 0 }
 .palette span { display: block; height: clamp(55px,6cqw,125px); margin-bottom: 8px; border: 1px solid var(--line) }
@@ -65,7 +70,7 @@
 .controls output { font-weight: normal }
 .controls label[for="sample"] { flex-basis: 100% }
 #sample {
-  font: 800 clamp(34px,4vw,72px)/1.12 Rail,sans-serif;
+  font: 400 72px/1.12 "Flyrail Medium",sans-serif;
   color: var(--espresso);
   background: var(--cream);
   border-color: var(--espresso);
@@ -86,7 +91,7 @@
 .board summary::-webkit-details-marker { display: none }
 .board summary span:first-child { font: .8em m,monospace }
 .board summary span:last-child { font-size: .9em }
-.board summary strong { font: 800 1.2em Rail,sans-serif }
+.board summary strong { font: 400 1.3em "Flyrail Condensed",sans-serif }
 .board details[open] summary,.board summary:hover { color: var(--orange) }
 .board details > div { font-size: .9em; padding: 0 0 16px }
 .board details p { margin-bottom: 10px }

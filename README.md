@@ -6,7 +6,7 @@ A project catalog by Jake Goldsborough in Portland, Oregon. The site is static. 
 
 Use the locked development tools with `nix develop` in a checkout. Alternatively install Zola 0.23.6, Python 3.11 or newer, GNU Make, Ruff 0.16, Node 24 for syntax checks and browser tests, ImageMagick 7 for asset work and GNU tar with gzip for packaging. Caddy is optional for serving a release.
 
-Place Manufaktur-A-60-fonts-family.zip and Wilco-Loft-Sans.zip in ../fonts/ or install the WOFF2 files listed in scripts/webfonts.sha256. Keep Mainline-Bundle-1.4.zip in ~/Downloads or set BUNDLE to its path. For Soft Serve, place `GPD-Soft-Serve.zip` in `~/Downloads/` and `Atkinson-Hyperlegible-Font-Print-and-Web-2020-0514.zip` in `../fonts/`. Run from this directory.
+Place Manufaktur-A-60-fonts-family.zip and Wilco-Loft-Sans.zip in ../fonts/ or install the WOFF2 files listed in scripts/webfonts.sha256. Keep the licensed Flyrail.zip in ../fonts/ or set BUNDLE to its path. For Soft Serve, place `GPD-Soft-Serve.zip` in `~/Downloads/` and `Atkinson-Hyperlegible-Font-Print-and-Web-2020-0514.zip` in `../fonts/`. Run from this directory.
 
     make setup
     make dev
@@ -18,13 +18,14 @@ Open http://127.0.0.1:1111/ and stop with Ctrl+C. If the port is occupied use `z
 | Command | Result |
 | --- | --- |
 | make setup | Install and verify webfonts and validate identifiers |
-| make preview | Build a temporary copy with drafts and serve it on port 14131 |
-| make proof | Serve public/ with the custom 404 on port 14125 |
+| make preview | Preview drafts and the Mainline store together on port 14131 |
+| make proof | Preview the published catalog and local store together on port 14125 |
 | make project SLUG=example-project | Scaffold an unpublished Markdown project |
 | make optimize | Rebuild responsive and social variants of the locomotive and the dining car |
 | make fmt or make format | Format Python helpers |
 | make lint | Check Python formatting, lint, JS syntax and local Zola links |
-| make build | Generate public/ |
+| make build | Generate public/ and dist/mainline/ |
+| make storefront | Build the standalone Mainline site in dist/mainline/ |
 | make test | Build, check output, and publish a second project in a disposable directory |
 | make check | Lint and test |
 | make screenshots | Exercise the browser and update proofs in docs/screenshots |
@@ -33,6 +34,16 @@ Open http://127.0.0.1:1111/ and stop with Ctrl+C. If the port is occupied use `z
 | make clean | Remove generated public/ and dist/ |
 
 For browser checks supply playwright-core 1.65.1 and its matching Chromium. In an isolated directory install with npm, run its playwright-core install chromium command and set NODE_PATH to that directory’s node_modules. No Node code runs on the web server. Browser checks start a temporary loopback server on port 14123.
+
+## Mainline Coffee
+
+Use `make preview` to review both sites on **one local server**. Open http://127.0.0.1:14131/projects/mainline-coffee/ and select **View the site**, or open http://127.0.0.1:14131/mainline/ directly. Stop with Ctrl+C and restart after edits. The preview combines temporary builds and gives each site its own 404. The GPD development server from `make dev` handles the studio alone.
+
+Run `make storefront` to generate the independent static site in `dist/mainline/`. The two sites use verified Flyrail Medium, Condensed and Wide webfonts and Atkinson Hyperlegible. The combined proof also uses the studio’s Berkeley Mono. The independent site falls back to system monospace. To inspect the independent output, serve that directory at the root of a local HTTP origin. Set `MAINLINE_URL` to override the standalone canonical origin. The intended hostname is `mainline.generalpurpose.design`. The GPD brief’s production link is set in `content/projects/mainline-coffee/index.md`.
+
+Edit `storefront/content/` for editorial pages and `data/services.toml` for coffees. The storefront build stages the selected artwork, theme controls and product pages in a temporary tree. The catalog and demo cart use the same data. Cart choices are local to this browser. The store never processes orders.
+
+Run `make check` for both builds, links, identity checks and the asset manifest. Run `make screenshots` with the browser prerequisites above for keyboard navigation, cart updates, theme isolation, reloading, mobile and print proofs. See [the storefront decision](docs/decisions/008-mainline-storefront.md).
 
 ## Soft Serve
 
@@ -48,7 +59,7 @@ Run `make preview` to review the catalog with drafts at http://127.0.0.1:14131/p
 
 Edit `static/brief.md` for the studio method at `/brief/` and its Markdown download. Edit `static/brief.toml` for the versioned machine-readable standard. For the first example, open `/projects/mainline-coffee/`. The shorter `/projects/mainline/` redirects there. See [the project model](docs/content.md) and [the design decision](docs/decisions/007-project-briefs.md).
 
-Setup assembles `static/downloads/mainline-1.0.zip` and its SHA-256 file from the reviewed list in `scripts/identity.py`. Keep the generated files out of Git. Run setup again when changing the marks, PDF proofs or `standards.txt`.
+Setup keeps the original identity archive in `dist/history/` for local reference. The Flyrail 1.5 brief has no downloadable kit pending rights review. Keep private archives outside both web roots. See [the Flyrail decision](docs/decisions/009-flyrail.md).
 
 ### Edit project notes
 
